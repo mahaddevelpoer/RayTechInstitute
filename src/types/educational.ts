@@ -32,6 +32,7 @@ export interface ChapterItem {
 }
 
 export interface NoteItem {
+  resourceKind?: 'notes' | 'exercises' | 'model-paper';
   id: string;
   classSlug: string;
   subjectSlug: string;
@@ -65,6 +66,8 @@ export interface MCQItem {
 
 export interface PastPaperItem {
   id: string;
+  title?: string;
+  resourceKind?: 'official-paper' | 'study-guide';
   classSlug: string;
   subjectSlug: string;
   board: string;

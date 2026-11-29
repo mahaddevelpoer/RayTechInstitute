@@ -146,11 +146,12 @@ export const PastPapersClientView: React.FC<PastPapersClientViewProps> = ({
                     href={`/classes/${classSlug}/${subjectSlug}/past-papers/${paper.id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                     className="text-base font-bold text-navy-900 mb-1 hover:text-navy-700"
                   >
-                    {paper.board}
+                    {paper.title || paper.board}
                   </Link>
                   <p className="text-xs leading-relaxed text-slate-500">
-                    Official {currentSubject?.title} question paper for{" "}
-                    {currentClass?.title}, prepared for board exam practice.
+                    {paper.resourceKind === 'study-guide'
+                      ? `Original worked study companion to the ${paper.board} paper. Includes the source scan and syllabus notes.`
+                      : `Official ${currentSubject?.title} question paper for ${currentClass?.title}, prepared for board exam practice.`}
                   </p>
                 </div>
 

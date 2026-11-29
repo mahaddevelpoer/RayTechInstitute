@@ -14,7 +14,7 @@ export function noteStructuredData(note: NoteItem, classTitle: string, subjectTi
     '@graph': [{
       '@type': 'LearningResource', '@id': `${canonical}#resource`, url: canonical,
       name: note.title, description: note.description, educationalLevel: classTitle,
-      learningResourceType: /MCQ/i.test(note.title) ? 'Practice question bank' : 'Study notes',
+      learningResourceType: note.resourceKind === 'exercises' ? 'Solved textbook exercises' : /MCQ/i.test(note.title) ? 'Practice question bank' : 'Study notes',
       inLanguage: bilingual ? ['en', 'ur'] : ['en'], isAccessibleForFree: true,
       keywords: studyResourceKeywords(classTitle, subjectTitle, [note.chapterTitle, ...topics]),
       about: [subjectTitle, note.chapterTitle, ...topics].map(name => ({ '@type': 'Thing', name })),

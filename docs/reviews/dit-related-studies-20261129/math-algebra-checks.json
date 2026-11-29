@@ -1,0 +1,28 @@
+{
+  "engine": "Sympy",
+  "passed": 22,
+  "checks": [
+    "Ex1.3 Q2 part1",
+    "Ex1.3 Q2 part2",
+    "Ex1.3 Q2 part3",
+    "Ex1.3 Q2 part4",
+    "Ex1.3 Q2 part5",
+    "Ex1.3 Q2 part6",
+    "Ex1.3 Q2 part7",
+    "Ex1.3 Q2 part8",
+    "Ex1.3 Q4i0",
+    "Ex1.3 Q4i1",
+    "Ex1.3 Q4iii0",
+    "Ex1.3 Q4iii1",
+    "Ex1.3 Q4vi0",
+    "Ex1.3 Q4vi1",
+    "Ex1.2 Q9",
+    "Ex1.2 Q10",
+    "Ex1.2 Q11",
+    "Paper Q2iv",
+    "Paper Q6b",
+    "Paper Q4vii",
+    "Paper Q6a Cramer",
+    "Paper Q4xiii cross product"
+  ]
+}

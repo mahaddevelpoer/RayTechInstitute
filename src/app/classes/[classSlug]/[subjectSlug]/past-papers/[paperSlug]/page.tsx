@@ -1,6 +1,7 @@
 import { paperStructuredData } from '@/utils/study-resource-seo';
 import { withSocialMetadata } from '@/utils/social-metadata';
 import { class11PaperSeo } from '@/data/class11Computer2027';
+import { relatedStudiesPaperSeo } from '@/data/relatedStudies2027';
 import { staticExportParams } from "@/utils/staticExport";
 import { siteUrl } from "@/lib/site";
 import { DEFAULT_SOCIAL_IMAGE } from '@/data/social';
@@ -53,7 +54,7 @@ export async function generateMetadata({
     (item) => item.classSlug === classSlug && item.slug === subjectSlug,
   );
   if (!paper || !currentSubject) return withSocialMetadata({});
-  const reviewed = class11PaperSeo(paper.id);
+  const reviewed = relatedStudiesPaperSeo(paper.id) || class11PaperSeo(paper.id);
   const title = buildSeoTitle(reviewed?.title || `${currentSubject.title} ${paper.year} Past Paper PDF`);
   const description = reviewed?.description || buildDocumentDescription(paper.description || '', `${paper.board} ${paper.year} ${currentSubject.title} past paper PDF`);
   return withSocialMetadata({
@@ -97,7 +98,7 @@ export default async function PastPaperDetailPage({
     (item) => item.classSlug === classSlug && item.slug === subjectSlug,
   );
   if (!paper || !currentClass || !currentSubject) notFound();
-  const title=class11PaperSeo(paper.id) ? `${paper.board} ${paper.year}: Legacy Computer Paper Study Guide` : `${currentSubject.title} ${paper.session} Past Paper`;
+  const title=paper.title || (class11PaperSeo(paper.id) ? `${paper.board} ${paper.year}: Legacy Computer Paper Study Guide` : `${currentSubject.title} ${paper.session} Past Paper`);
   const description=paper.description || `${currentSubject.title} past-paper resource for ${currentClass.title}. Check the board, session and syllabus before using it for revision.`;
   const canonical=siteUrl(`/classes/${classSlug}/${subjectSlug}/past-papers/${paperSlug}/`);
 

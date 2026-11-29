@@ -1,4 +1,5 @@
 import {class11NoteSeo} from '@/data/class11Computer2027';
+import {relatedStudiesNoteSeo} from '@/data/relatedStudies2027';
 import { withSocialMetadata } from '@/utils/social-metadata';
 import { chapterDisplayLabel, chapterPlacement, resolveChapterForResource } from '@/utils/chapter-books';
 import { staticExportParams } from "@/utils/staticExport";
@@ -56,7 +57,7 @@ export async function generateMetadata({
   const className = currentClass?.title.replace(/\s*\([^)]*\)/, '').trim() || classSlug;
   const sourceChapter = resolveChapterForResource({ ...note, title: note.chapterTitle }, INITIAL_CHAPTERS);
   const displayChapterNumber = chapterPlacement(sourceChapter)?.number || note.chapterNumber;
-  const reviewedTitle = class11NoteSeo(note.id);
+  const reviewedTitle = class11NoteSeo(note.id) || relatedStudiesNoteSeo(note.id);
   const title = reviewedTitle ? buildSeoTitle(reviewedTitle) : note.id === 'dit-ict-practical-workbook'
     ? buildSeoTitle('DIT ICT Practical Workbook & Lab PDF')
     : classSlug === 'dit-intermediate' && subjectSlug === 'dit-ict'

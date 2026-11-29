@@ -1,0 +1,109 @@
+{
+  "checkedOn": "2026-11-29",
+  "scope": "Read-only source identity and syllabus comparison; no notes or website changes published",
+  "books": [
+    {
+      "subject": "physics",
+      "localSource": "artifacts/dit-books-check-20261129/physics.pdf",
+      "bytes": 23228924,
+      "sha256": "cd04c8411fc2bf8e6d89c4d5cc910eb2926e29b546a33d19692257eeec69975c",
+      "pdfPages": 276,
+      "finding": "Revised PECTAA Physics 11, NCP 2023, experimental edition. Author list matches PBTE recommended Physics Part-I. BISE ALP exclusions are PDF pp33-35. DIT selected topics differ, including 9.19 galvanometer and 10.7 Lenz law, which are excluded in the BISE ALP but included in DIT."
+    },
+    {
+      "subject": "mathematics",
+      "localSource": "artifacts/dit-books-check-20261129/mathematics.pdf",
+      "bytes": 20958341,
+      "sha256": "237346c7034f14814f186e9a36d3523376d7226b2d77f86748ef57fb3101bcd9",
+      "pdfPages": 312,
+      "finding": "Revised PECTAA Mathematics 11, NCP 2023, experimental edition. Authors match PBTE Mathematics Part-I list. BISE ALP pp24-26 deletes all of Unit 8; DIT explicitly includes selected Unit 8 topics/questions. Do not apply one exclusion mask to both courses."
+    },
+    {
+      "subject": "english",
+      "localSource": "artifacts/dit-books-check-20261129/english.pdf",
+      "bytes": 17892348,
+      "sha256": "3f6e97a87214409da91827fd0cc71c3f31ce6dc466b4e384e0c5949ccbd08c56",
+      "pdfPages": 168,
+      "finding": "PECTAA English 11, 14 units. Contents match the four ALP excluded unit titles. This is the reader, not the separate English Grammar and Composition 11-12 required for composition work; DIT has a dedicated grammar/composition syllabus."
+    },
+    {
+      "subject": "urdu",
+      "localSource": "artifacts/dit-books-check-20261129/urdu.pdf",
+      "bytes": 17861291,
+      "sha256": "c8540c644ef72a85476919160385494102094fcc2015b0baaf170404783969d4",
+      "pdfPages": 156,
+      "finding": "PECTAA Urdu 11. Contents include the ALP excluded titles. Printed page references differ from some contents entries; match titles and actual lesson boundaries before excluding pages. Do not delete fixed PDF page ranges blindly."
+    },
+    {
+      "subject": "economics",
+      "localSource": "artifacts/dit-books-check-20261129/economics.pdf",
+      "bytes": 19814556,
+      "sha256": "c1390629dfe92abee6dd4c632fe8ea98759f66967ff483f4db78c99e7b5492cb",
+      "pdfPages": 272,
+      "finding": "PCTB Economics 11 Urdu scan, June 2016 printing, cover academic year 2016-17. Authors Mahmood Ahmad Chaudhry and Azra Ismat Ullah Awan match the PBTE recommended author names. Older printing is not proof of an invalid curriculum. Topic-level DIT mapping is still needed; no Economics deletion schedule appears in the supplied ALP."
+    },
+    {
+      "subject": "statistics",
+      "localSource": "artifacts/dit-books-check-20261129/statistics.pdf",
+      "bytes": 15884672,
+      "sha256": "106f1848a86bf94255bad5cc0726dae7b5c63366dc24b81633216f1e471de1e7",
+      "pdfPages": 267,
+      "finding": "PCTB Statistics 11 English scan, May 2017 printing, cover 2017-18. Authors Faqir Muhammad and Amjad Mehmood match PBTE recommendation. Book has nine chapters; DIT chapter 9 specifies binomial distribution while the book also includes hypergeometric material. No Statistics deletion schedule appears in supplied ALP."
+    },
+    {
+      "subject": "civics",
+      "localSource": "artifacts/dit-books-check-20261129/civics.pdf",
+      "bytes": 10820949,
+      "sha256": "517a912a02b4b90ca669d70552cb512ce154953b2d066467cffce3131747667e",
+      "pdfPages": 137,
+      "finding": "PCTB Civics 11 Urdu scan, June 2023 printing, nine chapters. DIT Civics is an alternative for the applicable non-Muslim route, not a compulsory extra for every DIT student. No Civics deletion schedule appears in supplied ALP; DIT topic matching remains necessary."
+    },
+    {
+      "subject": "islamiat",
+      "localSource": "artifacts/dit-books-check-20261129/islamiat.pdf",
+      "bytes": 19148666,
+      "sha256": "4194753e9f1166160e17eb2f337a06cc0a1785e96b564fb5196e0d78f49aae7d",
+      "pdfPages": 140,
+      "finding": "PECTAA Islamiat compulsory Grade 11, revised National Curriculum 2023. No Islamiat deletion schedule appears in the supplied ALP; DIT topic matching remains necessary."
+    }
+  ],
+  "alp": {
+    "source": "C:\\Users\\HP\\Downloads\\Video\\Upgrades\\ALP-Notification-Grade-11_Redacted_Redacted.pdf",
+    "sha256": "91f28a56579b34d73c60277400f5357fca3ac35db852d34bb4d14961d5bae417",
+    "pages": 71,
+    "notificationDate": "2026-11-06",
+    "academicSession": "2026-27",
+    "exam": "BISE annual Grade 11 examination 2027",
+    "sourcePages": {
+      "urdu": [
+        2
+      ],
+      "english": [
+        12
+      ],
+      "mathematics": [
+        24,
+        25,
+        26
+      ],
+      "physics": [
+        33,
+        34,
+        35
+      ]
+    },
+    "notCoveredAmongSuppliedBooks": [
+      "economics",
+      "statistics",
+      "civics",
+      "islamiat"
+    ],
+    "warning": "Missing deletion schedules do not prove the full books are examinable. This BISE ALP does not automatically override the PBTE DIT syllabus."
+  },
+  "missingSources": [
+    "English Grammar and Composition 11-12 (PECTAA)",
+    "Mutalae Quran / Tarjuma-tul-Quran Part-I",
+    "For full two-year course: matching Part-II textbooks and Pakistan Studies; Ethics if that alternative is to be covered"
+  ],
+  "pending": "Before authoring: exhaustive question/subquestion mapping and course-specific included-topic lists, especially Urdu page offsets and subjects not in the supplied ALP."
+}

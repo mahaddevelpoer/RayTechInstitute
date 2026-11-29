@@ -1,0 +1,22 @@
+{
+  "checkedOn": "2026-11-29",
+  "requestedScope": "All nine Punjab BISE boards, Grade 11, actual 2026 examination papers, eight supplied subjects. PBTE DIT papers are separate.",
+  "rule": "A board name, year, subject, new/old course and group must be read from the scan before a resource receives that identity. Model papers, date sheets and results are not actual past papers. A 2026 headline does not verify the scan year.",
+  "boards": [
+    {"board": "Multan", "status": "official-collection-verified", "url": "https://web.bisemultan.edu.pk/question-papers-with-key-hssc-part-i-11th-1st-annual-2026-examination/", "authoredCompanions": ["Physics new course, Group I, objective code 2471", "Mathematics new course, Group I, objective code 2191; one scan ambiguity disclosed"], "remaining": "Other groups and subjects still require authoring and answer review."},
+    {"board": "Lahore", "status": "authentic-2026-scan-pending", "checked": "Targeted search of biselahore.com did not verify the requested Grade 11 subject scans. A similarly named third-party site serves Multan papers; those are not Lahore papers."},
+    {"board": "Gujranwala", "status": "authentic-2026-scan-pending", "url": "https://www.bisegrw.edu.pk/", "checked": "Official home links a Past 5 Years Papers resource. The indexed archive lists older years through 2025; a matching actual 2026 Grade 11 scan is not yet verified."},
+    {"board": "Rawalpindi", "status": "authentic-2026-scan-pending", "url": "https://www.biserawalpindi.edu.pk/Home/Page/10856", "checked": "Official HSSC Past Papers page identified in search, but direct web fetch returned 403. No retrieved Grade 11 scan was certified as 2026."},
+    {"board": "Faisalabad", "status": "authentic-2026-scan-pending", "url": "https://web.bisefsd.edu.pk/", "checked": "Official site has model-paper and syllabus resources. Those alone do not establish an actual 2026 past paper."},
+    {"board": "Sahiwal", "status": "authentic-2026-scan-pending", "url": "https://www.bisesahiwal.edu.pk/", "checked": "Official portal and indexed resources checked; requested actual 2026 Grade 11 scans are not yet verified."},
+    {"board": "Sargodha", "status": "authentic-2026-scan-pending", "url": "https://www.bisesargodha.edu.pk/InterModelPapers", "checked": "Official 2026 model-paper collection identified. It must not be relabelled as an actual examination paper."},
+    {"board": "Bahawalpur", "status": "authentic-2026-scan-pending", "checked": "Targeted search did not retrieve a verified requested scan. Results and gazettes do not meet this requirement."},
+    {"board": "Dera Ghazi Khan", "status": "authentic-2026-scan-pending", "checked": "Targeted search did not retrieve a verified requested scan. Datesheets and answer-sheet specimens do not meet this requirement."}
+  ],
+  "multanSourceCorrections": [
+    {"subject": "Statistics", "url": "https://drive.google.com/file/d/1OvCkGliYw37S5AXeB7XqBskpB7OrtqZc/view", "note": "Link confirmed on the official index under the misspelling Satistics."},
+    {"subject": "Islamiat compulsory", "url": "https://drive.google.com/file/d/1IGBjjDxLZ90PEB6NeOLBLntLwmhBAv6G/view", "note": "Official link is labelled Islamiat (Eelective), but the scan header identifies compulsory new-course papers. Use the scan identity."},
+    {"subject": "Islamic Studies elective", "url": "https://drive.google.com/file/d/1v85KFEeczIJ9FHJgeDJFhb74nJkBM-ki/view", "note": "Do not use this elective paper as compulsory Islamiat."}
+  ],
+  "availabilityLimit": "Pending means not verified in this research, not proof that a paper does not exist online. Third-party scans can be used as candidates, but require header verification."
+}

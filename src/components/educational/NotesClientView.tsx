@@ -23,10 +23,13 @@ export function NotesClientView({
   const [query, setQuery] = useState("");
   const [chapter, setChapter] = useState("all");
   const [book, setBook] = useState("all");
+  const [resourceKind, setResourceKind] = useState('all');
   useEffect(() => {
     const requested = Number(new window.URLSearchParams(window.location.search).get('chapter'));
     setChapter(INITIAL_CHAPTERS.some(c => c.classSlug === classSlug && c.subjectSlug === subjectSlug && c.chapterNumber === requested) ? String(requested) : 'all');
     setBook('all');
+    const resource = new window.URLSearchParams(window.location.search).get('resource');
+    setResourceKind(resource === 'exercises' || resource === 'notes' ? resource : 'all');
   }, [classSlug, subjectSlug]);
   const bookLayout = usesChapterBooks(classSlug, subjectSlug);
   const chapterForNote = (note: NoteItem) => INITIAL_CHAPTERS.find(item => item.classSlug === classSlug && item.subjectSlug === subjectSlug && item.chapterNumber === note.chapterNumber) || { ...note, title: note.chapterTitle };
@@ -51,6 +54,7 @@ export function NotesClientView({
   const filtered = notes.filter(
     (n) =>
       (chapter === "all" || String(n.chapterNumber) === chapter) &&
+      (resourceKind === 'all' || (n.resourceKind || 'notes') === resourceKind) &&
       (book === "all" || chapterPlacement(chapterForNote(n))?.bookId === book) &&
       `${n.title} ${n.chapterTitle} ${n.description} ${chapterDisplayLabel(chapterForNote(n))}`
         .toLowerCase()
@@ -60,6 +64,7 @@ export function NotesClientView({
     const href = `/classes/${classSlug}/${subjectSlug}/notes/${note.id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/`;
     return (
       <article key={note.id} className="edu-card p-5 sm:p-6">
+        {note.resourceKind === 'exercises' && <p className="mb-2 text-xs font-bold uppercase tracking-wide text-teal-800">Solved textbook exercises</p>}
         <p className="text-sm font-semibold text-navy-700">
           {chapterDisplayLabel(chapterForNote(note))}
         </p>
@@ -108,6 +113,7 @@ export function NotesClientView({
         {bookLayout ? "Choose a book and chapter to find chapter notes and MCQ revision notes. Open a document to read its guide, preview the PDF or revise offline." : "Choose a chapter, read the study guide and open the available document for offline revision."}
       </p>
       <div className="my-6 grid gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
+        {notes.some(note => note.resourceKind === 'exercises') && <label className="text-sm font-semibold text-slate-700">Resource type<select aria-label="Resource type" className="study-input mt-2" value={resourceKind} onChange={event => setResourceKind(event.target.value)}><option value="all">Notes and exercises</option><option value="notes">Chapter notes</option><option value="exercises">Solved textbook exercises</option></select></label>}
         <label className="text-sm font-semibold text-slate-700">
           Search notes
           <input
