@@ -1,0 +1,23 @@
+{
+  "databaseId": 46262634750,
+  "headSha": "5fef502c4213c2afa9547d9bbb4161a6b8984c19",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/mahaddevelpoer/RayTechInstitute/actions/runs/46262634750",
+  "hostingTarget": "artifact",
+  "deploymentSteps": [
+    {
+      "name": "Deploy to Firebase Hosting live channel",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Verify deployed pages match this exact export",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Deploy verified export to Cloudflare Pages",
+      "conclusion": "skipped"
+    }
+  ],
+  "note": "Application source and original PDFs passed the complete CI export/browser workflow. Final PDF annotation-only update makes internal links absolute HTTPS; all 12 final PDFs passed local hash, text, link and render checks. Generate a fresh export from the final asset commit before publishing."
+}

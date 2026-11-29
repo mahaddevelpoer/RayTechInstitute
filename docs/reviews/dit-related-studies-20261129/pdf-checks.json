@@ -4,73 +4,85 @@
       "document": "related-bise2027-physics-ch1-notes",
       "pages": 4,
       "allPagesRendered": true,
-      "textExtraction": true
+      "textExtraction": true,
+      "publicHttpsLinks": 5
     },
     {
       "document": "related-bise2027-physics-ch1-exercises",
       "pages": 8,
       "allPagesRendered": true,
-      "textExtraction": true
+      "textExtraction": true,
+      "publicHttpsLinks": 5
     },
     {
       "document": "related-bise2027-physics-ch2-notes",
       "pages": 4,
       "allPagesRendered": true,
-      "textExtraction": true
+      "textExtraction": true,
+      "publicHttpsLinks": 5
     },
     {
       "document": "related-bise2027-physics-ch2-exercises",
       "pages": 9,
       "allPagesRendered": true,
-      "textExtraction": true
+      "textExtraction": true,
+      "publicHttpsLinks": 5
     },
     {
       "document": "related-bise2027-mathematics-ch1-notes",
       "pages": 4,
       "allPagesRendered": true,
-      "textExtraction": true
+      "textExtraction": true,
+      "publicHttpsLinks": 5
     },
     {
       "document": "related-bise2027-mathematics-ch1-exercises",
       "pages": 12,
       "allPagesRendered": true,
-      "textExtraction": true
+      "textExtraction": true,
+      "publicHttpsLinks": 5
     },
     {
       "document": "related-dit-mathematics-ch1-notes",
       "pages": 3,
       "allPagesRendered": true,
-      "textExtraction": true
+      "textExtraction": true,
+      "publicHttpsLinks": 6
     },
     {
       "document": "related-dit-mathematics-ch1-exercises",
       "pages": 9,
       "allPagesRendered": true,
-      "textExtraction": true
+      "textExtraction": true,
+      "publicHttpsLinks": 6
     },
     {
       "document": "related-bise2027-english-ch1-notes",
       "pages": 4,
       "allPagesRendered": true,
-      "textExtraction": true
+      "textExtraction": true,
+      "publicHttpsLinks": 5
     },
     {
       "document": "related-bise2027-english-ch1-exercises",
       "pages": 14,
       "allPagesRendered": true,
-      "textExtraction": true
+      "textExtraction": true,
+      "publicHttpsLinks": 5
     },
     {
       "document": "related-multan-physics-2026-g1",
       "pages": 11,
       "allPagesRendered": true,
-      "textExtraction": true
+      "textExtraction": true,
+      "publicHttpsLinks": 6
     },
     {
       "document": "related-multan-mathematics-2026-g1",
       "pages": 10,
       "allPagesRendered": true,
-      "textExtraction": true
+      "textExtraction": true,
+      "publicHttpsLinks": 6
     }
   ],
   "totalPages": 92

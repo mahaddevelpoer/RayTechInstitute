@@ -1,73 +1,73 @@
 {
   "related-bise2027-physics-ch1-notes": {
-    "bytes": 115008,
-    "sha256": "8af5d82716f53a62d769807630a9bdfc6fbd5ed1a6362775017a81cc37caacc5",
+    "bytes": 115080,
+    "sha256": "28b0f7a9840e1cd684e0247859c811c0e51c5f65b59e7ea198687e587eb965d0",
     "contentSha256": "7820c479277032f168c4cdc6b86e667d7add8226666ba469ca65e9824ccbfbcc",
     "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
   },
   "related-bise2027-physics-ch1-exercises": {
-    "bytes": 151956,
-    "sha256": "343c78722f9633ef94d3489f4ab146fbcd42b363ce599f9f0c35b2a2a8abc7ea",
+    "bytes": 152028,
+    "sha256": "477bcff29268d1ef85cbc8e1c077acf5fd6c56e523667a6db506220461ce168b",
     "contentSha256": "d59c2c118eef939f39eca55dd65a4f2eb3bf2709dc1672e8bd0fbbc48d7433e0",
     "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
   },
   "related-bise2027-physics-ch2-notes": {
-    "bytes": 112495,
-    "sha256": "183fccc21fb59c5b7abb666e67386a4f866a97dc4e9f6003aac70489aa4d9824",
+    "bytes": 112567,
+    "sha256": "d83b3da7c2545baa7a53bc9fa7c227e1bf23b19f52458fc170f4ec5126a183de",
     "contentSha256": "e9fa367c936da857c2f2492da113c06af8ece38eb4b4117641d26363e9b4d444",
     "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
   },
   "related-bise2027-physics-ch2-exercises": {
-    "bytes": 183822,
-    "sha256": "3e6ac6d1dca579bbef04003f91387e6c57a157bc98300300a2d01a26e1db9e5e",
+    "bytes": 183894,
+    "sha256": "a61ecea41bedef269e7151d31e7345e3c0c258ad99060eccdd3ce221629598bc",
     "contentSha256": "aa3f9766bff5d35fdc909c3ec42e879d8e05b617b05591390193e2104472eb95",
     "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
   },
   "related-bise2027-mathematics-ch1-notes": {
-    "bytes": 104478,
-    "sha256": "37fd4677928a17aba3f0b7139a40c19fe187e65a544a2a7c5a309ce08e1059d5",
+    "bytes": 104550,
+    "sha256": "5c521bec6c6114292db56fdcdda3f81b8ab9e2813909bd0d8b3d0baacc24fa75",
     "contentSha256": "181151ffb6100fd1a9d34fee4d943c4f6f9b2da4ba5e0fad9f351334b37d2c1f",
     "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
   },
   "related-bise2027-mathematics-ch1-exercises": {
-    "bytes": 263157,
-    "sha256": "9b97a079d93917c6168b79927fcbd9431af5c475ec3144ec45d90a42b5c2247e",
+    "bytes": 263229,
+    "sha256": "06e2a7bb8902ae96db1d1871efc0614850e28dcc04059764a1bc1ff3b42daff2",
     "contentSha256": "34ddc020f5b9c08e02d1f08b6ea9c6322b316e4bdfd813817261102d7bb257f1",
     "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
   },
   "related-dit-mathematics-ch1-notes": {
-    "bytes": 98531,
-    "sha256": "1f456ca336fb210e52ad5f67ce3aef4a388c8b91d5a732c8ac687391048ef15c",
+    "bytes": 98603,
+    "sha256": "00faf17bf532e19c66e08f05c5278c46af7c12174f52c9ba98ccdbcf9abe37bb",
     "contentSha256": "b6527a4945951e7d71fd0831f69323f94f25def08eb97860cc69715a8113d3a9",
     "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
   },
   "related-dit-mathematics-ch1-exercises": {
-    "bytes": 209145,
-    "sha256": "3b826f351b099e0d88a63e655492817a40310e08bdbcbf424501e830f48f263e",
+    "bytes": 209217,
+    "sha256": "73954a238a880f4d0caf582485f4bf6fcf29d0227d9748bf59ce863ce6d1ab5c",
     "contentSha256": "1fbbe199f2f3eff77ff51c42ef4c645ca42cbed39377a616e3ec19692d83fd9e",
     "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
   },
   "related-bise2027-english-ch1-notes": {
-    "bytes": 121139,
-    "sha256": "d72e31156e68c6dbfbb790aed37e8be6a90e83c69a7d2698f7924483c20b4a24",
+    "bytes": 121211,
+    "sha256": "ad92d0ee5e4bbca36aecbb43dd24d2b9a6bec5171c58a673cc648a2046404b77",
     "contentSha256": "a98206bcef05dfce95722333693b31e636d1b577b7c8bd5140abb133311d9121",
     "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
   },
   "related-bise2027-english-ch1-exercises": {
-    "bytes": 206909,
-    "sha256": "1ee387613c3241f9e4d69ab9e1e8ef91e66004dba0dff76a412d790c6c0761e9",
+    "bytes": 206981,
+    "sha256": "d0d8b09a8a54dba460af113457b1eed7016ba721935ce8df7abdf772f2585728",
     "contentSha256": "9048d86134c83fd697fc8827292a0ae1c941f02fdc9693bac4eedab7d802aa18",
     "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
   },
   "related-multan-physics-2026-g1": {
-    "bytes": 178602,
-    "sha256": "bdbaa5ceb978aec62ee59aee55ff4f5047401a6041ae0eefa7e8c97dbba6b710",
+    "bytes": 178638,
+    "sha256": "12d512915bbc512d7c15821b253fcab8cac93a55341bcc3a57ad64ed59ac77d0",
     "contentSha256": "2838825e98b876267add11e27af9260d0158203741ab8715fb9b15b5084770f5",
     "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
   },
   "related-multan-mathematics-2026-g1": {
-    "bytes": 181720,
-    "sha256": "59a8cbbb633f8b1fcecbb637602602545a5252f5c6a0b4ba623bda48c0717290",
+    "bytes": 181756,
+    "sha256": "38f847ed462bc1722e075652dbdf00df3b437d09d14608407c59538c3ebfc5a5",
     "contentSha256": "0ed7699f39c74419ae26b4fdd3ae503ac072c9d3b4669f71b6eb162843870c50",
     "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
   }

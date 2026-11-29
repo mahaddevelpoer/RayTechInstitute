@@ -18,16 +18,24 @@ all_pages = []
 for key in manifest:
     source = root / (key + '.pdf')
     reader = PdfReader(source)
+    link_count = 0
     for number, page in enumerate(reader.pages, 1):
         text = page.extract_text() or ''
         assert len(text.strip()) > 60, f'Blank or unreadable page: {key} {number}'
         assert '\ufffd' not in text, f'Replacement glyph: {key} {number}'
+        for annotation_ref in page.get('/Annots', []):
+            annotation = annotation_ref.get_object()
+            uri = annotation.get('/A', {}).get('/URI')
+            if uri:
+                assert str(uri).startswith('https://'), f'Non-public PDF link: {key}: {uri}'
+                link_count += 1
+    assert link_count, f'No clickable source links: {key}'
     prefix = qa / key
     subprocess.run([poppler, '-scale-to', '720', '-png', str(source), str(prefix)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     images = sorted(qa.glob(key + '-*.png'))
     assert len(images) == len(reader.pages), key
     all_pages.extend((key, i + 1, file) for i, file in enumerate(images))
-    report.append({'document': key, 'pages': len(reader.pages), 'allPagesRendered': True, 'textExtraction': True})
+    report.append({'document': key, 'pages': len(reader.pages), 'allPagesRendered': True, 'textExtraction': True, 'publicHttpsLinks': link_count})
 for first in range(0, len(all_pages), 12):
     entries = all_pages[first:first + 12]
     sheet = Image.new('RGB', (4 * 270, 3 * 410), '#c8d3db')
