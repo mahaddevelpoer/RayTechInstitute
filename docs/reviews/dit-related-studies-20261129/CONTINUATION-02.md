@@ -32,7 +32,7 @@ Markdown paragraphs use automatic text direction so the Urdu translation reads r
 
 Nine content/PDF tests and six note-publishing regression tests pass. Twenty-nine independent Sympy checks verify shifted-function algebra, difference-quotient identities, all eight intersection solution sets and the cube-root inner minimum. TypeScript checks with unused-local/parameter checks pass. Browser checks pass at 360 and 1366 pixels in light/dark modes, including course-specific graph inclusion, image decoding, translation direction and no horizontal overflow. Every PDF page was extracted and rendered; the new pages and all five graph sheets were visually inspected.
 
-Receipts for this continuation are named continuation-02-*.json. The previous ci-review.json documents the earlier batch. A fresh artifact-only build is run for this continuation; its outcome is recorded separately. No publication is implied by an artifact build.
+Receipts for this continuation are named continuation-02-*.json. The previous ci-review.json documents the earlier batch. The fresh artifact-only workflow [46268498928](https://github.com/mahaddevelpoer/RayTechInstitute/actions/runs/46268498928) passed for commit fd9b128. Its source, content, static build, export, SEO and browser checks succeeded. Both hosting deployment steps and deployed-page verification were skipped as required for an artifact-only run. The exact commit and step results are recorded in continuation-02-ci.json. This batch has not been published.
 
 ## Regeneration
 
