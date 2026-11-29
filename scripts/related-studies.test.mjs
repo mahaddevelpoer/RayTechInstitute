@@ -2,10 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {loadTypescript} from './load-typescript.mjs';
 import physics from '../content/related-studies-2027/chapters/physics-1.mjs';
 import physics2 from '../content/related-studies-2027/chapters/physics-2.mjs';
 import maths from '../content/related-studies-2027/chapters/mathematics-1.mjs';
+import maths2 from '../content/related-studies-2027/chapters/mathematics-2.mjs';
 import english from '../content/related-studies-2027/chapters/english-1.mjs';
+import english2 from '../content/related-studies-2027/chapters/english-2.mjs';
 import physicsPaper from '../content/related-studies-2027/papers/multan-physics-2026-g1.mjs';
 import mathsPaper from '../content/related-studies-2027/papers/multan-mathematics-2026-g1.mjs';
 const data=JSON.parse(await fs.readFile('content/related-studies-2027/generated.json','utf8'));
@@ -62,4 +65,24 @@ test('Force and Motion excludes the deleted questions but keeps the one-dimensio
  assert.equal(156.8+19.6*8-4.9*8**2,0);assert.equal(800*.75/2,300);
  const answer=physics2.exercises.find(e=>e.group==='numerical'&&e.number==='2.5').answer;
  assert.match(answer,/10\.2 m/);assert.match(answer,/40\.8 m/);assert.match(answer,/opposite order/);
+});
+test('Functions chapter preserves both prescribed selections and explains invalid printed claims',()=>{
+ assert.equal(maths2.exercises.filter(e=>e.group==='Exercise 2.1').length,10);
+ assert.deepEqual(maths2.exercises.filter(e=>e.group==='Exercise 2.2').map(e=>e.number),['1','2','3']);
+ const dit=data.notes.find(n=>n.id==='related-dit-mathematics-ch2-exercises');assert.ok(dit);assert.match(dit.content,/questions 1 and 2/);assert.ok(!dit.content.includes('Exercise 2.2 question 3'));
+ assert.match(maths2.exercises.find(e=>e.group==='Exercise 2.1'&&e.number==='8').answer,/not valid as printed/);
+ assert.match(maths2.exercises.find(e=>e.group==='Exercise 2.1'&&e.number==='9').answer,/not bijective/);
+ assert.equal(40-10*1.5**2,17.5);assert.equal(40-10*1.7**2,11.100000000000001);
+ for(const names of Object.values(maths2.diagrams))for(const name of names)assert.ok(name.endsWith('.svg'));
+});
+test('Youth unit covers the exercise groups and retains grammar qualifications and Urdu translation',async()=>{
+ const counts={'Reading and Critical Thinking A':8,'Reading and Critical Thinking C':5,'Vocabulary and Grammar A':1,'Vocabulary and Grammar B':1,'Vocabulary and Grammar D':1,'Vocabulary and Grammar E':1,'Vocabulary and Grammar F':1,'Vocabulary and Grammar G':8,'Oral Communication':3,'Writing Skills':2};
+ for(const [group,count] of Object.entries(counts))assert.equal(english2.exercises.filter(e=>e.group===group).length,count,group);
+ assert.equal(english2.exerciseMcqs.length,15);assert.equal(english2.practice.length,25);
+ assert.match(english2.exercises.find(e=>e.group==='Vocabulary and Grammar D').answer,/Non-finite/);
+ assert.match(english2.exercises.find(e=>e.group==='Vocabulary and Grammar F').answer,/independence.*before event 1/);
+ assert.match(english2.exercises.find(e=>e.group==='Writing Skills'&&e.number==='B').answer,/اپنے ساتھ انصاف/);
+ for(const sample of english2.writingSamples){const length=sample.text.split(/\s+/).length;assert.ok(length>=sample.min&&length<=sample.max);}
+ const {noteStructuredData}=await loadTypescript('src/utils/study-resource-seo.ts');
+ for(const kind of ['notes','exercises']){const note=data.notes.find(n=>n.id===`related-bise2027-english-ch2-${kind}`);const schema=noteStructuredData(note,'Class 11','English','https://raytechinstitute.com/test/',[]);assert.deepEqual(schema['@graph'][0].inLanguage,kind==='exercises'?['en','ur']:['en']);}
 });

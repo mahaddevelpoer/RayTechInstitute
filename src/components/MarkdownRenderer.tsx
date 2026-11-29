@@ -60,7 +60,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
             </h3>
           ),
           p: ({ children }) => (
-            <p className="text-sm text-slate-700 leading-relaxed mb-4">
+            <p dir="auto" className="text-sm text-slate-700 leading-relaxed mb-4">
               {children}
             </p>
           ),

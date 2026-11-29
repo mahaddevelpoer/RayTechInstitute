@@ -8,7 +8,7 @@ export function studyResourceKeywords(classTitle: string, subjectTitle: string, 
 export function noteStructuredData(note: NoteItem, classTitle: string, subjectTitle: string, canonical: string, topics: string[]) {
   const origin = new URL(canonical).origin;
   const subjectPath = `/classes/${note.classSlug}/${note.subjectSlug}/`;
-  const bilingual = /English\s+(?:and|\+)\s+Urdu/i.test(`${note.description} ${note.content || ''}`);
+  const bilingual = /English\s+(?:and|\+)\s+Urdu/i.test(`${note.description} ${note.content || ''}`) || (/Urdu translation/i.test(note.content || '') && /[\u0600-\u06ff]/.test(note.content || ''));
   return {
     '@context': 'https://schema.org',
     '@graph': [{
