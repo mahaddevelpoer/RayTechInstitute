@@ -1,0 +1,12 @@
+{
+  "revision": "fc15959ad987e27be09d20d07f634733b6b99072",
+  "sitemapSha256": "af99f185ca2219398a237231f9b86398b105454f03ca207a0ec4688b081ff489",
+  "samples": {
+    "/": "1ac4b535984bce8b13575f7e5177c38bed2cd4d7f21ff6407944f5bb381e9602",
+    "/sitemap.xml": "af99f185ca2219398a237231f9b86398b105454f03ca207a0ec4688b081ff489",
+    "/blogs/hec-china-scholarship-2027-28-deadline-application-guide/": "e0301c429d97a00b9b0ae53aa8e4cf1fbc5ac10e967a02119c6f3c85c61b5d78",
+    "/classes/dit-intermediate/": "566450bf06a14468a3976e8f8e56039c5c4edfbb34e6e5ba80e27b382d59fdcf"
+  },
+  "unchangedFiles": 3510,
+  "adsSha256": "2a1ad751e0e400d22fc090e011c12d13980e75bbeac262226d8a9a9014d94e08"
+}
