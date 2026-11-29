@@ -2,12 +2,13 @@
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import physics1 from '../content/related-studies-2027/chapters/physics-1.mjs';
+import physics2 from '../content/related-studies-2027/chapters/physics-2.mjs';
 import mathematics1 from '../content/related-studies-2027/chapters/mathematics-1.mjs';
 import english1 from '../content/related-studies-2027/chapters/english-1.mjs';
 import physicsPaper from '../content/related-studies-2027/papers/multan-physics-2026-g1.mjs';
 import mathsPaper from '../content/related-studies-2027/papers/multan-mathematics-2026-g1.mjs';
 const root='content/related-studies-2027';
-const authored=[physics1,mathematics1,english1];
+const authored=[physics1,physics2,mathematics1,english1];
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const manifests=JSON.parse(await fs.readFile('docs/reviews/dit-related-studies-20261129/source-review.json','utf8'));
 const pdfManifest=JSON.parse(await fs.readFile(root+'/pdf-manifest.json','utf8').catch(()=>'{}'));

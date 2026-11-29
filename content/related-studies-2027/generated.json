@@ -55,6 +55,14 @@
       "isActive": true
     },
     {
+      "id": "chapter-related-bise2027-physics-ch2",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "title": "Force and Motion",
+      "isActive": true
+    },
+    {
       "id": "chapter-related-bise2027-mathematics-ch1",
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
@@ -110,6 +118,36 @@
       "lastUpdated": "2026-11-29",
       "content": "## How to use these exercise solutions\n\nAttempt each textbook question before reading its solution. Exercise and question numbers are preserved, while prompts are concise study adaptations. Short answers, constructed responses, long answers and numericals are separate from the independent MCQ bank. The original textbook remains the reference for exact wording.\n\n## Choose your study section\n\n[Chapter notes](/classes/11th-class/physics/notes/related-bise2027-physics-ch1-notes/) | [Solved textbook exercises](/classes/11th-class/physics/notes/related-bise2027-physics-ch1-exercises/) | [Independent MCQ practice](/classes/11th-class/physics/mcqs/?chapter=1) | [Past papers](/classes/11th-class/physics/past-papers/)\n\n## Syllabus selection\n\nPunjab BISE Grade 11, Annual Examination 2027, supplied ALP PDF page 33. Sections 1.1 and 1.2 are excluded. This BISE selection must not be used as the DIT selection.\n\n## Excluded material\n\n- **topics:** 1.1 Physical quantities and their units; 1.2 International system of units.\n\n- **mcqs:** 1.2; 1.3; 1.4; 1.14; 1.16.\n\n- **short:** 1.1; 1.3; 1.4; 1.5.\n\n- **crq:** 1.1; 1.3; 1.5; 1.6; 1.7; 1.8; 1.9; 1.11.\n\n- **long:** 1.3(b).\n\n- **numerical:** 1.1; 1.2; 1.8.\n\n## Short-answer exercises\n\n### Short-answer exercises question 1.2\n\nWhat rules apply to significant figures in multiplication/division and addition/subtraction?\n\nFor multiplication or division, report as many significant figures as the least precise measured factor. For addition or subtraction, report to the least precise decimal place. For example, 2.4 × 3.12 = 7.488 becomes 7.5, while 12.0 + 0.34 = 12.34 becomes 12.3. These are two different rules.\n\n**Source:** textbook printed page 16.\n\n### Short-answer exercises question 1.6\n\nFind the dimensions of kinetic energy K = ½mv².\n\nThe factor ½ is dimensionless. [K] = [m][v]² = M(LT⁻¹)² = ML²T⁻². Its SI unit is kg m² s⁻², the joule.\n\n**Source:** textbook printed page 16.\n\n### Short-answer exercises question 1.7\n\nCount significant figures in 37 km, 0.002953 m, 7.5034 cm and 200.0 m.\n\n(i) 37: two. (ii) 0.002953: four; leading zeros do not count. (iii) 7.5034: five; the internal zero counts. (iv) 200.0: four; the decimal point makes the trailing zeros significant.\n\n**Source:** textbook printed page 16.\n\n### Short-answer exercises question 1.8\n\nState the dimensions of Planck constant and angular velocity.\n\nFrom E = hf, [h] = [E]/[f] = ML²T⁻²/T⁻¹ = ML²T⁻¹. Angular displacement is dimensionless, so angular velocity has dimensions T⁻¹. The SI units are J s and rad s⁻¹ respectively.\n\n**Source:** textbook printed page 16.\n\n## Constructed-response exercises\n\n### Constructed-response exercises question 1.2\n\nA 1 mm scale gives records 0.4235 m, 0.42 m and 0.424 m. Which record is appropriate?\n\n0.424 m is reported to the millimetre, matching the stated scale. 0.4235 m claims a half-millimetre digit beyond that convention; 0.42 m discards the millimetre information. This checks justified reporting, not whether the chosen number is independently accurate.\n\n**Source:** textbook printed page 16.\n\n### Constructed-response exercises question 1.4\n\nIf P = Q + R and both Q and R have dimensions MLT, find [P] and its SI unit. What if their dimensions differ?\n\n[P] = MLT and its SI unit is kg m s. If Q and R have different dimensions, their direct sum is physically inconsistent. One cannot assign valid dimensions to P from that invalid addition without correcting the equation.\n\n**Source:** textbook printed pages 16, 17.\n\n### Constructed-response exercises question 1.10\n\nWhat is a dimensionless quantity? Give an example.\n\nIt has no net powers of base dimensions. Strain is ΔL/L, so its dimensions are L/L = 1. Dimensionless does not mean zero: strain may be 0.002. Angles may be labelled in radians while remaining dimensionless in dimensional analysis.\n\n**Source:** textbook printed page 17.\n\n### Constructed-response exercises question 1.12\n\nRound 0.02055 and 4656.5 to three significant figures in scientific notation.\n\n(a) The first three significant digits are 2, 0 and 5. The next digit is 5, so round upward: 0.0206 = 2.06 × 10⁻². (b) Retain 4, 6 and 5; the next digit is 6, so obtain 4660 = 4.66 × 10³. Scientific notation removes ambiguity about the final zero.\n\n**Source:** textbook printed page 17.\n\n## Comprehensive exercises\n\n### Comprehensive exercises question 1.1\n\nExplain measurement uncertainty and uncertainty in a digital instrument.\n\nUncertainty expresses the limited information supplied by a measurement. State a value with an interval x ± Δx and identify how Δx was estimated. Instrument resolution, repeatability and calibration can contribute. A digital display changes in steps; a display that changes by 0.01 g has 0.01 g resolution. A classroom estimate may use ±0.01 g, but a manufacturer may specify additional error. More display digits do not remove calibration bias. Explain the convention used before doing a numerical calculation.\n\n**Source:** textbook printed page 17.\n\n### Comprehensive exercises question 1.2\n\nDistinguish precision and accuracy using measurement examples.\n\nSuppose a reference length is 10.00 cm. Results 10.49, 10.50 and 10.51 cm are closely grouped, so they are precise, but their mean is far from the reference and they are inaccurate. Results 9.8, 10.2 and 10.0 cm have a mean close to the reference but greater spread. Improve accuracy by investigating calibration and systematic error; improve precision by using suitable resolution and consistent technique. Repetition can estimate random scatter but cannot, by itself, correct a common offset.\n\n**Source:** textbook printed page 17.\n\n### Comprehensive exercises question 1.3(a)\n\nDefine significant figures, explain their purpose and describe pendulum timing uncertainty.\n\nSignificant figures are the justified digits of a measurement, including its final estimated digit. They communicate the precision of the result and prevent unsupported digits from appearing in a calculated answer. For a pendulum, time N whole oscillations, calculate T = t/N and repeat the measurement. Estimate the elapsed-time uncertainty from the instrument and observed timing scatter. If the count N is exact, ΔT = Δt/N. For instance, t = 32.0 ± 0.2 s for 20 oscillations gives T = 1.60 ± 0.01 s. The ALP excludes part (b), so its density calculation is not part of this BISE exercise page.\n\n**Source:** textbook printed pages 17, 18.\n\n### Comprehensive exercises question 1.4\n\nExplain dimensional formulas and give two uses.\n\nA dimensional formula expresses a quantity using powers of base quantities. Speed is distance/time, giving LT⁻¹. Force is mass × acceleration, giving MLT⁻². First, dimensional analysis checks homogeneity: quantities added or equated must have matching dimensions. Second, it can suggest a dependence such as F = k mv²/r by matching exponents. It cannot determine a dimensionless numerical constant or prove that all physical assumptions are valid.\n\n**Source:** textbook printed page 18.\n\n### Comprehensive exercises question 1.5\n\nCheck v = √(Tℓ/m) for a wave on a string, where T denotes tension.\n\nUse different labels mentally for tension and the time dimension. Tension has force dimensions MLT⁻². Therefore [Tℓ/m] = (MLT⁻²)L/M = L²T⁻². Taking the square root gives LT⁻¹, matching speed. The relation is dimensionally homogeneous; this check does not by itself establish the model's physical assumptions.\n\n**Source:** textbook printed page 18.\n\n## Numerical exercises\n\n### Numerical exercises question 1.3\n\nA rectangle measures 18.3 cm by 14.60 cm. Calculate its area with appropriate significant figures.\n\nA = length × width = 18.3 × 14.60 = 267.18 cm². The inputs have three and four significant figures, so report three: **267 cm²**, or 2.67 × 10² cm². Keep 267.18 during working, not as the final measured result.\n\n**Source:** textbook printed page 18.\n\n### Numerical exercises question 1.4\n\nAdd masses 3.197, 0.068, 13.9 and 3.28 kg to appropriate precision.\n\nSum = 3.197 + 0.068 + 13.9 + 3.28 = 20.445 kg. The least precise input, 13.9 kg, is given to one decimal place. Round the final sum to that place: **20.4 kg**. Do not round every input before adding.\n\n**Source:** textbook printed page 18.\n\n### Numerical exercises question 1.5\n\nFor d = 1.22 cm and L = 5.35 cm measured with 0.01 cm least count, calculate cylinder volume and uncertainty.\n\nV = πd²L/4 = π(1.22)²(5.35)/4 ≈ 6.254 cm³. Following the chapter's maximum-uncertainty convention, Δd = ΔL = 0.01 cm. Then ΔV/V ≈ 2(0.01/1.22) + 0.01/5.35 ≈ 0.01826. Hence ΔV ≈ 0.114 cm³, rounded to 0.1 cm³, and **V ≈ (6.3 ± 0.1) cm³**. The printed key states 6.2 ± 0.1 cm³; using the displayed inputs and rounding once gives 6.3. Do not silently alter d or L to reproduce a printed key.\n\n**Source:** textbook printed page 18.\n\n### Numerical exercises question 1.6\n\nCheck vf² - vi² = 2aS dimensionally.\n\nBoth velocity-square terms have dimensions (LT⁻¹)² = L²T⁻². Their difference has the same dimensions. On the right, 2 is dimensionless and [aS] = (LT⁻²)L = L²T⁻². The equation is dimensionally consistent. This does not independently derive the constant-acceleration equation.\n\n**Source:** textbook printed page 18.\n\n### Numerical exercises question 1.7\n\nCheck E = mc² dimensionally.\n\nEnergy has dimensions ML²T⁻². The right side has [m][c]² = M(LT⁻¹)² = ML²T⁻². Thus the equation is dimensionally consistent. Dimensional analysis alone does not derive Einstein's mass-energy relation.\n\n**Source:** textbook printed page 18.\n\n## Textbook exercise MCQs\n\nThese are separate from the independent practice bank. Source ambiguities are explained rather than silently assigned an unsupported key.\n\n### Textbook MCQ 1.1\n\nWhat beneficial purpose is emphasised for discoveries in physics?\n\n**Answer / source note:** The betterment of mankind. Physics is applied to improve human understanding and useful technology.\n\n**Source:** textbook printed page 14.\n\n### Textbook MCQ 1.5\n\nWhat is the robust definition of significant figures?\n\n**Answer / source note:** Accurately known digits plus the first estimated digit. The definition describes justified measurement digits. The printed “all of the above” alternative also associates digit count with accuracy; digit count alone cannot establish accuracy. Treat that alternative as a source ambiguity, not a reason to equate precision and accuracy.\n\n**Source:** textbook printed page 15.\n\n### Textbook MCQ 1.6\n\nHow many significant figures are in 2500.0 kg?\n\n**Answer / source note:** Five. The decimal notation explicitly retains the trailing zeros.\n\n**Source:** textbook printed page 15.\n\n### Textbook MCQ 1.7\n\nReport 12 kg + 2.02 kg + 5.1 kg to appropriate precision.\n\n**Answer / source note:** 19 kg. The 12 kg input limits the sum to the nearest kilogram.\n\n**Source:** textbook printed page 15.\n\n### Textbook MCQ 1.8\n\nReport 1.126 - 0.97268 to appropriate precision.\n\n**Answer / source note:** 0.153. Round the difference 0.15332 to three decimal places.\n\n**Source:** textbook printed page 15.\n\n### Textbook MCQ 1.9\n\nReport 2.8723 × 1.6 to appropriate significant figures.\n\n**Answer / source note:** 4.6. The unrounded product is 4.59568; 1.6 limits the result to two significant figures.\n\n**Source:** textbook printed page 15.\n\n### Textbook MCQ 1.10\n\nReport 45.2 / 6.0 to appropriate significant figures.\n\n**Answer / source note:** 7.5. The divisor has two significant figures.\n\n**Source:** textbook printed page 15.\n\n### Textbook MCQ 1.11\n\nHow is 24.4 m × 100 m / 5.0 m reported in the intended two-significant-figure option?\n\n**Answer / source note:** 4.9 × 10² m. The arithmetic gives 488 m. The intended option rounds to two figures, assuming 100 m is exact or has at least two significant figures. The source does not explicitly mark the significance of its trailing zeros, so the assumption must be stated.\n\n**Source:** textbook printed page 15.\n\n### Textbook MCQ 1.12\n\nWhat is the dimensional ratio force/energy?\n\n**Answer / source note:** L⁻¹. (MLT⁻²)/(ML²T⁻²) = L⁻¹.\n\n**Source:** textbook printed page 15.\n\n### Textbook MCQ 1.13\n\nWhich listed pair has different dimensions?\n\n**Answer / source note:** Moment of inertia and torque. Moment of inertia is ML²; torque is ML²T⁻². The other listed pairs share dimensional formulas.\n\n**Source:** textbook printed page 15.\n\n### Textbook MCQ 1.15\n\nWhat measurement feature is directly limited by least count?\n\n**Answer / source note:** Precision. Least count limits resolution. Accuracy additionally depends on calibration and other errors.\n\n**Source:** textbook printed page 16.\n\n## Sources and syllabus\n\n[Supplied Physics textbook](https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Full%20Book%20PDF.pdf), printed pages 1-18. User-supplied PECTAA ALP notification dated 6 November 2026, Annual Examination 2027; PDF page 33. Original RayTech study answers; these are not official board marking schemes.\n",
       "fileSize": "148 KB"
+    },
+    {
+      "id": "related-bise2027-physics-ch2-notes",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "chapterTitle": "Force and Motion",
+      "title": "11th Class Physics Ch 2: Force and Motion Notes",
+      "description": "Force and motion connect changes in velocity with forces, impulse and momentum. Study scalar and vector products, constant-acceleration formulas, projectile motion and retained one-dimensional collision methods. Use the separate numbered exercises to practise calculations and explain assumptions. Graphical derivations, rocket propulsion and excluded two-dimensional collision questions are omitted from this BISE selection.",
+      "resourceKind": "notes",
+      "pdfUrl": "/documents/related-studies-2027/related-bise2027-physics-ch2-notes.pdf",
+      "downloadCount": 0,
+      "lastUpdated": "2026-11-29",
+      "content": "## Choose your study section\n\n[Chapter notes](/classes/11th-class/physics/notes/related-bise2027-physics-ch2-notes/) | [Solved textbook exercises](/classes/11th-class/physics/notes/related-bise2027-physics-ch2-exercises/) | [Independent MCQ practice](/classes/11th-class/physics/mcqs/?chapter=2) | [Past papers](/classes/11th-class/physics/past-papers/)\n\n## Syllabus selection\n\nPunjab BISE Grade 11, Annual Examination 2027, supplied ALP PDF page 33. Sections 2.1 and 2.2, graphical derivations of motion equations, two-dimensional collision material, rocket propulsion and the specifically listed examples/questions are excluded. The one-dimensional part of comprehensive question 2.8 remains. This selection has not been certified for PBTE DIT.\n\n## How do forces change motion?\n\nMotion changes when velocity changes in magnitude or direction. Net external force controls the rate of momentum change: F_net = dp/dt. For a body of constant mass this becomes F_net = ma. A zero net force means constant velocity, which may be zero; it does not require an object already moving to stop.\n\n**Easy idea:** force ko sirf movement se na jorein. Net force velocity ko change karta hai. Object seedhi line mein constant speed se chal raha ho toh us par net force zero ho sakti hai.\n\n## Scalar and vector products\n\nThe scalar product A · B = ABcosθ gives a scalar. With component notation it is A_xB_x + A_yB_y + A_zB_z. For nonzero vectors, it is zero when they are perpendicular, positive for an acute angle and negative for an obtuse angle. At a fixed magnitude it is greatest when the vectors point in the same direction. Work done by a constant force is F · s, so only the displacement-parallel component contributes.\n\nThe vector product A × B has magnitude ABsinθ and a direction perpendicular to the plane of the two vectors. Curl the right-hand fingers from A toward B; the thumb gives A × B. Reversing the order reverses the result: B × A = −(A × B). The cross product is greatest at 90° and is zero for parallel or antiparallel vectors.\n\n| Feature | Scalar product | Vector product |\n| --- | --- | --- |\n| Result | Scalar | Vector |\n| Magnitude expression | ABcosθ, with its sign | ABsinθ for 0° ≤ θ ≤ 180° |\n| Reverse the order | No change | Direction reverses |\n| Perpendicular inputs | Zero | Maximum magnitude for fixed A,B |\n| Parallel inputs | Maximum positive value in same direction | Zero |\n\n**Worked check:** take A = 3i and B = 4j. Their dot product is 0, while A × B = 12k. A scalar cannot literally equal a vector. When a textbook asks for their equality, interpret it as comparing the scalar-product value with the cross-product magnitude under the stated angle conditions.\n\n## Constant-acceleration equations\n\nFor motion along one axis with constant acceleration, use v = u + at, s = ut + ½at² and v² = u² + 2as. Choose the positive direction before assigning signs. These formulas do not generally apply unchanged to variable acceleration. Their graphical derivations are excluded by the supplied ALP, so this guide uses the equations without the deleted graphical proof.\n\nFor example, if a trolley begins at 2 m/s and accelerates at 3 m/s² for 4 s, its velocity is 14 m/s and its displacement is 2(4) + ½(3)(4²) = 32 m. State displacement with a direction when needed. Distance and displacement agree here only because the trolley does not reverse direction.\n\n## Momentum and impulse\n\nLinear momentum p = mv is a vector with unit kg m/s. Newton’s momentum form F_net = dp/dt gives the impulse relation J = ∫F_net dt = Δp. For a constant or average net force, J = F_avgΔt. Its unit N s is equivalent to kg m/s.\n\nA 40 N average force acting for 0.20 s changes momentum by 8 N s. A longer stopping time gives a smaller average stopping force for the same momentum change. This is why deformable landing surfaces can reduce impact forces; they do not magically remove the need to stop the person’s momentum.\n\nFor a system, internal interaction forces cancel in pairs when considering total momentum. Total momentum is conserved when the net external impulse is zero or negligible during the interaction. Individual bodies can change momentum while the system total remains the same.\n\n## Projectile motion step by step\n\nUse the ideal model: uniform downward g, negligible air resistance and no powered thrust after launch. If launch speed is u at angle θ above the horizontal, horizontal velocity stays ucosθ and vertical velocity changes as u sinθ − gt. Positions relative to the launch point are x = ucosθ t and y = u sinθ t − ½gt².\n\nAt the highest point, vertical velocity is zero, but acceleration is still downward with magnitude g. Horizontal velocity remains nonzero unless the launch is vertical. A zero vertical velocity is therefore not evidence of zero acceleration.\n\nFor landing at the same height as launch:\n\n| Quantity | Formula | Important condition |\n| --- | --- | --- |\n| Time to highest point | u sinθ/g | Upward component is brought to zero |\n| Total flight time | 2u sinθ/g | Equal launch and landing heights |\n| Maximum height above launch | u²sin²θ/(2g) | No drag |\n| Horizontal range | u²sin2θ/g | Equal launch and landing heights |\n\nRange is maximum at 45° for a fixed launch speed in this model, because sin2θ cannot exceed 1. Complementary angles θ and 90° − θ give equal ranges. The maximum-height expression uses sin²θ, so maximum height for a fixed speed instead occurs with vertical launch at 90°.\n\nFor horizontal release from a moving aircraft, the released object retains the aircraft’s initial horizontal velocity. Its initial vertical velocity is zero, so fall time from height h is √(2h/g). Multiply that time by horizontal speed to find the release distance in the ideal no-drag model. Do not insert an equal-height projectile range formula when the launch and landing heights differ.\n\n## One-dimensional collisions\n\nFor an isolated two-body interaction, m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂, with signs measured along one common axis. In an elastic collision the total kinetic energy also remains constant. Combining these laws gives u₁ − u₂ = −(v₁ − v₂): the relative speed of approach equals the relative speed of separation.\n\nIn an inelastic collision kinetic energy is not conserved, although total energy still is. Some kinetic energy becomes deformation, heat or sound. If the objects stick together, their common velocity is V = (m₁u₁ + m₂u₂)/(m₁ + m₂). This is the retained one-dimensional part of comprehensive question 2.8. The deleted numerical questions 2.10-2.12 are not reinstated merely because they involve a related topic.\n\n**Original worked example:** a 2 kg cart moving at 3 m/s sticks to a 1 kg cart initially at rest. Momentum before is 6 kg m/s. The common velocity is 6/3 = 2 m/s. Initial kinetic energy is 9 J and final kinetic energy is 6 J; the 3 J difference has become other forms of energy.\n\n## Common mistakes to avoid\n\n1. Do not set projectile acceleration to zero at its highest point.\n2. Use the same sign convention for all momenta in a collision.\n3. Distinguish total energy conservation from kinetic-energy conservation.\n4. A dropped object inherits the velocity of its moving carrier at release.\n5. Convert kilometres to metres before combining a height with g in SI units.\n6. Treat excluded question numbers as excluded even when similar explanations remain elsewhere in the retained syllabus.\n\n## Sources and syllabus\n\n[Supplied Physics textbook](https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Full%20Book%20PDF.pdf), printed pages 19-47. User-supplied PECTAA ALP notification dated 6 November 2026, Annual Examination 2027; PDF page 33. Original RayTech study answers; these are not official board marking schemes.",
+      "fileSize": "110 KB"
+    },
+    {
+      "id": "related-bise2027-physics-ch2-exercises",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "chapterTitle": "Force and Motion",
+      "title": "11th Class Physics Ch 2: Solved Textbook Exercises",
+      "description": "Work through Force and Motion using separately numbered textbook exercise solutions. Follow the Punjab BISE ALP 2027 selection, read each method and check numerical results. Exercise answers and source issues are kept separate from independent multiple-choice practice.",
+      "resourceKind": "exercises",
+      "pdfUrl": "/documents/related-studies-2027/related-bise2027-physics-ch2-exercises.pdf",
+      "downloadCount": 0,
+      "lastUpdated": "2026-11-29",
+      "content": "## How to use these exercise solutions\n\nAttempt each textbook question before reading its solution. Exercise and question numbers are preserved, while prompts are concise study adaptations. Short answers, constructed responses, long answers and numericals are separate from the independent MCQ bank. The original textbook remains the reference for exact wording.\n\n## Choose your study section\n\n[Chapter notes](/classes/11th-class/physics/notes/related-bise2027-physics-ch2-notes/) | [Solved textbook exercises](/classes/11th-class/physics/notes/related-bise2027-physics-ch2-exercises/) | [Independent MCQ practice](/classes/11th-class/physics/mcqs/?chapter=2) | [Past papers](/classes/11th-class/physics/past-papers/)\n\n## Syllabus selection\n\nPunjab BISE Grade 11, Annual Examination 2027, supplied ALP PDF page 33. Sections 2.1 and 2.2, graphical derivations of motion equations, two-dimensional collision material, rocket propulsion and the specifically listed examples/questions are excluded. The one-dimensional part of comprehensive question 2.8 remains. This selection has not been certified for PBTE DIT.\n\n## Excluded material\n\n- **topics:** 2.1 Scalars; 2.2 Vectors; Only graphical derivations of equations of motion; 2.10 Elastic collision in two dimensions; 2.11 Inelastic collision in two dimensions; 2.12 Rocket propulsion; Examples 2.1 and 2.4.\n\n- **mcqs:** 2.8.\n\n- **short:** 2.7.\n\n- **crq:** 2.3; 2.4.\n\n- **long:** 2.3; 2.7; 2.8: only the two-dimensional part.\n\n- **numerical:** 2.4; 2.10; 2.11; 2.12.\n\n## Short-answer exercises\n\n### Short-answer exercises question 2.1\n\nRight-hand direction rule for a vector product.\n\nCurl the right-hand fingers from the first vector toward the second through the smaller angle. The extended thumb gives the perpendicular direction of their cross product. Reversing the input order reverses the direction.\n\n**Source:** textbook printed page 45.\n\n### Short-answer exercises question 2.2\n\nImpulse and momentum change.\n\nImpulse is the time integral of net force: J = ∫F_net dt. Integrating F_net = dp/dt gives J = p_f − p_i. For a constant net force J = F_netΔt. Unit: N s = kg m/s.\n\n**Source:** textbook printed page 45.\n\n### Short-answer exercises question 2.3\n\nElastic and inelastic collisions.\n\nIn both types, total momentum is conserved when external impulse is negligible. In an elastic collision total kinetic energy is also conserved. In an inelastic collision it is not; energy transfers to other forms such as deformation and heat. Sticking is a special, perfectly inelastic case.\n\n**Source:** textbook printed page 45.\n\n### Short-answer exercises question 2.4\n\nNewton’s second law in momentum form.\n\nFor constant mass, Δp = mΔv; dividing by Δt and taking the limit gives dp/dt = m dv/dt = ma. Newton’s second law is F_net = dp/dt, reducing to F_net = ma for constant mass. Use the resultant force rather than one arbitrarily selected force.\n\n**Source:** textbook printed page 45.\n\n### Short-answer exercises question 2.5\n\nCondition for conservation of linear momentum.\n\nThe total linear momentum of a system remains constant when net external force is zero over the interval, or more generally when the total external impulse over that interval is zero. Internal forces can change the individual momenta but not their vector sum.\n\n**Source:** textbook printed page 45.\n\n### Short-answer exercises question 2.6\n\nMaximum range angle.\n\nFor equal launch and landing heights, R = u²sin2θ/g. With fixed u and g, the largest value of sin2θ is 1. Thus 2θ = 90° and θ = 45°, giving R_max = u²/g. This conclusion assumes no air resistance and level landing.\n\n**Source:** textbook printed page 46.\n\n### Short-answer exercises question 2.8\n\nHeight from a stated maximum possible range.\n\nThe given maximum possible range is R_max = u²/g = 800 m. For a launch at 60°, H = u²sin²60°/(2g) = (800/2)(3/4) = **300 m**. Here 800 m is the maximum range over all launch angles, not the actual range at 60°.\n\n**Source:** textbook printed page 46.\n\n## Constructed-response exercises\n\n### Constructed-response exercises question 2.1\n\nAiming directly at a stationary bird.\n\nThe projectile follows a downward-curving path because of gravity. A bullet aimed exactly along the straight line to a stationary bird falls below that line during flight and can miss below the target. This differs from the separate situation where the target begins falling at the instant of firing.\n\n**Source:** textbook printed page 46.\n\n### Constructed-response exercises question 2.2\n\nLanding on sand rather than concrete.\n\nFor similar initial momentum and a complete stop, the magnitude of momentum change is similar. Sand deforms and generally increases stopping time and distance, reducing the average stopping force through F_avg = Δp/Δt. Concrete produces a much shorter stopping interval and a larger force. This comparison does not mean every sand landing is harmless.\n\n**Source:** textbook printed page 46.\n\n### Constructed-response exercises question 2.5\n\nAir resistance and projectile height/range.\n\nIn still air, drag opposes the projectile’s velocity. On ascent it adds to the downward effect opposing upward motion, reducing the maximum height. It also reduces horizontal speed, generally shortening range relative to the same ideal launch without drag. The trajectory is no longer the simple symmetric parabola of the no-drag model.\n\n**Source:** textbook printed page 46.\n\n## Comprehensive exercises\n\n### Comprehensive exercises question 2.1\n\nScalar product and its characteristics.\n\nDefine A · B = ABcosθ, a scalar. In Cartesian components it equals A_xB_x + A_yB_y + A_zB_z. It is commutative, A · B = B · A, and distributes over addition. A · A = A². For nonzero perpendicular vectors it is zero; for parallel vectors in the same direction it is AB, while opposite directions give −AB. Unit-vector identities are i · i = j · j = k · k = 1 and i · j = j · k = k · i = 0. A physical application is W = F · s for constant force. The sign distinguishes energy transfer into or out of the body by that force.\n\n**Source:** textbook printed page 46.\n\n### Comprehensive exercises question 2.2\n\nVector product and its characteristics.\n\nThe vector A × B is perpendicular to the input plane, has magnitude ABsinθ and follows the right-hand rule. It is anticommutative: A × B = −B × A. It distributes over addition and is zero for parallel vectors, including A × A = 0. For fixed nonzero magnitudes its maximum occurs at θ = 90°. The cyclic identities are i × j = k, j × k = i and k × i = j; reversing any pair changes the sign. For components, expand the determinant whose rows are i,j,k; A_x,A_y,A_z; B_x,B_y,B_z. A physical example is torque r × F.\n\n**Source:** textbook printed page 46.\n\n### Comprehensive exercises question 2.4\n\nExplain ideal projectile motion.\n\nA projectile moves after launch under gravity alone in the ideal model. Resolve the initial velocity into ucosθ horizontally and u sinθ vertically. Since a_x = 0, x = ucosθ t. Since a_y = −g, y = u sinθ t − ½gt² and v_y = u sinθ − gt. For a nonvertical launch, eliminate t to obtain y = x tanθ − gx²/(2u²cos²θ), which is a parabola. Horizontal and vertical motions share the same time but evolve independently. State the assumptions of uniform gravity and negligible drag.\n\n**Source:** textbook printed page 46.\n\n### Comprehensive exercises question 2.5\n\nDerive flight time, height and range.\n\nFor a projectile landing at its launch height, 0 = u sinθ T − ½gT². Discard the launch root T = 0 to obtain **T = 2u sinθ/g**. At the highest point v_y = 0; use 0 = u²sin²θ − 2gH to obtain **H = u²sin²θ/(2g)**. Horizontal velocity is ucosθ, so **R = (ucosθ)T = u²sin2θ/g**. These are algebraic derivations for projectile motion; the separately deleted graphical derivation of the three one-axis motion equations is not used.\n\n**Source:** textbook printed page 46.\n\n### Comprehensive exercises question 2.6\n\nOne-dimensional elastic collision and relative speed.\n\nLet u₁,u₂ be initial velocities and v₁,v₂ final velocities. Momentum conservation gives m₁(u₁ − v₁) = m₂(v₂ − u₂). Kinetic-energy conservation gives m₁(u₁² − v₁²) = m₂(v₂² − u₂²). Factor the difference of squares. For a nontrivial collision, divide the second equation by the first to obtain u₁ + v₁ = v₂ + u₂, hence **u₁ − u₂ = −(v₁ − v₂)**. Thus approach and separation relative speeds have equal magnitudes. Combining with momentum gives v₁ = [(m₁ − m₂)u₁ + 2m₂u₂]/(m₁ + m₂), and v₂ = [2m₁u₁ + (m₂ − m₁)u₂]/(m₁ + m₂). If the divided momentum-transfer term is zero, handle that unchanged-velocity case directly rather than dividing by zero.\n\n**Source:** textbook printed page 46.\n\n### Comprehensive exercises question 2.8 (one dimension)\n\nRetained one-dimensional inelastic collision.\n\nIn an inelastic collision the system can conserve total momentum while losing kinetic energy to deformation, heat and sound. For a one-dimensional perfectly inelastic collision, m₁u₁ + m₂u₂ = (m₁ + m₂)V, hence V = (m₁u₁ + m₂u₂)/(m₁ + m₂). Compare K_i = ½m₁u₁² + ½m₂u₂² with K_f = ½(m₁ + m₂)V² to find converted kinetic energy. For positive masses the loss is ½[m₁m₂/(m₁ + m₂)](u₁ − u₂)². Total energy is conserved when all forms are counted. The two-dimensional portion of the source question is excluded and is not solved here.\n\n**Source:** textbook printed page 46.\n\n## Numerical exercises\n\n### Numerical exercises question 2.1\n\nAngle from cross- and scalar-product values.\n\nFor nonzero vectors, ∣A × B∣ = ABsinθ = 4√3 and A · B = ABcosθ = 4. Divide: tanθ = √3. The positive dot product requires an acute angle, so **θ = 60°**.\n\n**Source:** textbook printed page 46.\n\n### Numerical exercises question 2.2\n\nStone released from an ascending helicopter.\n\nTake upward as positive. At release y₀ = 156.8 m, u = +19.6 m/s and a = −9.8 m/s². Ground arrival satisfies 0 = 156.8 + 19.6t − 4.9t². Dividing by 4.9 gives t² − 4t − 32 = 0 = (t − 8)(t + 4). Discard the negative-time root: **t = 8.0 s**. The stone is not initially at rest relative to the ground.\n\n**Source:** textbook printed page 46.\n\n### Numerical exercises question 2.3\n\nEqual magnitudes of vector sum and difference.\n\nSquare the equality: (A + B) · (A + B) = (A − B) · (A − B). Expanding gives A² + B² + 2A · B = A² + B² − 2A · B, so A · B = 0. Therefore nonzero A and B are perpendicular, **θ = 90°**. If either vector is zero, the equality still holds but its angle is undefined.\n\n**Source:** textbook printed page 47.\n\n### Numerical exercises question 2.5\n\nBall launched at 20 m/s and 45°.\n\nUse g = 9.8 m/s² and level landing. **(a)** T = 2(20)sin45°/9.8 = **2.89 s**. **(b)** H = 20²sin²45°/(2 × 9.8) = **10.2 m**. **(c)** R = 20²sin90°/9.8 = **40.8 m**, about 41 m. The source answer line puts the range and height values in the opposite order from parts (b) and (c); match each value to its physical quantity.\n\n**Source:** textbook printed page 47.\n\n### Numerical exercises question 2.6\n\nImpulse from 50 N over 0.50 s.\n\nJ = FΔt = 50 × 0.50 = **25 N s**. The 20 g mass is not needed for this impulse calculation. The direction is that of the net force.\n\n**Source:** textbook printed page 47.\n\n### Numerical exercises question 2.7\n\nMomentum change from a football kick.\n\n**(a)** Δp = F_avgΔt = 240 × 0.25 = **60 N s**, equivalently 60 kg m/s. **(b)** The momentum change points in the direction of the average net force. The final momentum itself need not point in that direction if there was an initial momentum component elsewhere.\n\n**Source:** textbook printed page 47.\n\n### Numerical exercises question 2.8\n\nHorizontal release from 8 km height.\n\nIn the ideal no-drag model, u_y = 0, h = 8000 m and v_x = 200 m/s. Fall time t = √(2h/g) = √(16000/9.8) ≈ 40.41 s. Release distance x = v_xt = 200(40.41) ≈ **8.08 × 10³ m = 8.08 km** before the target. This is a textbook mechanics model; wind and drag are not included.\n\n**Source:** textbook printed page 47.\n\n### Numerical exercises question 2.9\n\nEqual range at complementary angles.\n\nR(θ) = u²sin2θ/g. For θ′ = 90° − θ, sin2θ′ = sin(180° − 2θ) = sin2θ, hence R(θ′) = R(θ). Therefore **R/R′ = 1** whenever the common range is nonzero. At limiting angles with zero range, equality remains true but the quotient 0/0 is undefined.\n\n**Source:** textbook printed page 47.\n\n## Textbook exercise MCQs\n\nThese are separate from the independent practice bank. Source ambiguities are explained rather than silently assigned an unsupported key.\n\n### Textbook MCQ 2.1\n\nCompare scalar-product value and cross-product magnitude.\n\n**Answer / source note:** b: 45°. For nonzero vectors and an acute angle, ABcosθ = ABsinθ gives tanθ = 1. A scalar and a vector cannot literally be equated.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.2\n\nLaunch angle giving greatest height for a fixed speed.\n\n**Answer / source note:** d: 90°. H is proportional to sin²θ, maximised at vertical launch.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.3\n\nArrangement maximising scalar product.\n\n**Answer / source note:** b: parallel. Same-direction parallel vectors have cosθ = 1. Antiparallel vectors give the most negative value.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.4\n\nAngles giving equal level-ground ranges.\n\n**Answer / source note:** c: complementary. sin2θ is unchanged under θ → 90° − θ.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.5\n\nProjectile acceleration at the highest point.\n\n**Answer / source note:** d: g. It remains downward; only the vertical velocity is momentarily zero.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.6\n\nSI unit of impulse.\n\n**Answer / source note:** c: N s. It is equivalent to kg m/s, the unit of momentum change.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.7\n\nRate of change of momentum.\n\n**Answer / source note:** a: force. More precisely the resultant external force equals dp/dt.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.9\n\nEnergy property of an elastic collision.\n\n**Answer / source note:** c: no gain or loss of kinetic energy. The intended conserved quantity is the system’s total kinetic energy, not each body’s separate kinetic energy.\n\n**Source:** textbook printed page 45.\n\n## Sources and syllabus\n\n[Supplied Physics textbook](https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Full%20Book%20PDF.pdf), printed pages 19-47. User-supplied PECTAA ALP notification dated 6 November 2026, Annual Examination 2027; PDF page 33. Original RayTech study answers; these are not official board marking schemes.\n",
+      "fileSize": "180 KB"
     },
     {
       "id": "related-bise2027-mathematics-ch1-notes",
@@ -712,6 +750,516 @@
       ],
       "correctIndex": 0,
       "explanation": "The explicit decimal notation retains all four displayed digits. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-1",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "For nonzero A and B, A · B = 0 implies what?",
+      "options": [
+        "Their cross product is zero",
+        "Their magnitudes are zero",
+        "They point in the same direction",
+        "The vectors are perpendicular"
+      ],
+      "correctIndex": 3,
+      "explanation": "ABcosθ = 0 gives θ = 90° for nonzero magnitudes. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-2",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "Which relation correctly reverses a cross product?",
+      "options": [
+        "B × A = −(A × B)",
+        "B × A = A × B always",
+        "B × A = 0 always",
+        "B × A = A · B"
+      ],
+      "correctIndex": 0,
+      "explanation": "The cross product is anticommutative. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-3",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "For A = 3i and B = 4j, what is A × B?",
+      "options": [
+        "12",
+        "0",
+        "12k",
+        "−12i"
+      ],
+      "correctIndex": 2,
+      "explanation": "i × j = k, with magnitude 3 × 4. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-4",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "When is a fixed-magnitude scalar product most negative?",
+      "options": [
+        "At 0°",
+        "At 45°",
+        "At 180°",
+        "At 90°"
+      ],
+      "correctIndex": 2,
+      "explanation": "cos180° = −1. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-5",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "What is i × i?",
+      "options": [
+        "The zero vector",
+        "1",
+        "i",
+        "k"
+      ],
+      "correctIndex": 0,
+      "explanation": "Parallel vectors have zero cross product. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-6",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "A constant-mass object has zero net force. Which statement follows?",
+      "options": [
+        "Its speed must be zero",
+        "Its velocity is constant",
+        "It must accelerate",
+        "Its momentum must be zero"
+      ],
+      "correctIndex": 1,
+      "explanation": "F_net = ma = 0 gives zero acceleration. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-7",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "A 4 kg cart has net force 12 N. Its acceleration is what?",
+      "options": [
+        "3 m/s²",
+        "48 m/s²",
+        "0.33 m/s²",
+        "8 m/s²"
+      ],
+      "correctIndex": 0,
+      "explanation": "a = F/m = 12/4. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-8",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "A trolley starts at 2 m/s and accelerates at 3 m/s² for 4 s. Find v.",
+      "options": [
+        "8 m/s",
+        "12 m/s",
+        "32 m/s",
+        "14 m/s"
+      ],
+      "correctIndex": 3,
+      "explanation": "v = u + at = 2 + 12. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-9",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "For that same trolley, what is the displacement?",
+      "options": [
+        "14 m",
+        "32 m",
+        "24 m",
+        "8 m"
+      ],
+      "correctIndex": 1,
+      "explanation": "s = 2(4) + ½(3)(4²). Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-10",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "A 40 N average net force acts for 0.20 s. Find impulse.",
+      "options": [
+        "200 N s",
+        "8 N s",
+        "40 N s",
+        "0.005 N s"
+      ],
+      "correctIndex": 1,
+      "explanation": "J = F_avgΔt. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-11",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "Which unit is equivalent to N s?",
+      "options": [
+        "kg m/s²",
+        "J/s",
+        "kg m/s",
+        "kg/m"
+      ],
+      "correctIndex": 2,
+      "explanation": "Impulse has the same dimensions as momentum. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-12",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "For a fixed momentum change, increasing stopping time does what?",
+      "options": [
+        "Increases average force magnitude",
+        "Makes momentum change zero",
+        "Removes all energy transfer",
+        "Reduces average force magnitude"
+      ],
+      "correctIndex": 3,
+      "explanation": "F_avg = Δp/Δt. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-13",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "When is system momentum conserved over a collision?",
+      "options": [
+        "Whenever either object is at rest",
+        "Only when the objects stick",
+        "Only when kinetic energy decreases",
+        "When net external impulse is zero"
+      ],
+      "correctIndex": 3,
+      "explanation": "The external impulse equals the system momentum change. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-14",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "At the top of a nonvertical ideal projectile path, which quantity is zero?",
+      "options": [
+        "Vertical velocity",
+        "Total velocity",
+        "Gravitational acceleration",
+        "Horizontal velocity"
+      ],
+      "correctIndex": 0,
+      "explanation": "The horizontal component remains nonzero; gravity still acts. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-15",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "What is the direction of ideal projectile acceleration?",
+      "options": [
+        "Along the velocity at every point",
+        "Horizontally forward",
+        "Vertically downward",
+        "Zero at the top"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gravity provides a constant downward acceleration. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-16",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "For fixed launch speed on level ground, maximum range occurs at what angle?",
+      "options": [
+        "90°",
+        "0°",
+        "30°",
+        "45°"
+      ],
+      "correctIndex": 3,
+      "explanation": "Range is proportional to sin2θ. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-17",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "For fixed launch speed, greatest height occurs at what angle?",
+      "options": [
+        "45°",
+        "90°",
+        "30°",
+        "0°"
+      ],
+      "correctIndex": 1,
+      "explanation": "Height is proportional to sin²θ. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-18",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "Which angle gives the same ideal range as 35°?",
+      "options": [
+        "35° plus 90°",
+        "145°",
+        "55°",
+        "70°"
+      ],
+      "correctIndex": 2,
+      "explanation": "The complementary angle is 90° − 35°. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-19",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "Which condition is necessary for T = 2u sinθ/g as the full flight time?",
+      "options": [
+        "The projectile is horizontal at launch",
+        "Landing and launch heights are equal",
+        "The mass is 1 kg",
+        "Drag must be large"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unequal endpoint heights require solving the vertical position equation. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-20",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "A released object initially shares which velocity with its moving carrier?",
+      "options": [
+        "Zero velocity relative to the ground always",
+        "Only a downward velocity",
+        "The carrier’s velocity at release",
+        "An infinite velocity"
+      ],
+      "correctIndex": 2,
+      "explanation": "Release does not instantaneously remove its pre-existing velocity. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-21",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "A horizontally released object falls from 19.6 m. With g = 9.8, find fall time.",
+      "options": [
+        "2 s",
+        "1 s",
+        "4 s",
+        "19.6 s"
+      ],
+      "correctIndex": 0,
+      "explanation": "t = √(2h/g) = √4. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-22",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "An ideal projectile is launched at 20 m/s and 45°. Its maximum height is approximately what?",
+      "options": [
+        "40.8 m",
+        "2.89 m",
+        "20.0 m",
+        "10.2 m"
+      ],
+      "correctIndex": 3,
+      "explanation": "H = u²sin²θ/(2g), with g = 9.8. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-23",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "For the same launch, its range is approximately what?",
+      "options": [
+        "40.8 m",
+        "10.2 m",
+        "2.89 m",
+        "80.0 m"
+      ],
+      "correctIndex": 0,
+      "explanation": "R = 400/9.8. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-24",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "What additional quantity is conserved in an elastic collision?",
+      "options": [
+        "Each separate velocity",
+        "System total kinetic energy",
+        "Each body’s kinetic energy separately",
+        "Every object’s speed"
+      ],
+      "correctIndex": 1,
+      "explanation": "Momentum is conserved under isolation in both elastic and inelastic cases. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-25",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "Two objects stick after an isolated collision. What determines their common velocity?",
+      "options": [
+        "The larger initial speed alone",
+        "Sum of speeds without masses",
+        "Total initial momentum divided by total mass",
+        "Total mass divided by momentum"
+      ],
+      "correctIndex": 2,
+      "explanation": "Apply m₁u₁ + m₂u₂ = (m₁ + m₂)V. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-26",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "A 2 kg cart at 3 m/s sticks to a 1 kg cart at rest. Find common speed.",
+      "options": [
+        "3 m/s",
+        "1 m/s",
+        "6 m/s",
+        "2 m/s"
+      ],
+      "correctIndex": 3,
+      "explanation": "Momentum is 6 kg m/s and combined mass is 3 kg. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-27",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "How much kinetic energy is converted in that cart example?",
+      "options": [
+        "0 J",
+        "3 J",
+        "6 J",
+        "9 J"
+      ],
+      "correctIndex": 1,
+      "explanation": "K_i = 9 J and K_f = 6 J. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-28",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "Can kinetic energy decrease while total energy is conserved?",
+      "options": [
+        "No, the two quantities are identical",
+        "Only if momentum vanishes",
+        "Only in a vacuum",
+        "Yes, energy can become deformation, heat or sound"
+      ],
+      "correctIndex": 3,
+      "explanation": "Conservation includes all energy forms. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-29",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "With cross-product magnitude 4√3 and positive dot product 4, what is the angle?",
+      "options": [
+        "30°",
+        "60°",
+        "120°",
+        "150°"
+      ],
+      "correctIndex": 1,
+      "explanation": "The ratio gives tanθ = √3 and the positive dot product selects the acute angle. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
+    },
+    {
+      "id": "related-bise2027-physics-ch2-practice-30",
+      "classSlug": "11th-class",
+      "subjectSlug": "physics",
+      "chapterNumber": 2,
+      "topic": "Force and Motion: independent practice",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "question": "If ∣A + B∣ = ∣A − B∣ for nonzero vectors, what follows?",
+      "options": [
+        "A × B = 0",
+        "A = B necessarily",
+        "Both vectors must be zero",
+        "A · B = 0"
+      ],
+      "correctIndex": 3,
+      "explanation": "Squaring and subtracting yields 4A · B = 0. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 2."
     },
     {
       "id": "related-bise2027-mathematics-ch1-practice-1",
@@ -1954,6 +2502,26 @@
       "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
     },
     {
+      "key": "related-bise2027-physics-ch2-notes",
+      "title": "11th Class Physics Ch 2: Force and Motion Notes",
+      "content": "Force and motion connect changes in velocity with forces, impulse and momentum. Study scalar and vector products, constant-acceleration formulas, projectile motion and retained one-dimensional collision methods. Use the separate numbered exercises to practise calculations and explain assumptions. Graphical derivations, rocket propulsion and excluded two-dimensional collision questions are omitted from this BISE selection.\n\n## Choose your study section\n\n[Chapter notes](/classes/11th-class/physics/notes/related-bise2027-physics-ch2-notes/) | [Solved textbook exercises](/classes/11th-class/physics/notes/related-bise2027-physics-ch2-exercises/) | [Independent MCQ practice](/classes/11th-class/physics/mcqs/?chapter=2) | [Past papers](/classes/11th-class/physics/past-papers/)\n\n## Syllabus selection\n\nPunjab BISE Grade 11, Annual Examination 2027, supplied ALP PDF page 33. Sections 2.1 and 2.2, graphical derivations of motion equations, two-dimensional collision material, rocket propulsion and the specifically listed examples/questions are excluded. The one-dimensional part of comprehensive question 2.8 remains. This selection has not been certified for PBTE DIT.\n\n## How do forces change motion?\n\nMotion changes when velocity changes in magnitude or direction. Net external force controls the rate of momentum change: F_net = dp/dt. For a body of constant mass this becomes F_net = ma. A zero net force means constant velocity, which may be zero; it does not require an object already moving to stop.\n\n**Easy idea:** force ko sirf movement se na jorein. Net force velocity ko change karta hai. Object seedhi line mein constant speed se chal raha ho toh us par net force zero ho sakti hai.\n\n## Scalar and vector products\n\nThe scalar product A · B = ABcosθ gives a scalar. With component notation it is A_xB_x + A_yB_y + A_zB_z. For nonzero vectors, it is zero when they are perpendicular, positive for an acute angle and negative for an obtuse angle. At a fixed magnitude it is greatest when the vectors point in the same direction. Work done by a constant force is F · s, so only the displacement-parallel component contributes.\n\nThe vector product A × B has magnitude ABsinθ and a direction perpendicular to the plane of the two vectors. Curl the right-hand fingers from A toward B; the thumb gives A × B. Reversing the order reverses the result: B × A = −(A × B). The cross product is greatest at 90° and is zero for parallel or antiparallel vectors.\n\n| Feature | Scalar product | Vector product |\n| --- | --- | --- |\n| Result | Scalar | Vector |\n| Magnitude expression | ABcosθ, with its sign | ABsinθ for 0° ≤ θ ≤ 180° |\n| Reverse the order | No change | Direction reverses |\n| Perpendicular inputs | Zero | Maximum magnitude for fixed A,B |\n| Parallel inputs | Maximum positive value in same direction | Zero |\n\n**Worked check:** take A = 3i and B = 4j. Their dot product is 0, while A × B = 12k. A scalar cannot literally equal a vector. When a textbook asks for their equality, interpret it as comparing the scalar-product value with the cross-product magnitude under the stated angle conditions.\n\n## Constant-acceleration equations\n\nFor motion along one axis with constant acceleration, use v = u + at, s = ut + ½at² and v² = u² + 2as. Choose the positive direction before assigning signs. These formulas do not generally apply unchanged to variable acceleration. Their graphical derivations are excluded by the supplied ALP, so this guide uses the equations without the deleted graphical proof.\n\nFor example, if a trolley begins at 2 m/s and accelerates at 3 m/s² for 4 s, its velocity is 14 m/s and its displacement is 2(4) + ½(3)(4²) = 32 m. State displacement with a direction when needed. Distance and displacement agree here only because the trolley does not reverse direction.\n\n## Momentum and impulse\n\nLinear momentum p = mv is a vector with unit kg m/s. Newton’s momentum form F_net = dp/dt gives the impulse relation J = ∫F_net dt = Δp. For a constant or average net force, J = F_avgΔt. Its unit N s is equivalent to kg m/s.\n\nA 40 N average force acting for 0.20 s changes momentum by 8 N s. A longer stopping time gives a smaller average stopping force for the same momentum change. This is why deformable landing surfaces can reduce impact forces; they do not magically remove the need to stop the person’s momentum.\n\nFor a system, internal interaction forces cancel in pairs when considering total momentum. Total momentum is conserved when the net external impulse is zero or negligible during the interaction. Individual bodies can change momentum while the system total remains the same.\n\n## Projectile motion step by step\n\nUse the ideal model: uniform downward g, negligible air resistance and no powered thrust after launch. If launch speed is u at angle θ above the horizontal, horizontal velocity stays ucosθ and vertical velocity changes as u sinθ − gt. Positions relative to the launch point are x = ucosθ t and y = u sinθ t − ½gt².\n\nAt the highest point, vertical velocity is zero, but acceleration is still downward with magnitude g. Horizontal velocity remains nonzero unless the launch is vertical. A zero vertical velocity is therefore not evidence of zero acceleration.\n\nFor landing at the same height as launch:\n\n| Quantity | Formula | Important condition |\n| --- | --- | --- |\n| Time to highest point | u sinθ/g | Upward component is brought to zero |\n| Total flight time | 2u sinθ/g | Equal launch and landing heights |\n| Maximum height above launch | u²sin²θ/(2g) | No drag |\n| Horizontal range | u²sin2θ/g | Equal launch and landing heights |\n\nRange is maximum at 45° for a fixed launch speed in this model, because sin2θ cannot exceed 1. Complementary angles θ and 90° − θ give equal ranges. The maximum-height expression uses sin²θ, so maximum height for a fixed speed instead occurs with vertical launch at 90°.\n\nFor horizontal release from a moving aircraft, the released object retains the aircraft’s initial horizontal velocity. Its initial vertical velocity is zero, so fall time from height h is √(2h/g). Multiply that time by horizontal speed to find the release distance in the ideal no-drag model. Do not insert an equal-height projectile range formula when the launch and landing heights differ.\n\n## One-dimensional collisions\n\nFor an isolated two-body interaction, m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂, with signs measured along one common axis. In an elastic collision the total kinetic energy also remains constant. Combining these laws gives u₁ − u₂ = −(v₁ − v₂): the relative speed of approach equals the relative speed of separation.\n\nIn an inelastic collision kinetic energy is not conserved, although total energy still is. Some kinetic energy becomes deformation, heat or sound. If the objects stick together, their common velocity is V = (m₁u₁ + m₂u₂)/(m₁ + m₂). This is the retained one-dimensional part of comprehensive question 2.8. The deleted numerical questions 2.10-2.12 are not reinstated merely because they involve a related topic.\n\n**Original worked example:** a 2 kg cart moving at 3 m/s sticks to a 1 kg cart initially at rest. Momentum before is 6 kg m/s. The common velocity is 6/3 = 2 m/s. Initial kinetic energy is 9 J and final kinetic energy is 6 J; the 3 J difference has become other forms of energy.\n\n## Common mistakes to avoid\n\n1. Do not set projectile acceleration to zero at its highest point.\n2. Use the same sign convention for all momenta in a collision.\n3. Distinguish total energy conservation from kinetic-energy conservation.\n4. A dropped object inherits the velocity of its moving carrier at release.\n5. Convert kilometres to metres before combining a height with g in SI units.\n6. Treat excluded question numbers as excluded even when similar explanations remain elsewhere in the retained syllabus.\n\n## Sources and syllabus\n\n[Supplied Physics textbook](https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Full%20Book%20PDF.pdf), printed pages 19-47. User-supplied PECTAA ALP notification dated 6 November 2026, Annual Examination 2027; PDF page 33. Original RayTech study answers; these are not official board marking schemes.",
+      "contentSha256": "e9fa367c936da857c2f2492da113c06af8ece38eb4b4117641d26363e9b4d444",
+      "kind": "notes",
+      "course": "bise2027",
+      "subject": "physics",
+      "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
+    },
+    {
+      "key": "related-bise2027-physics-ch2-exercises",
+      "title": "11th Class Physics Ch 2: Solved Textbook Exercises",
+      "content": "Work through Force and Motion using separately numbered textbook exercise solutions. Follow the Punjab BISE ALP 2027 selection, read each method and check numerical results. Exercise answers and source issues are kept separate from independent multiple-choice practice.\n\n## How to use these exercise solutions\n\nAttempt each textbook question before reading its solution. Exercise and question numbers are preserved, while prompts are concise study adaptations. Short answers, constructed responses, long answers and numericals are separate from the independent MCQ bank. The original textbook remains the reference for exact wording.\n\n## Choose your study section\n\n[Chapter notes](/classes/11th-class/physics/notes/related-bise2027-physics-ch2-notes/) | [Solved textbook exercises](/classes/11th-class/physics/notes/related-bise2027-physics-ch2-exercises/) | [Independent MCQ practice](/classes/11th-class/physics/mcqs/?chapter=2) | [Past papers](/classes/11th-class/physics/past-papers/)\n\n## Syllabus selection\n\nPunjab BISE Grade 11, Annual Examination 2027, supplied ALP PDF page 33. Sections 2.1 and 2.2, graphical derivations of motion equations, two-dimensional collision material, rocket propulsion and the specifically listed examples/questions are excluded. The one-dimensional part of comprehensive question 2.8 remains. This selection has not been certified for PBTE DIT.\n\n## Excluded material\n\n- **topics:** 2.1 Scalars; 2.2 Vectors; Only graphical derivations of equations of motion; 2.10 Elastic collision in two dimensions; 2.11 Inelastic collision in two dimensions; 2.12 Rocket propulsion; Examples 2.1 and 2.4.\n\n- **mcqs:** 2.8.\n\n- **short:** 2.7.\n\n- **crq:** 2.3; 2.4.\n\n- **long:** 2.3; 2.7; 2.8: only the two-dimensional part.\n\n- **numerical:** 2.4; 2.10; 2.11; 2.12.\n\n## Short-answer exercises\n\n### Short-answer exercises question 2.1\n\nRight-hand direction rule for a vector product.\n\nCurl the right-hand fingers from the first vector toward the second through the smaller angle. The extended thumb gives the perpendicular direction of their cross product. Reversing the input order reverses the direction.\n\n**Source:** textbook printed page 45.\n\n### Short-answer exercises question 2.2\n\nImpulse and momentum change.\n\nImpulse is the time integral of net force: J = ∫F_net dt. Integrating F_net = dp/dt gives J = p_f − p_i. For a constant net force J = F_netΔt. Unit: N s = kg m/s.\n\n**Source:** textbook printed page 45.\n\n### Short-answer exercises question 2.3\n\nElastic and inelastic collisions.\n\nIn both types, total momentum is conserved when external impulse is negligible. In an elastic collision total kinetic energy is also conserved. In an inelastic collision it is not; energy transfers to other forms such as deformation and heat. Sticking is a special, perfectly inelastic case.\n\n**Source:** textbook printed page 45.\n\n### Short-answer exercises question 2.4\n\nNewton’s second law in momentum form.\n\nFor constant mass, Δp = mΔv; dividing by Δt and taking the limit gives dp/dt = m dv/dt = ma. Newton’s second law is F_net = dp/dt, reducing to F_net = ma for constant mass. Use the resultant force rather than one arbitrarily selected force.\n\n**Source:** textbook printed page 45.\n\n### Short-answer exercises question 2.5\n\nCondition for conservation of linear momentum.\n\nThe total linear momentum of a system remains constant when net external force is zero over the interval, or more generally when the total external impulse over that interval is zero. Internal forces can change the individual momenta but not their vector sum.\n\n**Source:** textbook printed page 45.\n\n### Short-answer exercises question 2.6\n\nMaximum range angle.\n\nFor equal launch and landing heights, R = u²sin2θ/g. With fixed u and g, the largest value of sin2θ is 1. Thus 2θ = 90° and θ = 45°, giving R_max = u²/g. This conclusion assumes no air resistance and level landing.\n\n**Source:** textbook printed page 46.\n\n### Short-answer exercises question 2.8\n\nHeight from a stated maximum possible range.\n\nThe given maximum possible range is R_max = u²/g = 800 m. For a launch at 60°, H = u²sin²60°/(2g) = (800/2)(3/4) = **300 m**. Here 800 m is the maximum range over all launch angles, not the actual range at 60°.\n\n**Source:** textbook printed page 46.\n\n## Constructed-response exercises\n\n### Constructed-response exercises question 2.1\n\nAiming directly at a stationary bird.\n\nThe projectile follows a downward-curving path because of gravity. A bullet aimed exactly along the straight line to a stationary bird falls below that line during flight and can miss below the target. This differs from the separate situation where the target begins falling at the instant of firing.\n\n**Source:** textbook printed page 46.\n\n### Constructed-response exercises question 2.2\n\nLanding on sand rather than concrete.\n\nFor similar initial momentum and a complete stop, the magnitude of momentum change is similar. Sand deforms and generally increases stopping time and distance, reducing the average stopping force through F_avg = Δp/Δt. Concrete produces a much shorter stopping interval and a larger force. This comparison does not mean every sand landing is harmless.\n\n**Source:** textbook printed page 46.\n\n### Constructed-response exercises question 2.5\n\nAir resistance and projectile height/range.\n\nIn still air, drag opposes the projectile’s velocity. On ascent it adds to the downward effect opposing upward motion, reducing the maximum height. It also reduces horizontal speed, generally shortening range relative to the same ideal launch without drag. The trajectory is no longer the simple symmetric parabola of the no-drag model.\n\n**Source:** textbook printed page 46.\n\n## Comprehensive exercises\n\n### Comprehensive exercises question 2.1\n\nScalar product and its characteristics.\n\nDefine A · B = ABcosθ, a scalar. In Cartesian components it equals A_xB_x + A_yB_y + A_zB_z. It is commutative, A · B = B · A, and distributes over addition. A · A = A². For nonzero perpendicular vectors it is zero; for parallel vectors in the same direction it is AB, while opposite directions give −AB. Unit-vector identities are i · i = j · j = k · k = 1 and i · j = j · k = k · i = 0. A physical application is W = F · s for constant force. The sign distinguishes energy transfer into or out of the body by that force.\n\n**Source:** textbook printed page 46.\n\n### Comprehensive exercises question 2.2\n\nVector product and its characteristics.\n\nThe vector A × B is perpendicular to the input plane, has magnitude ABsinθ and follows the right-hand rule. It is anticommutative: A × B = −B × A. It distributes over addition and is zero for parallel vectors, including A × A = 0. For fixed nonzero magnitudes its maximum occurs at θ = 90°. The cyclic identities are i × j = k, j × k = i and k × i = j; reversing any pair changes the sign. For components, expand the determinant whose rows are i,j,k; A_x,A_y,A_z; B_x,B_y,B_z. A physical example is torque r × F.\n\n**Source:** textbook printed page 46.\n\n### Comprehensive exercises question 2.4\n\nExplain ideal projectile motion.\n\nA projectile moves after launch under gravity alone in the ideal model. Resolve the initial velocity into ucosθ horizontally and u sinθ vertically. Since a_x = 0, x = ucosθ t. Since a_y = −g, y = u sinθ t − ½gt² and v_y = u sinθ − gt. For a nonvertical launch, eliminate t to obtain y = x tanθ − gx²/(2u²cos²θ), which is a parabola. Horizontal and vertical motions share the same time but evolve independently. State the assumptions of uniform gravity and negligible drag.\n\n**Source:** textbook printed page 46.\n\n### Comprehensive exercises question 2.5\n\nDerive flight time, height and range.\n\nFor a projectile landing at its launch height, 0 = u sinθ T − ½gT². Discard the launch root T = 0 to obtain **T = 2u sinθ/g**. At the highest point v_y = 0; use 0 = u²sin²θ − 2gH to obtain **H = u²sin²θ/(2g)**. Horizontal velocity is ucosθ, so **R = (ucosθ)T = u²sin2θ/g**. These are algebraic derivations for projectile motion; the separately deleted graphical derivation of the three one-axis motion equations is not used.\n\n**Source:** textbook printed page 46.\n\n### Comprehensive exercises question 2.6\n\nOne-dimensional elastic collision and relative speed.\n\nLet u₁,u₂ be initial velocities and v₁,v₂ final velocities. Momentum conservation gives m₁(u₁ − v₁) = m₂(v₂ − u₂). Kinetic-energy conservation gives m₁(u₁² − v₁²) = m₂(v₂² − u₂²). Factor the difference of squares. For a nontrivial collision, divide the second equation by the first to obtain u₁ + v₁ = v₂ + u₂, hence **u₁ − u₂ = −(v₁ − v₂)**. Thus approach and separation relative speeds have equal magnitudes. Combining with momentum gives v₁ = [(m₁ − m₂)u₁ + 2m₂u₂]/(m₁ + m₂), and v₂ = [2m₁u₁ + (m₂ − m₁)u₂]/(m₁ + m₂). If the divided momentum-transfer term is zero, handle that unchanged-velocity case directly rather than dividing by zero.\n\n**Source:** textbook printed page 46.\n\n### Comprehensive exercises question 2.8 (one dimension)\n\nRetained one-dimensional inelastic collision.\n\nIn an inelastic collision the system can conserve total momentum while losing kinetic energy to deformation, heat and sound. For a one-dimensional perfectly inelastic collision, m₁u₁ + m₂u₂ = (m₁ + m₂)V, hence V = (m₁u₁ + m₂u₂)/(m₁ + m₂). Compare K_i = ½m₁u₁² + ½m₂u₂² with K_f = ½(m₁ + m₂)V² to find converted kinetic energy. For positive masses the loss is ½[m₁m₂/(m₁ + m₂)](u₁ − u₂)². Total energy is conserved when all forms are counted. The two-dimensional portion of the source question is excluded and is not solved here.\n\n**Source:** textbook printed page 46.\n\n## Numerical exercises\n\n### Numerical exercises question 2.1\n\nAngle from cross- and scalar-product values.\n\nFor nonzero vectors, ∣A × B∣ = ABsinθ = 4√3 and A · B = ABcosθ = 4. Divide: tanθ = √3. The positive dot product requires an acute angle, so **θ = 60°**.\n\n**Source:** textbook printed page 46.\n\n### Numerical exercises question 2.2\n\nStone released from an ascending helicopter.\n\nTake upward as positive. At release y₀ = 156.8 m, u = +19.6 m/s and a = −9.8 m/s². Ground arrival satisfies 0 = 156.8 + 19.6t − 4.9t². Dividing by 4.9 gives t² − 4t − 32 = 0 = (t − 8)(t + 4). Discard the negative-time root: **t = 8.0 s**. The stone is not initially at rest relative to the ground.\n\n**Source:** textbook printed page 46.\n\n### Numerical exercises question 2.3\n\nEqual magnitudes of vector sum and difference.\n\nSquare the equality: (A + B) · (A + B) = (A − B) · (A − B). Expanding gives A² + B² + 2A · B = A² + B² − 2A · B, so A · B = 0. Therefore nonzero A and B are perpendicular, **θ = 90°**. If either vector is zero, the equality still holds but its angle is undefined.\n\n**Source:** textbook printed page 47.\n\n### Numerical exercises question 2.5\n\nBall launched at 20 m/s and 45°.\n\nUse g = 9.8 m/s² and level landing. **(a)** T = 2(20)sin45°/9.8 = **2.89 s**. **(b)** H = 20²sin²45°/(2 × 9.8) = **10.2 m**. **(c)** R = 20²sin90°/9.8 = **40.8 m**, about 41 m. The source answer line puts the range and height values in the opposite order from parts (b) and (c); match each value to its physical quantity.\n\n**Source:** textbook printed page 47.\n\n### Numerical exercises question 2.6\n\nImpulse from 50 N over 0.50 s.\n\nJ = FΔt = 50 × 0.50 = **25 N s**. The 20 g mass is not needed for this impulse calculation. The direction is that of the net force.\n\n**Source:** textbook printed page 47.\n\n### Numerical exercises question 2.7\n\nMomentum change from a football kick.\n\n**(a)** Δp = F_avgΔt = 240 × 0.25 = **60 N s**, equivalently 60 kg m/s. **(b)** The momentum change points in the direction of the average net force. The final momentum itself need not point in that direction if there was an initial momentum component elsewhere.\n\n**Source:** textbook printed page 47.\n\n### Numerical exercises question 2.8\n\nHorizontal release from 8 km height.\n\nIn the ideal no-drag model, u_y = 0, h = 8000 m and v_x = 200 m/s. Fall time t = √(2h/g) = √(16000/9.8) ≈ 40.41 s. Release distance x = v_xt = 200(40.41) ≈ **8.08 × 10³ m = 8.08 km** before the target. This is a textbook mechanics model; wind and drag are not included.\n\n**Source:** textbook printed page 47.\n\n### Numerical exercises question 2.9\n\nEqual range at complementary angles.\n\nR(θ) = u²sin2θ/g. For θ′ = 90° − θ, sin2θ′ = sin(180° − 2θ) = sin2θ, hence R(θ′) = R(θ). Therefore **R/R′ = 1** whenever the common range is nonzero. At limiting angles with zero range, equality remains true but the quotient 0/0 is undefined.\n\n**Source:** textbook printed page 47.\n\n## Textbook exercise MCQs\n\nThese are separate from the independent practice bank. Source ambiguities are explained rather than silently assigned an unsupported key.\n\n### Textbook MCQ 2.1\n\nCompare scalar-product value and cross-product magnitude.\n\n**Answer / source note:** b: 45°. For nonzero vectors and an acute angle, ABcosθ = ABsinθ gives tanθ = 1. A scalar and a vector cannot literally be equated.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.2\n\nLaunch angle giving greatest height for a fixed speed.\n\n**Answer / source note:** d: 90°. H is proportional to sin²θ, maximised at vertical launch.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.3\n\nArrangement maximising scalar product.\n\n**Answer / source note:** b: parallel. Same-direction parallel vectors have cosθ = 1. Antiparallel vectors give the most negative value.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.4\n\nAngles giving equal level-ground ranges.\n\n**Answer / source note:** c: complementary. sin2θ is unchanged under θ → 90° − θ.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.5\n\nProjectile acceleration at the highest point.\n\n**Answer / source note:** d: g. It remains downward; only the vertical velocity is momentarily zero.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.6\n\nSI unit of impulse.\n\n**Answer / source note:** c: N s. It is equivalent to kg m/s, the unit of momentum change.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.7\n\nRate of change of momentum.\n\n**Answer / source note:** a: force. More precisely the resultant external force equals dp/dt.\n\n**Source:** textbook printed page 45.\n\n### Textbook MCQ 2.9\n\nEnergy property of an elastic collision.\n\n**Answer / source note:** c: no gain or loss of kinetic energy. The intended conserved quantity is the system’s total kinetic energy, not each body’s separate kinetic energy.\n\n**Source:** textbook printed page 45.\n\n## Sources and syllabus\n\n[Supplied Physics textbook](https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Full%20Book%20PDF.pdf), printed pages 19-47. User-supplied PECTAA ALP notification dated 6 November 2026, Annual Examination 2027; PDF page 33. Original RayTech study answers; these are not official board marking schemes.\n",
+      "contentSha256": "aa3f9766bff5d35fdc909c3ec42e879d8e05b617b05591390193e2104472eb95",
+      "kind": "exercises",
+      "course": "bise2027",
+      "subject": "physics",
+      "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
+    },
+    {
       "key": "related-bise2027-mathematics-ch1-notes",
       "title": "11th Class Mathematics Ch 1: Complex Numbers Notes",
       "content": "Complex numbers extend real numbers using i² = -1. Learn to calculate with a + bi, use conjugates and modulus, compare real and imaginary parts, find square roots and factor polynomials. Separate exercise solutions preserve textbook numbers; the DIT and Punjab BISE selections are clearly distinguished.\n\n## Choose your study section\n\n[Chapter notes](/classes/11th-class/mathematics/notes/related-bise2027-mathematics-ch1-notes/) | [Solved textbook exercises](/classes/11th-class/mathematics/notes/related-bise2027-mathematics-ch1-exercises/) | [Independent MCQ practice](/classes/11th-class/mathematics/mcqs/?chapter=1) | [Past papers](/classes/11th-class/mathematics/past-papers/)\n\n## Syllabus selection\n\nBISE ALP 2027 and PBTE DIT Mathematics-I customized syllabus, separately selected. Original textbook question numbers are preserved. Polar-form deletions are matched by title and page because the book repeats section number 1.4.1.\n\n## Complex numbers in simple language\n\nA complex number has the form z = a + bi, where a and b are real and i² = -1. Its real part is a and its imaginary part is the real coefficient b, not bi. A real number is the special case b = 0. The ordered pair (a,b) is another way to identify the same number.\n\n**Easy idea:** a + bi mein a real-axis ki position aur b imaginary-axis ki position batata hai. i ko unknown variable samajh kar solve nahi karna; uska square hamesha -1 hai.\n\n### Powers of i\n\nThe cycle is i, -1, -i, 1 and then repeats. Write an integer exponent as 4k + r. Since i⁴ = 1, iⁿ = iʳ. For instance i²⁷ = i³ = -i. For any integer n, four consecutive powers beginning at iⁿ sum to zero after factoring out iⁿ.\n\n## Operations, conjugate and modulus\n\nAdd or subtract real parts and imaginary coefficients separately. Thus (2 + 3i) + (4 - i) = 6 + 2i. Multiply by expansion and replace i² with -1: (2 + 3i)(1 - i) = 5 + i.\n\n| Concept | Formula for z = a + bi | Example |\n| --- | --- | --- |\n| Conjugate | z̄ = a - bi | conjugate of 2 - 3i is 2 + 3i |\n| Modulus | ∣z∣ = √(a² + b²) | ∣3 - 4i∣ = 5 |\n| Product with conjugate | zz̄ = a² + b² | (3 - 4i)(3 + 4i) = 25 |\n| Reciprocal, z ≠ 0 | 1/z = (a - bi)/(a² + b²) | 1/(3 + 4i) = (3 - 4i)/25 |\n\nFor division, multiply numerator and denominator by the denominator's conjugate. Do not change only the denominator. For example, (1 + i)/(2 - i) = (1 + i)(2 + i)/5 = (1 + 3i)/5. Division by zero is undefined.\n\nThe real and imaginary parts can be recovered from z and z̄: Re(z) = (z + z̄)/2 and Im(z) = (z - z̄)/(2i). The second expression gives the real number b. Also, |z|² = zz̄. These identities follow by substituting a + bi and cancelling terms.\n\n## Argand diagram\n\nAn Argand diagram is a coordinate plane with a real horizontal axis and an imaginary vertical axis. Plot 3 - 2i at (3,-2). Its modulus is the distance from the origin, √13. Conjugation reflects a point in the real axis: 3 - 2i and 3 + 2i are mirror images.\n\nWhen plotting, label both axes and use the same length scale on each. A point's distance cannot be negative. Negative polar radius, where a polar-coordinate exercise uses one, means reverse direction along the specified ray; it is not a negative modulus.\n\n## Equality and square roots\n\nTwo complex numbers a + bi and c + di are equal exactly when a = c and b = d. Expand an equation first, then compare its real and imaginary parts. For example, (x + iy)(1 + i) = 4 + 2i gives x - y = 4 and x + y = 2, so x = 3 and y = -1.\n\nTo solve (p + qi)² = a + bi, compare p² - q² = a and 2pq = b. Also p² + q² = √(a² + b²). Adding and subtracting gives p² = (|z| + a)/2 and q² = (|z| - a)/2. Choose signs so 2pq = b. Unless z = 0, there are two opposite roots.\n\nFor example, the roots of 8 - 6i are ±(3 - i): squaring 3 - i gives 9 - 6i - 1 = 8 - 6i. A useful final check is to square each proposed root. Giving only the positive-looking root misses the second solution.\n\n## Complex polynomials and linear factors\n\nA polynomial of degree n has n complex roots when multiplicity is counted. If r is a root, z - r is a factor. A repeated root requires a repeated factor. For polynomials with real coefficients, non-real roots occur in conjugate pairs, but this need not hold when the coefficients are complex.\n\nStart a quartic containing only z⁴ and z² by setting u = z². Solve the quadratic in u, then solve each z² = u over the complex numbers. For example, z⁴ + 3z² - 4 = 0 becomes (u - 1)(u + 4) = 0, giving z = ±1 and ±2i. Stopping at u = 1 or -4 is not the answer to the original equation.\n\n### Completing the square\n\nFor az² + bz + c = 0, first divide by a. Add the square of half the z coefficient to both sides. In z² + 4z + 13 = 0, write (z + 2)² = -9 and obtain z = -2 ± 3i. To factor the original polynomial, use both roots: (z + 2 - 3i)(z + 2 + 3i).\n\n### Finding a polynomial from its roots\n\nRoots determine the factors, but not the leading coefficient. Write P(z) = k times the product of its root factors, then use the supplied value such as P(1) = 20 to find k. Check both the zeros and the specified value. A monic polynomial is justified only when the question asks for one or the condition makes k = 1.\n\n## Common mistakes\n\n1. Replace i² by -1 when multiplying; do not treat it as +1.\n2. Conjugate every required factor, not just the nearest symbol.\n3. Compare real/imaginary parts only after collecting like terms.\n4. Include both square roots and every root of a higher-degree polynomial.\n5. Check a denominator is nonzero before cancelling or forming a reciprocal.\n\n**Source:** supplied PECTAA Mathematics 11, printed pages 1-11. The DIT selection includes Exercises 1.1-1.3. BISE additionally retains the separate roots-of-unity material and the surviving coordinate-plotting question described below.\n\n## BISE extension: cube and fourth roots of unity\n\nThe cube roots of unity solve z³ = 1. Factor z³ - 1 = (z - 1)(z² + z + 1). Write the two non-real roots as ω = (-1 + i√3)/2 and ω² = (-1 - i√3)/2. Then ω³ = 1 and 1 + ω + ω² = 0. Reduce powers modulo 3 when simplifying expressions involving ω.\n\nThe fourth roots of unity are 1, -1, i and -i. Their sum is zero and product is -1. The fourth roots of a positive real a⁴ are a, -a, ai and -ai. The cube roots of a nonzero real t³ can be written t, tω and tω², including when t is negative.\n\nThe book reuses section number 1.4.1: the roots-of-unity material is on printed pages 12-13, while the excluded polar-form material is on pages 15-18. **The ALP deletion of polar form does not delete roots of unity.** Follow title and page as well as section number.\n\n## Surviving polar-coordinate plotting\n\nThe supplied ALP removes Exercise 1.5 questions 2-22, leaving question 1. Its task is to plot supplied polar coordinates, not to teach the deleted polar-form applications. Locate the angle ray and the signed radius. A negative radius plots on the opposite ray. The exercise solution gives Cartesian coordinates and a labelled diagram for checking the eight positions.\n\n**BISE scope:** polar-form operations, examples 12-16, real-world complex-number applications and examples 17-18 are excluded as specified by the supplied ALP PDF page 24. The DIT Chapter 1 selection does not include this BISE extension.\n\n## Sources and syllabus\n\n[Supplied Mathematics textbook](https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Mathematics%20Punjab%20Board%20Full%20Book%20PDF.pdf), printed pages 1-21. User-supplied PECTAA ALP notification dated 6 November 2026, Annual Examination 2027; PDF page 24. Original RayTech study answers; these are not official board marking schemes.",
@@ -2037,6 +2605,8 @@
   "noteSeo": {
     "related-bise2027-physics-ch1-notes": "11th Physics Ch 1 Notes and Examples",
     "related-bise2027-physics-ch1-exercises": "11th Physics Ch 1 Solved Exercises",
+    "related-bise2027-physics-ch2-notes": "11th Physics Ch 2 Notes and Examples",
+    "related-bise2027-physics-ch2-exercises": "11th Physics Ch 2 Solved Exercises",
     "related-bise2027-mathematics-ch1-notes": "11th Maths Ch 1 Notes and Examples",
     "related-bise2027-mathematics-ch1-exercises": "11th Maths Ch 1 Solved Exercises",
     "related-dit-mathematics-ch1-notes": "DIT Maths-I Ch 1 Notes and Examples",
@@ -2066,6 +2636,17 @@
       "independentMcqs": 30,
       "guideId": "related-bise2027-physics-ch1-notes",
       "exerciseId": "related-bise2027-physics-ch1-exercises"
+    },
+    {
+      "subject": "physics",
+      "course": "bise2027",
+      "chapter": 2,
+      "title": "Force and Motion",
+      "exerciseQuestionGroups": 24,
+      "textbookMcqs": 8,
+      "independentMcqs": 30,
+      "guideId": "related-bise2027-physics-ch2-notes",
+      "exerciseId": "related-bise2027-physics-ch2-exercises"
     },
     {
       "subject": "mathematics",

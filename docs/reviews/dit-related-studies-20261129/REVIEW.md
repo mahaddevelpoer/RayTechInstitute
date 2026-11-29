@@ -27,15 +27,17 @@ Official DIT reference: https://pbte.edu.pk/Academics/textbooks/2026/DIT/Syllabu
 
 ## Local authored batch
 
+- BISE Physics Chapter 2: easy notes, 24 retained written exercise groups, 8 retained textbook MCQs and 30 independent MCQs. Graphical derivations, rockets and the deleted two-dimensional material are omitted; the retained one-dimensional part of comprehensive question 2.8 is included.
 - BISE Physics Chapter 1: easy notes, 18 retained written exercise groups, 11 retained textbook MCQs, 30 independent MCQs.
 - BISE Mathematics Chapter 1: easy notes, 39 exercise groups including all supplied subparts, 30 independent MCQs. DIT Mathematics-I has its own 29 prescribed groups and 20 independent MCQs. It is placed under a distinct second-semester class.
 - BISE English Unit 1: easy notes, all 8 comprehension questions; 10 reading word-form items; 5 denotation/connotation items; 10 parts-of-speech items; 5 verb-choice items; 5 derivations; 10 prepositions; a model response to all four oral discussion points; 2 original writing samples; 10 contextual textbook MCQs and 20 independent MCQs. Writing samples are 268 and 219 whitespace-delimited words, within the required 250-300 and 200-250 ranges.
 - Two Multan 2026 new-course Group I companions, based on the official paper collection: Physics code 2471 has 17 objective explanations and 43 written parts; Mathematics code 2191 has 20 objective explanations and 47 written parts. These are original study companions with short topic references and source links, not verbatim reproductions or official marking schemes.
-- Total: 8 notes/exercise resources, 100 independent MCQs, 2 past-paper companions, 10 hosted PDF documents. Each textbook MCQ section stays separate from independent practice.
+- Total: 10 notes/exercise resources, 130 independent MCQs, 2 past-paper companions, 12 hosted PDF documents. Each textbook MCQ section stays separate from independent practice.
 
 ## Source issues retained visibly
 
 - Physics textbook cylinder numerical: displayed data calculate to approximately 6.254 cm³, reported as 6.3 ± 0.1 cm³. The source's 6.2 value is identified instead of silently copied.
+- Physics Chapter 2 numerical 2.5: the source answer line reverses the range and height ordering. The worked solution correctly matches height 10.2 m to part (b) and range 40.8 m to part (c).
 - Physics MCQ precision/accuracy and unspecified trailing-zero significance are explained rather than assigned an unsupported universal key.
 - Multan Physics atomic-mass-unit MCQ uses an energy/mass shorthand. The companion states the intended option and the dimensionally correct MeV/c² relation.
 - Multan Mathematics 3(vii): the watermark partly obscures the first binomial coefficient. The solution is explicitly conditional on the displayed reading and remains a source-quality review item.
@@ -44,9 +46,9 @@ Official DIT reference: https://pbte.edu.pk/Academics/textbooks/2026/DIT/Syllabu
 
 ## Validation and publication boundary
 
-The component browser checks cover 360 and 1366 pixel widths in light and dark themes, separate exercise filtering, numbered solutions, math diagrams/tables, source caveats, English exercise headings, PDF response bytes and horizontal overflow. TypeScript checking passes. Six content/PDF checks pass. Twenty-two independent Sympy algebra checks cover polynomial factorisations, equation substitutions, determinants, derivatives and cross products. Every PDF page is rendered for visual inspection; receipts are stored with this review after the final pass.
+The component browser checks cover 360 and 1366 pixel widths in light and dark themes, separate exercise filtering, numbered solutions, math diagrams/tables, source caveats, English exercise headings, PDF response bytes and horizontal overflow. TypeScript checking passes. Seven content/PDF checks and six note-publishing regression checks pass. Twenty-two independent Sympy algebra checks cover polynomial factorisations, equation substitutions, determinants, derivatives and cross products. Every PDF page is rendered for visual inspection; receipts are stored with this review after the final pass.
 
-No full Next.js production build or live release of this batch has been performed. The existing live ads.txt release is incorporated into the working branch. Existing production content and the pre-existing dirty staticOverrides snapshot are not staged as part of the academic commit.
+The first artifact-only CI run stopped at an old metadata test fixture that did not load the newly imported related-studies SEO module. The test now loads the real module and passes locally. The full artifact-only build is being repeated; no live release has been performed. The existing live ads.txt release is incorporated into the working branch. Existing production content and the pre-existing dirty staticOverrides snapshot are not staged as part of the academic commit.
 
 ## Work still outstanding
 

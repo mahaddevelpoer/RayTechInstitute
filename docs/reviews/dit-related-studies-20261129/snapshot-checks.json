@@ -11,18 +11,18 @@
   },
   "INITIAL_CHAPTERS": {
     "before": 44,
-    "after": 48,
-    "additions": 4
+    "after": 49,
+    "additions": 5
   },
   "INITIAL_NOTES": {
     "before": 47,
-    "after": 55,
-    "additions": 8
+    "after": 57,
+    "additions": 10
   },
   "INITIAL_MCQS": {
     "before": 2458,
-    "after": 2558,
-    "additions": 100
+    "after": 2588,
+    "additions": 130
   },
   "INITIAL_PAST_PAPERS": {
     "before": 2,

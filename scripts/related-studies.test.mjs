@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import physics from '../content/related-studies-2027/chapters/physics-1.mjs';
+import physics2 from '../content/related-studies-2027/chapters/physics-2.mjs';
 import maths from '../content/related-studies-2027/chapters/mathematics-1.mjs';
 import english from '../content/related-studies-2027/chapters/english-1.mjs';
 import physicsPaper from '../content/related-studies-2027/papers/multan-physics-2026-g1.mjs';
@@ -53,4 +54,12 @@ test('English exercises preserve all numbered groups and writing word limits',()
  assert.equal(english.exerciseMcqs.length,10);assert.deepEqual(english.reviewedFor,['bise2027']);
  for(const sample of english.writingSamples){const count=sample.text.split(/\s+/).filter(Boolean).length;assert.ok(count>=sample.min&&count<=sample.max,`${sample.label}: ${count} words`);}
  const output=data.notes.find(n=>n.id==='related-bise2027-english-ch1-exercises');assert.ok(output);assert.ok(!output.content.includes('undefined question'));assert.match(output.content,/valid|grammatical/);
+});
+test('Force and Motion excludes the deleted questions but keeps the one-dimensional part',()=>{
+ const expected={short:['2.1','2.2','2.3','2.4','2.5','2.6','2.8'],crq:['2.1','2.2','2.5'],long:['2.1','2.2','2.4','2.5','2.6','2.8 (one dimension)'],numerical:['2.1','2.2','2.3','2.5','2.6','2.7','2.8','2.9']};
+ for(const [group,numbers] of Object.entries(expected))assert.deepEqual(physics2.exercises.filter(e=>e.group===group).map(e=>e.number),numbers);
+ assert.deepEqual(physics2.exerciseMcqs.map(q=>q[0]),['2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.9']);
+ assert.equal(156.8+19.6*8-4.9*8**2,0);assert.equal(800*.75/2,300);
+ const answer=physics2.exercises.find(e=>e.group==='numerical'&&e.number==='2.5').answer;
+ assert.match(answer,/10\.2 m/);assert.match(answer,/40\.8 m/);assert.match(answer,/opposite order/);
 });
