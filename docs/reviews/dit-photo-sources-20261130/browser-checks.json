@@ -1,0 +1,45 @@
+{
+  "scope": "Local component/browser preview; not a production deployment",
+  "checks": [
+    {
+      "width": 360,
+      "theme": "light",
+      "sourceResources": 9,
+      "notesDirectories": true,
+      "pageTables": true,
+      "missingAndBlurredWarnings": true,
+      "noOverflow": true,
+      "noPageErrors": true
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "sourceResources": 9,
+      "notesDirectories": true,
+      "pageTables": true,
+      "missingAndBlurredWarnings": true,
+      "noOverflow": true,
+      "noPageErrors": true
+    },
+    {
+      "width": 1366,
+      "theme": "light",
+      "sourceResources": 9,
+      "notesDirectories": true,
+      "pageTables": true,
+      "missingAndBlurredWarnings": true,
+      "noOverflow": true,
+      "noPageErrors": true
+    },
+    {
+      "width": 1366,
+      "theme": "dark",
+      "sourceResources": 9,
+      "notesDirectories": true,
+      "pageTables": true,
+      "missingAndBlurredWarnings": true,
+      "noOverflow": true,
+      "noPageErrors": true
+    }
+  ]
+}

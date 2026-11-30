@@ -1,0 +1,19 @@
+{
+  "photosExtracted": 262,
+  "selectedPages": 223,
+  "duplicatePhotosExcluded": 39,
+  "originalInputHashesUnchanged": true,
+  "ocrStatus": "English and Urdu machine extraction, unproofread",
+  "urduCharacters": 37316,
+  "missingPythonPages": [
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "rescanPythonPages": [
+    11,
+    46
+  ]
+}

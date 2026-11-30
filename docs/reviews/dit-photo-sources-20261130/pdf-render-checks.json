@@ -1,0 +1,46 @@
+{
+  "renderedPages": 223,
+  "chapterPdfs": 9,
+  "knownSourceBlur": [
+    "Python book page 11",
+    "Python book page 46"
+  ],
+  "pdfs": [
+    {
+      "file": "dit-ict-chapter-1-source-pages.pdf",
+      "sha256": "a5f95989f62db149e9bd21f4378c93151866d4edc709ca8fcdb145c657da4062"
+    },
+    {
+      "file": "dit-ict-chapter-2-source-pages.pdf",
+      "sha256": "9ede505705738e8066f3a5214974d095c19f0fd26bfbf48ddb39ff96ed4155bb"
+    },
+    {
+      "file": "dit-ict-chapter-3-source-pages.pdf",
+      "sha256": "39f375e4f88de7fe551aab4074d7ee0552db7866ddc88ae246fccd6811aecb90"
+    },
+    {
+      "file": "dit-ict-chapter-4-source-pages.pdf",
+      "sha256": "272290b7c0620512fe4378c5ddceb02b71eace8ec529cf42b43b02c55b95e7bf"
+    },
+    {
+      "file": "dit-ict-chapter-5-source-pages.pdf",
+      "sha256": "8b739bddaa1c48274edcdeb51fd0052562497c35064609f6bd56e1e9e3f63ace"
+    },
+    {
+      "file": "dit-ict-chapter-6-source-pages.pdf",
+      "sha256": "4a4cbfdc6da2058dde3a36e6029c25d6bb3eb31c35a3f2eee22b4f2bacfe8ded"
+    },
+    {
+      "file": "dit-ict-chapter-7-source-pages.pdf",
+      "sha256": "6f43e1c905131a486963a201b6e239ec4047039c65ca6fb1e39b9da18432ade5"
+    },
+    {
+      "file": "dit-python-chapter-1-source-pages.pdf",
+      "sha256": "c3cfb32c64db03fa8caf2a187b2febc9a85f64160fa0a48e78afc48ef3586265"
+    },
+    {
+      "file": "dit-python-chapter-2-source-pages.pdf",
+      "sha256": "edca6e6f0d72f7a6f5d1300f664155bc8238d60fac401d0e11bcceb4acc253d9"
+    }
+  ]
+}
