@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {loadTypescript} from './load-typescript.mjs';
+import {assertIctBookGuide} from './dit-book-test-helpers.mjs';
 const notes=JSON.parse(await fs.readFile('content/dit/photo-sources-20261130/notes.json','utf8'));
 const manifest=JSON.parse(await fs.readFile('content/dit/photo-sources-20261130/manifest.json','utf8'));
 test('photo source resources preserve page identity, printed exercises and known gaps',()=>{
@@ -31,7 +32,7 @@ test('public downloads match reviewed PDFs and snapshots include all nine source
  }
  for(let chapter=1;chapter<=7;chapter++){
   const pack=JSON.parse(await fs.readFile(`content/dit/ict-chapter-${chapter}.generated.json`,'utf8'));
-  assert.ok(catalog.INITIAL_NOTES.some(row=>row.subjectSlug==='dit-ict'&&row.chapterNumber===chapter&&row.content===pack.content));
+  assertIctBookGuide(catalog.INITIAL_NOTES.find(row=>row.subjectSlug==='dit-ict'&&row.chapterNumber===chapter),pack);
  }
  const snapshot=await loadTypescript('src/data/academicResourceSnapshot.ts');
  assert.equal(snapshot.INITIAL_NOTES.filter(n=>notes.some(s=>s.id===n.id)).length,9);

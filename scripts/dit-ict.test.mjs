@@ -8,6 +8,7 @@ import {build} from 'esbuild';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {loadTypescript} from './load-typescript.mjs';
+import {assertIctBookGuide} from './dit-book-test-helpers.mjs';
 const require=createRequire(import.meta.url);
 const pack=JSON.parse(await fs.readFile('content/dit/ict-chapter-1.generated.json','utf8'));
 const source=JSON.parse(await fs.readFile('content/dit/ict-chapter-1.json','utf8'));
@@ -21,10 +22,11 @@ const {STATIC_OVERRIDES:before}=await bundled('src/data/staticOverrides.ts');
 const additions=await bundled('src/data/ditSemesterOne.ts');
 const completion=await bundled('src/data/ditCompletion.ts');
 const class11=await bundled('src/data/class11Computer2027.ts');
+const {withDitBookAnswers}=await bundled('src/data/ditBookAnswers.ts');
 test('release tooling reads the same JSON-backed catalog as the website',async()=>{
  const loaded=await loadTypescript('src/data/staticCatalog.ts');
  assert.equal(loaded.INITIAL_MCQS.filter(q=>q.subjectSlug==='dit-ict'&&q.chapterNumber===1).length,60);
- assert.equal(loaded.INITIAL_NOTES.find(n=>n.id==='dit-ict-chapter-1-introduction-to-computers').content,pack.content);
+ assertIctBookGuide(loaded.INITIAL_NOTES.find(n=>n.id==='dit-ict-chapter-1-introduction-to-computers'),pack);
  assert.equal(JSON.stringify(loaded.INITIAL_CHAPTERS),JSON.stringify(catalog.INITIAL_CHAPTERS));
 });
 test('all six syllabus sections have ten unique questions with four options and balanced keys',()=>{
@@ -40,7 +42,7 @@ test('new resources preserve every existing chapter, note and public MCQ',()=>{
   for(const old of before[key]||[]){
    if(key==='mcqs'&&['mcq-1791959684546-sn62b','mcq-1791959685116-xidgz','mcq-1791959685379-8st80','mcq-1791959685663-b8b3q','mcq-1791959685796-p9mf4'].includes(old.id))continue;
    if(key==='mcqs'&&class11.CLASS11_EXCLUDED_MCQS.has(old.id)){assert.ok(!list.some(r=>r.id===old.id));continue;}
-   const expected=key==='notes'?class11.completeClass11Note(completion.completeDitNote(old)):key==='mcqs'?class11.completeClass11Mcq(old):class11.completeClass11Chapter(old);
+   const expected=key==='notes'?withDitBookAnswers(class11.completeClass11Note(completion.completeDitNote(old))):key==='mcqs'?class11.completeClass11Mcq(old):class11.completeClass11Chapter(old);
    assert.equal(JSON.stringify(list.find(r=>r.id===old.id)),JSON.stringify(expected));
   }
   assert.equal(new Set(list.map(r=>r.id)).size,list.length);

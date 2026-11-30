@@ -10,6 +10,7 @@ import {
 } from './educationalData';
 import { STATIC_OVERRIDES } from './staticOverrides';
 import {DIT_PHOTO_SOURCE_NOTES} from './ditPhotoSources';
+import {withDitBookAnswers} from './ditBookAnswers';
 import {mergeRelatedResources,RELATED_STUDIES_CLASSES,RELATED_STUDIES_SUBJECTS,RELATED_STUDIES_CHAPTERS,RELATED_STUDIES_NOTES,RELATED_STUDIES_MCQS,RELATED_STUDIES_PAPERS} from './relatedStudies2027';
 import type { ChapterItem } from '@/types/educational';
 import { addReviewedResources, ditClassInformation, ditSubjectInformation, DIT_ICT_SUBJECT, DIT_ICT_CHAPTERS, DIT_ICT_ALL_MCQS, DIT_ICT_NOTES } from './ditSemesterOne';
@@ -33,7 +34,7 @@ const derivedSeedChapters = SEED_MCQS.reduce<Record<string, { id: string; classS
 
 export const INITIAL_CLASSES = mergeRelatedResources((STATIC_OVERRIDES.classes ?? SEED_CLASSES).map(ditClassInformation),RELATED_STUDIES_CLASSES);
 export const INITIAL_SUBJECTS = mergeRelatedResources(addReviewedResources((STATIC_OVERRIDES.subjects ?? SEED_SUBJECTS).map(ditSubjectInformation), [DIT_ICT_SUBJECT, ...DIT_COMPLETION_SUBJECTS]),RELATED_STUDIES_SUBJECTS);
-export const INITIAL_NOTES = mergeRelatedResources(appendClass11Resources(addReviewedResources((STATIC_OVERRIDES.notes ?? SEED_NOTES).map(completeDitNote).map(completeClass11Note), [...DIT_ICT_NOTES, ...DIT_COMPLETION_NOTES]),CLASS11_COMPUTER_NOTES),[...RELATED_STUDIES_NOTES,...DIT_PHOTO_SOURCE_NOTES]);
+export const INITIAL_NOTES = mergeRelatedResources(appendClass11Resources(addReviewedResources((STATIC_OVERRIDES.notes ?? SEED_NOTES).map(completeDitNote).map(completeClass11Note), [...DIT_ICT_NOTES, ...DIT_COMPLETION_NOTES]),CLASS11_COMPUTER_NOTES),[...RELATED_STUDIES_NOTES,...DIT_PHOTO_SOURCE_NOTES]).map(withDitBookAnswers);
 // These five computer-fundamentals records were published under SDLC Chapter 1.
 // Keep the saved records intact; withhold them from public quizzes until their
 // textbook/edition and chapter association have been reviewed by an editor.

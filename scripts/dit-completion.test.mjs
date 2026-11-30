@@ -54,7 +54,7 @@ test('all 35 modules have chapter content and new subjects remain DIT-only',()=>
  const subjects=catalog.buildDitStudySubjects({chapters:catalog.INITIAL_CHAPTERS,notes:catalog.INITIAL_NOTES,mcqs:catalog.INITIAL_MCQS,papers:catalog.INITIAL_PAST_PAPERS});
  assert.deepEqual(Array.from(subjects,s=>s.available),[7,5,8,6,9]);
  assert.deepEqual(Array.from(subjects,s=>s.mcqCount),[488,490,740,132,188]);
- assert.equal(subjects.reduce((n,s)=>n+s.noteCount,0),36);
+ assert.equal(subjects.reduce((n,s)=>n+s.noteCount,0),45); // 36 guides plus nine photographed textbook resources.
  assert.equal(new Set(catalog.INITIAL_CHAPTERS.map(c=>[c.classSlug,c.subjectSlug,c.chapterNumber].join(':'))).size,catalog.INITIAL_CHAPTERS.length);
  assert.equal(data.chapters.length,16);assert.equal(data.notes.length,17);
  assert.equal(data.subjects.length,2);assert.ok(data.subjects.every(s=>s.classSlug==='dit-intermediate'));

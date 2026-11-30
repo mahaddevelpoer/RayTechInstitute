@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {loadTypescript} from './load-typescript.mjs';
+import {assertIctBookGuide} from './dit-book-test-helpers.mjs';
 const read=async path=>JSON.parse(await fs.readFile(path,'utf8'));
 const source=await read('content/dit/ict-chapter-3.json');
 const pack=await read('content/dit/ict-chapter-3.generated.json');
@@ -34,12 +35,12 @@ test('all three chapters remain isolated and the two published packs remain inta
  for(const n of [1,2]){
   const prior=await read(`content/dit/ict-chapter-${n}.generated.json`);
   assert.deepEqual(all.filter(q=>q.chapterNumber===n),prior.questions);
-  assert.equal(catalog.INITIAL_NOTES.find(note=>note.subjectSlug==='dit-ict'&&note.chapterNumber===n).content,prior.content);
+  assertIctBookGuide(catalog.INITIAL_NOTES.find(note=>note.subjectSlug==='dit-ict'&&note.chapterNumber===n),prior);
   const slug=n===1?'introduction-to-computers':'system-unit-components';
   assert.equal(hash(await fs.readFile(`public/documents/dit/ict/ict-chapter-${n}-${slug}.pdf`)),prior.pdfSha256);
  }
- const note=catalog.INITIAL_NOTES.find(n=>n.id==='dit-ict-chapter-3-input-output-devices');assert.equal(note.content,pack.content);assert.equal(note.chapterNumber,3);
- assert.match(note.pdfUrl,/ict-chapter-3-input-output-devices\.pdf$/);
+ const note=catalog.INITIAL_NOTES.find(n=>n.id==='dit-ict-chapter-3-input-output-devices');assertIctBookGuide(note,pack);assert.equal(note.chapterNumber,3);
+ assert.match(note.pdfUrl,/dit-ict-3-textbook-answers\.pdf$/);
  assert.deepEqual(catalog.INITIAL_CHAPTERS.filter(c=>c.subjectSlug==='dit-ict'&&c.chapterNumber<=3).map(c=>c.chapterNumber),[1,2,3]);
 });
 

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {loadTypescript} from './load-typescript.mjs';
+import {assertIctBookGuide} from './dit-book-test-helpers.mjs';
 const read=async path=>JSON.parse(await fs.readFile(path,'utf8'));
 const source=await read('content/dit/ict-chapter-5.json');
 const pack=await read('content/dit/ict-chapter-5.generated.json');
@@ -38,11 +39,11 @@ test('five independent ICT banks preserve all four earlier guides and total 320 
  for(const n of [1,2,3,4]){
   const prior=await read(`content/dit/ict-chapter-${n}.generated.json`);
   assert.deepEqual(all.filter(q=>q.chapterNumber===n),prior.questions);
-  assert.equal(catalog.INITIAL_NOTES.find(note=>note.subjectSlug==='dit-ict'&&note.chapterNumber===n).content,prior.content);
+  assertIctBookGuide(catalog.INITIAL_NOTES.find(note=>note.subjectSlug==='dit-ict'&&note.chapterNumber===n),prior);
   assert.equal(hash(await fs.readFile(`public/documents/dit/ict/ict-chapter-${n}-${slugs[n-1]}.pdf`)),prior.pdfSha256);
  }
- const note=catalog.INITIAL_NOTES.find(n=>n.id==='dit-ict-chapter-5-system-software');assert.equal(note.content,pack.content);assert.equal(note.chapterNumber,5);
- assert.match(note.pdfUrl,/ict-chapter-5-system-software\.pdf$/);
+ const note=catalog.INITIAL_NOTES.find(n=>n.id==='dit-ict-chapter-5-system-software');assertIctBookGuide(note,pack);assert.equal(note.chapterNumber,5);
+ assert.match(note.pdfUrl,/dit-ict-5-textbook-answers\.pdf$/);
  assert.deepEqual(catalog.INITIAL_CHAPTERS.filter(c=>c.subjectSlug==='dit-ict'&&c.chapterNumber<=5).map(c=>c.chapterNumber),[1,2,3,4,5]);
 });
 

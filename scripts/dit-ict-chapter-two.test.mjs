@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {loadTypescript} from './load-typescript.mjs';
+import {assertIctBookGuide} from './dit-book-test-helpers.mjs';
 const read=async path=>JSON.parse(await fs.readFile(path,'utf8'));
 const source=await read('content/dit/ict-chapter-2.json');
 const pack=await read('content/dit/ict-chapter-2.generated.json');
@@ -25,7 +26,7 @@ test('both ICT chapters have isolated questions and preserve the published Chapt
  assert.deepEqual(questions.filter(q=>q.chapterNumber===1),first.questions);
  assert.deepEqual(questions.filter(q=>q.chapterNumber===2),pack.questions);
  assert.equal(new Set(questions.map(q=>q.id)).size,120);
- assert.equal(catalog.INITIAL_NOTES.find(n=>n.id==='dit-ict-chapter-1-introduction-to-computers').content,first.content);
+ assertIctBookGuide(catalog.INITIAL_NOTES.find(n=>n.id==='dit-ict-chapter-1-introduction-to-computers'),first);
  assert.equal(catalog.INITIAL_NOTES.find(n=>n.id==='dit-ict-chapter-2-system-unit-components').chapterNumber,2);
 });
 test('Chapter 2 web and PDF use the current reviewed source and keep practice answers separate',async()=>{

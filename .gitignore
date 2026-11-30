@@ -59,6 +59,7 @@ scripts/codi-source/node_modules/
 scripts/codi-source/dist/
 artifacts/
 output/pdf/dit-source-20261130/
+output/pdf/dit-book-answers-20261130/
 .wrangler/
 # Retired local-speech/animal preview assets, not used by the cloud robot.
 public/codi/fox*
