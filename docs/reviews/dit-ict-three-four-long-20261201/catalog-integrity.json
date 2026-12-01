@@ -1,0 +1,28 @@
+{
+  "scope": "Compare against catalog captured before this local batch",
+  "changedNotes": [
+    "dit-ict-chapter-1-introduction-to-computers",
+    "dit-ict-chapter-2-system-unit-components",
+    "dit-ict-chapter-3-input-output-devices",
+    "dit-ict-chapter-4-digital-storage",
+    "dit-ict-chapter-5-system-software",
+    "dit-ict-chapter-6-application-software",
+    "dit-ict-chapter-7-the-internet-and-world-wide-web",
+    "dit-complete-python-1-study-guide",
+    "dit-complete-python-2-study-guide"
+  ],
+  "counts": {
+    "INITIAL_NOTES": 72,
+    "INITIAL_MCQS": 2663,
+    "INITIAL_CHAPTERS": 52,
+    "INITIAL_SUBJECTS": 12,
+    "INITIAL_CLASSES": 5,
+    "INITIAL_PAST_PAPERS": 4,
+    "INITIAL_GAZETTES": 3
+  },
+  "originalAnswerPhotoFilesChecked": 108,
+  "originalAnswerPhotosUnchanged": true,
+  "unrelatedCatalogRowsUnchanged": true,
+  "stagedPdfByteChecks": 9,
+  "productionWrites": 0
+}

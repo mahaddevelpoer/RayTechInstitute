@@ -39,8 +39,8 @@ test('404 printed MCQs retain source keys, declared gaps and review flags withou
  }
 });
 
-test('fifteen ICT long-answer mappings retain source passages and disclose partial coverage',async()=>{
- assert.equal(banks.reduce((n,b)=>n+b.longAnswers.length,0),15);
+test('twenty-seven ICT long-answer mappings retain source passages and disclose partial coverage',async()=>{
+ assert.equal(banks.reduce((n,b)=>n+b.longAnswers.length,0),27);
  for(const bank of banks){
   if(bank.longAnswers.length)assert.equal(bank.longSourceSha256,hash((await fs.readFile(`content/dit/book-answers/long/${bank.key}.mjs`,'utf8')).replace(/\r\n/g,'\n')));
   for(const a of bank.longAnswers){
@@ -73,6 +73,18 @@ test('fifteen ICT long-answer mappings retain source passages and disclose parti
   const section=second.longAnswers.find(a=>a.number===10).sections.find(s=>s.id===id);
   assert.deepEqual(section.references.map(r=>r.printedPage),id==='psu'?[43,44]:[40,41]);
  }
+ const third=banks.find(b=>b.key==='ict-3');
+ assert.deepEqual(third.longAnswers.map(a=>a.number),[1,2,3,4,5,6]);
+ assert.equal(third.pending,5);
+ assert.equal(third.rows.find(r=>r.number===18).text,null);
+ assert.deepEqual(third.longAnswers.find(a=>a.number===6).sections.find(s=>s.id==='whiteboard').references.map(r=>r.printedPage),[60]);
+ assert.deepEqual(third.longAnswers.find(a=>a.number===5).sections.find(s=>s.id==='impact').references.map(r=>r.printedPage),[58]);
+ assert.ok(third.longAnswers.find(a=>a.number===5).notes.some(n=>n.includes('not reconstructed')));
+ const fourth=banks.find(b=>b.key==='ict-4');
+ assert.deepEqual(fourth.longAnswers.map(a=>a.number),[1,2,3,4,5,6]);
+ assert.equal(fourth.pending,6);
+ assert.deepEqual(fourth.longAnswers.find(a=>a.number===6).sections.filter(s=>s.id.startsWith('cloud-')).flatMap(s=>s.references.map(r=>r.printedPage)),[74,74,74,75,75]);
+ assert.equal(fourth.rows.find(r=>r.number===22).text,null);
 });
 
 test('255 complete quotations are pinned to reviewed images and missing wording stays pending',async()=>{
