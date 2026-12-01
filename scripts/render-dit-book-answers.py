@@ -42,10 +42,10 @@ for chapter in chapters:
     story = [para(f'DIT {name} Chapter {chapter["chapter"]}', 'Title'),
              para(chapter['title'], 'Heading1'),
              para('Textbook answers and MCQs: English transcription', 'Heading2'),
-             para(f'{chapter["ready"]} complete answers; {chapter["pending"]} listed answers pending. Checked against supplied photographs on 30 November 2026.'),
+             para(f'{chapter["ready"]} complete short answers; {chapter["pending"]} listed short answers pending. Short-answer wording checked against supplied photographs on 30 November 2026.'),
              para('The quotations retain the supplied book wording, spelling and grammar. Only whitespace and line wrapping are normalised. This is not an official PBTE answer key. Urdu text remains in the photographed source PDF. A transcription is not an independent factual endorsement.'),
              link('Read the photographed chapter and Urdu text', chapter['sourceUrl']),
-             para(f'{len(chapter["mcqs"])} printed MCQs follow the short answers. The printed key is transcribed, not independently validated. {len(chapter["longAnswers"])} long answers have mapped textbook excerpts. Other long answers remain under review. Original RayTech explanations are separate.', 'Source')]
+             para(f'{len(chapter["mcqs"])} printed MCQs follow the short answers. The printed key is transcribed, not independently validated. {len(chapter["longAnswers"])} long questions have mapped textbook excerpts, including {sum(a["coverage"] == "partial-source" for a in chapter["longAnswers"])} with partial source coverage. MCQs and mapped excerpts checked on 1 December 2026. Other body passages remain under review. Original RayTech explanations are separate.', 'Source')]
     if chapter['missingPages']:
         story.append(para('Incomplete exercise: printed pages 35-39 are missing. Additional questions and the continuation of Q4 are not reconstructed.', 'Source'))
     for row in chapter['rows']:
@@ -73,9 +73,12 @@ for chapter in chapters:
         story += [PageBreak(),para('Long answers in textbook wording','Heading1'),
                   para('Answers below are compiled from supplied book paragraphs and printed short answers. Quoted wording is retained. Section labels and excerpt selection are editorial organisation, not an official solved-paper marking scheme.')]
         for answer in chapter['longAnswers']:
-            story.append(para(f'Long Q{answer["number"]}. {answer["question"]}','Heading2'))
-            for section in answer['sections']:
-                story.append(KeepTogether([para(section['heading'],'Question'),para(section['text']),
+            intro = [para(f'Long Q{answer["number"]}. {answer["question"]}','Heading2')]
+            if answer['coverage'] == 'partial-source':
+                intro.append(para('PARTIAL SOURCE COVERAGE: the supplied passage does not fully answer every part of this question.', 'Source'))
+            intro.extend(para('Source/editorial note, outside the quotation: '+note, 'Source') for note in answer['notes'])
+            for index, section in enumerate(answer['sections']):
+                story.append(KeepTogether((intro if index == 0 else [])+[para(section['heading'],'Question'),para(section['text']),
                     *[link(f'Source: printed book page {r["printedPage"]}',r['url']) for r in section['references']],
                     *[para('Source/editorial note: '+n,'Source') for n in section['notes']]]))
     if chapter['examination']:
@@ -85,7 +88,13 @@ for chapter in chapters:
         for index, e in enumerate(chapter['examination']):
             elements = [para(f'Examination Q{e["number"]}. {e["question"]}', 'Question'),
                         link(f'Printed question: book page {e["page"]}', e['url'])]
-            elements.append(para('Related short answers: '+', '.join(f'Q{n}' for n in e['related'])+'.' if e['related'] else 'Full answer passage remains under source review.', 'Source'))
+            mapped = next((a for a in chapter['longAnswers'] if a['number'] == e['number']), None)
+            if mapped:
+                elements.append(para(f'See Long Q{e["number"]} in the preceding section.'+(' Its source coverage is partial.' if mapped['coverage'] == 'partial-source' else ''), 'Source'))
+            if e['related']:
+                elements.append(para('Related short answers: '+', '.join(f'Q{n}' for n in e['related'])+'.', 'Source'))
+            elif not mapped:
+                elements.append(para('Full answer passage remains under source review.', 'Source'))
             story.append(KeepTogether((intro if index == 0 else [])+elements))
     file = ROOT / ('public'+chapter['pdfUrl'])
     file.parent.mkdir(parents=True, exist_ok=True)

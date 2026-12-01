@@ -52,8 +52,17 @@ try{for(const width of [360,1366])for(const theme of ['light','dark']){
   }
   const anchors=await page.locator('.markdown-article a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
   for(const row of bank.rows)for(const r of row.references)assert.ok(anchors.includes(r.url));
+  for(const answer of bank.longAnswers){
+   for(const section of answer.sections)for(const r of section.references)assert.ok(anchors.includes(r.url));
+   for(const note of answer.notes)assert.ok(articleText.includes(note));
+   if(answer.coverage==='partial-source')assert.ok(articleText.includes('Partial source coverage:'));
+  }
   if(width===360&&theme==='light'&&['ict-1','ict-3','python-1'].includes(bank.key))await page.screenshot({path:`${dir}/${bank.key}.png`});
+  if(width===360&&theme==='light'&&bank.key==='ict-2'){
+   await page.locator('.markdown-article h3').filter({hasText:/^Long Q7\./}).scrollIntoViewIfNeeded();
+   await page.screenshot({path:`${dir}/ict-2-partial-answer.png`});
+  }
  }
- assert.deepEqual(errors,[]);checks.push({width,theme,guides:9,quotedAnswers:255,printedMcqs:404,mappedLongAnswers:5,pageLinks:true,downloadPdfs:true,noOverflow:true,noPageErrors:true});await page.close();
+ assert.deepEqual(errors,[]);checks.push({width,theme,guides:9,quotedAnswers:255,printedMcqs:404,mappedLongAnswers:banks.reduce((n,b)=>n+b.longAnswers.length,0),pageLinks:true,downloadPdfs:true,noOverflow:true,noPageErrors:true});await page.close();
 }}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 await fs.writeFile(dir+'/checks.json',JSON.stringify({scope:'Local real-component preview, not production',checks},null,2)+'\n');console.log(JSON.stringify(checks));

@@ -34,6 +34,7 @@ with zipfile.ZipFile(package) as archive:
     assert len(archive.namelist()) == 11
 receipt = {'chapterPdfs':9,'combinedPages':total,'completeAnswers':255,'pendingListedAnswers':19,
            'printedMcqs':sum(len(b['mcqs']) for b in banks),'mappedLongAnswers':sum(len(b['longAnswers']) for b in banks),
+           'partialLongAnswers':sum(a['coverage']=='partial-source' for b in banks for a in b['longAnswers']),
            'packageBytes':package.stat().st_size,'zipEntries':11,'packageSha256':hashlib.sha256(package.read_bytes()).hexdigest(),
            'combinedSha256':hashlib.sha256(combined.read_bytes()).hexdigest(),'productionWrites':0}
 (output / 'package-verification.json').write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf-8')

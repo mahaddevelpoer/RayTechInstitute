@@ -96,21 +96,33 @@ for(const key of keys){
    const [,pages,heading,text]=passage;
    return {id,heading,text,references:referencesFor(pages),notes:[],textSha256:hash(text)};
   });
-  longAnswers.push({number:Number(number),question:exam.question,reviewedOn:longBank.reviewedOn,sections});
+  const notes=longBank.answerNotes?.[number]??[];
+  const coverage=longBank.partialAnswers?.includes(Number(number))?'partial-source':'mapped-source';
+  longAnswers.push({number:Number(number),question:exam.question,reviewedOn:longBank.reviewedOn,coverage,notes,sections});
  }
  if(longAnswers.length){
   lines.push('## Long answers in textbook wording',
    'The following answers are compiled from the supplied book paragraphs and printed short answers. Each quoted paragraph keeps its source wording. The selection and section labels are editorial organisation, not a claim that the book prints these as a complete official solved-paper answer.');
   for(const answer of longAnswers){
    lines.push(`### Long Q${answer.number}. ${answer.question}`);
+   if(answer.coverage==='partial-source')lines.push('**Partial source coverage:** the supplied passage does not fully answer every part of this question.');
+   for(const note of answer.notes)lines.push(`**Source/editorial note, outside the quotation:** ${note}`);
    for(const s of answer.sections){lines.push(`**${s.heading}**`,`> ${s.text}`,s.references.map(r=>`[Book page ${r.printedPage}](${r.url})`).join(' | '));for(const note of s.notes)lines.push(`**Source/editorial note:** ${note}`);}
   }
  }
+ const partialLongCount=longAnswers.filter(a=>a.coverage==='partial-source').length;
+ lines[4]=`**Exercise coverage:** ${mcqs.length} printed MCQs; ${longAnswers.length} long questions have mapped textbook excerpts${partialLongCount?`, including ${partialLongCount} with partial source coverage`:''}. ${Math.max(0,examination.length-longAnswers.length)} listed long questions still need full passage mapping. Other body passages remain under review. The printed MCQ key can contain source errors.`;
  if(examination.length){
   lines.push('## Printed examination questions',
    'Only examination questions visible in the supplied pages are listed. Related short-answer references are revision pointers. Mapped excerpts, where available, appear in the preceding long-answer section. Other full passages remain under review. This is not an official marking scheme.');
-  for(const e of examination)lines.push(`### Examination Q${e.number}. ${e.question}`,
-   `[Printed question, book page ${e.page}](${e.url})${e.related.length?`\n\nRelated textbook short answers: ${e.related.map(n=>`Q${n}`).join(', ')}.`:'\n\nFull answer passage remains under source review.'}`);
+  for(const e of examination){
+   const mapped=longAnswers.find(a=>a.number===e.number);
+   lines.push(`### Examination Q${e.number}. ${e.question}`,
+    `[Printed question, book page ${e.page}](${e.url})`);
+   if(mapped)lines.push(`See Long Q${e.number} in the preceding section.${mapped.coverage==='partial-source'?' Its source coverage is partial.':''}`);
+   if(e.related.length)lines.push(`Related textbook short answers: ${e.related.map(n=>`Q${n}`).join(', ')}.`);
+   else if(!mapped)lines.push('Full answer passage remains under source review.');
+  }
  }
  const noteId=bank.book==='ict'?`dit-ict-chapter-${bank.chapter}-${ictSlugs[bank.chapter-1]}`:`dit-complete-python-${bank.chapter}-study-guide`;
  const item={key,noteId,book:bank.book,chapter:bank.chapter,title:bank.title,language:bank.language,reviewedOn:'2026-12-01',shortAnswersReviewedOn:bank.reviewedOn,mcqsReviewedOn:'2026-12-01',

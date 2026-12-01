@@ -39,11 +39,13 @@ test('404 printed MCQs retain source keys, declared gaps and review flags withou
  }
 });
 
-test('five ICT chapter-one long answers use only mapped complete source passages',async()=>{
- assert.equal(banks.reduce((n,b)=>n+b.longAnswers.length,0),5);
+test('fifteen ICT long-answer mappings retain source passages and disclose partial coverage',async()=>{
+ assert.equal(banks.reduce((n,b)=>n+b.longAnswers.length,0),15);
  for(const bank of banks){
   if(bank.longAnswers.length)assert.equal(bank.longSourceSha256,hash((await fs.readFile(`content/dit/book-answers/long/${bank.key}.mjs`,'utf8')).replace(/\r\n/g,'\n')));
   for(const a of bank.longAnswers){
+   assert.ok(['mapped-source','partial-source'].includes(a.coverage));
+   for(const note of a.notes)assert.ok(bank.content.includes(note));
    assert.ok(bank.examination.some(e=>e.number===a.number&&e.question===a.question));
    assert.ok(a.sections.length);
    for(const s of a.sections){
@@ -57,6 +59,19 @@ test('five ICT chapter-one long answers use only mapped complete source passages
     if(s.id.startsWith('short:'))assert.equal(s.text,bank.rows.find(r=>r.number===Number(s.id.slice(6))).text);
    }
   }
+ }
+ const second=banks.find(b=>b.key==='ict-2');
+ assert.deepEqual(second.longAnswers.map(a=>a.number),[1,2,3,4,5,6,7,8,9,10]);
+ assert.equal(second.longAnswers.find(a=>a.number===7).coverage,'partial-source');
+ assert.ok(second.content.split('## Textbook short questions')[0].includes('including 1 with partial source coverage'));
+ assert.ok(second.content.includes('See Long Q7 in the preceding section. Its source coverage is partial.'));
+ assert.ok(second.content.includes('See Long Q9 in the preceding section.'));
+ assert.equal(second.content.includes('Full answer passage remains under source review.'),false);
+ assert.match(second.longAnswers.find(a=>a.number===7).notes.join(' '),/does not explicitly explain their difference/);
+ assert.equal(banks.flatMap(b=>b.longAnswers).filter(a=>a.coverage==='partial-source').length,1);
+ for(const id of ['psu','power-c13']){
+  const section=second.longAnswers.find(a=>a.number===10).sections.find(s=>s.id===id);
+  assert.deepEqual(section.references.map(r=>r.printedPage),id==='psu'?[43,44]:[40,41]);
  }
 });
 
