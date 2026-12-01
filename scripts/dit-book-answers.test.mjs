@@ -39,8 +39,8 @@ test('404 printed MCQs retain source keys, declared gaps and review flags withou
  }
 });
 
-test('thirty-seven ICT long-answer mappings retain source passages and disclose partial coverage',async()=>{
- assert.equal(banks.reduce((n,b)=>n+b.longAnswers.length,0),37);
+test('fifty-two ICT long-answer mappings retain source passages and disclose partial coverage',async()=>{
+ assert.equal(banks.reduce((n,b)=>n+b.longAnswers.length,0),52);
  for(const bank of banks){
   if(bank.longAnswers.length)assert.equal(bank.longSourceSha256,hash((await fs.readFile(`content/dit/book-answers/long/${bank.key}.mjs`,'utf8')).replace(/\r\n/g,'\n')));
   for(const a of bank.longAnswers){
@@ -68,7 +68,7 @@ test('thirty-seven ICT long-answer mappings retain source passages and disclose 
  assert.ok(second.content.includes('See Long Q9 in the preceding section.'));
  assert.equal(second.content.includes('Full answer passage remains under source review.'),false);
  assert.match(second.longAnswers.find(a=>a.number===7).notes.join(' '),/does not explicitly explain their difference/);
- assert.equal(banks.flatMap(b=>b.longAnswers).filter(a=>a.coverage==='partial-source').length,1);
+ assert.equal(banks.flatMap(b=>b.longAnswers).filter(a=>a.coverage==='partial-source').length,2);
  for(const id of ['psu','power-c13']){
   const section=second.longAnswers.find(a=>a.number===10).sections.find(s=>s.id===id);
   assert.deepEqual(section.references.map(r=>r.printedPage),id==='psu'?[43,44]:[40,41]);
@@ -85,6 +85,8 @@ test('thirty-seven ICT long-answer mappings retain source passages and disclose 
  assert.equal(fourth.pending,6);
  assert.deepEqual(fourth.longAnswers.find(a=>a.number===6).sections.filter(s=>s.id.startsWith('cloud-')).flatMap(s=>s.references.map(r=>r.printedPage)),[74,74,74,75,75]);
  assert.equal(fourth.rows.find(r=>r.number===22).text,null);
+ assert.equal(banks.find(b=>b.key==='ict-6').longAnswers.find(a=>a.number===3).coverage,'partial-source');
+ assert.equal(banks.find(b=>b.key==='ict-7').longAnswers.length,10);
  const fifth=banks.find(b=>b.key==='ict-5');
  assert.deepEqual(fifth.longAnswers.map(a=>a.number),[1,2,3,4,5,6,7,8,9,10]);
  assert.equal(fifth.rows.find(r=>r.number===22).text,null);assert.equal(fifth.pending,1);

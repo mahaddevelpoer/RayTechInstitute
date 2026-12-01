@@ -28,7 +28,7 @@ for bank in banks:
             assert 'PARTIAL SOURCE COVERAGE:' in heading_pages[0]
             counts['partialAnswers'] += 1
 assert counts['longQuestions'] == sum(len(bank['longAnswers']) for bank in banks)
-assert counts['partialAnswers'] == 1
+assert counts['partialAnswers'] == 2
 counts['headingsKeptWithFirstPassage'] = True
 output = root / 'artifacts/dit-book-wording-20261130/long-pdf-checks.json'
 output.write_text(json.dumps(counts, indent=2)+'\n', encoding='utf-8')

@@ -4,7 +4,7 @@ Mahad requires answers from every supplied book to retain the book's exact wordi
 
 ## Current reviewed batch
 
-English short answers were visually transcribed from the supplied teacher photographs. The nine `.mjs` banks contain 255 complete answers and 19 explicitly unresolved entries. The 1 December additions contain 404 printed English MCQs and 37 mapped long-answer records for ICT Chapters 1-5. Chapter 2 Q7 is explicitly partial because its printed paragraph does not explain the requested internal/external drive-bay difference. Printed question numbers and source pages are retained. Python Chapter 1 has additional unknown coverage because pages 35-39 were not supplied.
+English short answers were visually transcribed from the supplied teacher photographs. The nine `.mjs` banks contain 255 complete answers and 19 explicitly unresolved entries. The 1 December additions contain 404 printed English MCQs and 52 mapped long-answer records for ICT Chapters 1-7. Chapter 2 Q7 is explicitly partial because its printed paragraph does not explain the requested internal/external drive-bay difference. Printed question numbers and source pages are retained. Python Chapter 1 has additional unknown coverage because pages 35-39 were not supplied.
 
 Only whitespace and line wrapping are normalised. Printed grammar and spelling are not silently corrected. Editorial clarification stays outside the quotation. The English text is transcribed; Urdu has not been proofread as typed text and remains available in the source photographs.
 
@@ -40,7 +40,7 @@ Mahad's list and the supplied teacher voice message identify five separate books
 | --- | --- | --- |
 | Computer Networks | No matching teacher book supplied here | Awaiting exact source |
 | MS Office | No matching teacher book supplied here | Awaiting exact source |
-| ICT | Chapters 1-7 | English short answers and printed MCQs transcribed with explicit gaps; Chapters 1-5 long questions have mapped excerpts, including one partial answer; other long answers/body passages pending |
+| ICT | Chapters 1-7 | English short answers and printed MCQs transcribed with explicit gaps; Chapters 1-7 long questions have mapped excerpts, including two partial answers; full body transcription remains pending |
 | Python | Chapters 1-2 | English short answers and printed MCQs transcribed with explicit gaps; remaining chapters and long answers pending |
 | Operating System | No matching teacher book supplied here | Awaiting exact source |
 
@@ -52,7 +52,7 @@ The nine `mcqs/*.mjs` banks contain 404 photographed questions: ICT 50, 50, 30, 
 
 Printed keys are not independently validated marking schemes. Source conflicts and ambiguous entries are flagged beside the question. For example, ICT Chapter 1 Q11 prints ICs for the second generation, ICT Chapter 7 Q30 prints Jobs for the World Wide Web, and Python Chapter 1 Q40 has a narrower printed answer than its options support. These keys do not replace the existing interactive quiz's scoring data.
 
-ICT Chapter 1's five, Chapter 2's ten, Chapter 3's six, Chapter 4's six and Chapter 5's ten long-answer records assemble exact source passages and complete printed short answers. Every excerpt has source-page links and a text hash. Editorial section labels remain outside quotations. This organisation is not a claim that the book prints an official solved-paper answer. Chapter 2 Q7 is marked partial beside the question, rather than silently filling a comparison absent from its source paragraph.
+ICT Chapter 1's five, Chapter 2's ten, Chapter 3's six, Chapter 4's six, Chapter 5's ten, Chapter 6's five and Chapter 7's ten long-answer records assemble exact source passages and complete printed short answers. Every excerpt has source-page links and a text hash. Editorial section labels remain outside quotations. This organisation is not a claim that the book prints an official solved-paper answer. Chapter 2 Q7 is marked partial beside the question, rather than silently filling a comparison absent from its source paragraph.
 
 Chapter 3 uses complete readable sentences or paragraphs when binding obscures the remaining text. Selected mouse/trackball/touchpad definitions and terminal sentences are labelled as selections. The thermal-printer use is explicitly a selected phrase. Multifunction-printer text uses its readable first and final sentences, without guessing the middle sentence. Projector/whiteboard and impact/non-impact descriptions come from clear body pages 58-60; this does not reconstruct the different unreadable short answers on page 67, which remain pending.
 
@@ -64,7 +64,7 @@ Chapter 2 source notes disclose its three-step English machine cycle versus four
 
 ## Remaining work across books
 
-The 255 short answers, 404 MCQs and 37 mapped long-answer records do not certify all chapter body notes or the rest of the course. Other printed examination questions have related short-answer pointers, not invented complete solutions. The existing RayTech MCQs and explanatory practice remain explicitly labelled original material, separate from quotations.
+The 255 short answers, 404 MCQs and 52 mapped long-answer records do not certify all chapter body notes or the rest of the course. Other printed examination questions have related short-answer pointers, not invented complete solutions. The existing RayTech MCQs and explanatory practice remain explicitly labelled original material, separate from quotations.
 
 All supplied Grade 11 books (Computer Science, Physics, Mathematics, English, Urdu, Islamiat, Economics, Civics and Statistics) still need their own answer-by-answer wording review against the relevant supplied edition and ALP exclusions. Existing worked solutions must not be called printed textbook answers without locating the printed passage or key. The absence of a printed solution must be established from the source rather than assumed.
 
@@ -91,3 +91,9 @@ Technical clarification references, separate from the supplied book wording:
 - [ENERGY STAR computer guidance: screen savers and sleep](https://www.energystar.gov/products/computers).
 
 Local preparation does not publish these changes. Follow the repository's current-release approval rule before deployment.
+
+## Chapters 6 and 7 additions, 1 December 2026
+
+Chapter 6 maps five application-software questions. Q3 remains partial because page 115 hides line endings in the create/edit/save procedure. Readable sentence and phrase selections are labelled individually. A flat page 115 photo is required to finish this answer.
+
+Chapter 7 maps ten long questions, with wired, Wi-Fi and mobile connection steps, IP/packet/router passages, WWW and URL definitions, five website types with examples, four commerce types, malware and cybercrime safeguards. Its obscured printed short answers remain pending. Editorial qualifications are outside quotations. Along with Chapter 2 Q7, there are two partial long answers; this is not a claim that all five semester books are complete.

@@ -1,0 +1,12 @@
+✔ 404 printed MCQs retain source keys, declared gaps and review flags without replacing quiz scores (166.8832ms)
+✔ fifty-two ICT long-answer mappings retain source passages and disclose partial coverage (122.6363ms)
+✔ 255 complete quotations are pinned to reviewed images and missing wording stays pending (265.3191ms)
+✔ catalog gives all nine existing guides source answers first and preserves separate original practice (26505.5966ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31879.5037
