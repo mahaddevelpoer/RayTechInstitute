@@ -58,7 +58,9 @@ export async function generateMetadata({
   const sourceChapter = resolveChapterForResource({ ...note, title: note.chapterTitle }, INITIAL_CHAPTERS);
   const displayChapterNumber = chapterPlacement(sourceChapter)?.number || note.chapterNumber;
   const reviewedTitle = class11NoteSeo(note.id) || relatedStudiesNoteSeo(note.id);
-  const title = reviewedTitle ? buildSeoTitle(reviewedTitle) : note.id === 'dit-ict-practical-workbook'
+  const title = classSlug === 'dit-intermediate' && note.id.endsWith('-textbook-pages')
+    ? buildSeoTitle(`DIT ${subjectSlug === 'dit-ict' ? 'ICT' : 'Python'} Ch ${displayChapterNumber} Textbook Pages PDF`)
+    : reviewedTitle ? buildSeoTitle(reviewedTitle) : note.id === 'dit-ict-practical-workbook'
     ? buildSeoTitle('DIT ICT Practical Workbook & Lab PDF')
     : classSlug === 'dit-intermediate' && subjectSlug === 'dit-ict'
     ? buildSeoTitle(`DIT ICT Chapter ${displayChapterNumber} Notes PDF & MCQs`)
