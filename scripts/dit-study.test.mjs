@@ -71,12 +71,14 @@ test('hub exposes the full available chapter journey and all PDF downloads in se
  assert.equal(doc.querySelectorAll('details[open]').length,5);
  assert.equal(doc.querySelectorAll('a[download][href*="mcq-banks"]').length,5);
  assert.equal(doc.querySelectorAll('a[download][href*="/books/"]').length,5);
- assert.equal(doc.querySelectorAll('a[data-dit-note]').length,36);
+ assert.equal(doc.querySelectorAll('a[data-dit-note]:not([href*="-textbook-pages/"])').length,36);
+ assert.equal(doc.querySelectorAll('a[data-dit-note][href*="-textbook-pages/"]').length,9);
+ for(const link of doc.querySelectorAll('a[data-dit-note][href*="-textbook-pages/"]'))assert.equal(link.textContent,'Read textbook pages');
  assert.equal(doc.querySelectorAll('a[aria-label^="Practise "]').length,35);
  assert.match(doc.body.textContent,/35 of 35 syllabus modules/);
  for(const a of doc.querySelectorAll('nav a'))assert.ok(doc.querySelector(a.getAttribute('href')));
  for(const a of doc.querySelectorAll('a[href^="/documents/"]'))await fs.access('public'+a.getAttribute('href'));
- assert.equal(doc.querySelectorAll('a[data-dit-note][href*="dit-python/"]').length,9);
+ assert.equal(doc.querySelectorAll('a[data-dit-note][href*="dit-python/"]:not([href*="-textbook-pages/"])').length,9);
  assert.equal(doc.querySelectorAll('a[data-dit-note][href*="dit-operating-systems/"]').length,6);
  assert.equal(doc.querySelectorAll('script[type="application/ld+json"]').length,0);
 });

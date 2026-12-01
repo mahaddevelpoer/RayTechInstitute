@@ -21,7 +21,7 @@ const canonical=doc.querySelector('link[rel="canonical"]')?.href;
 if(canonical!==base+'/classes/dit-intermediate/'||doc.querySelectorAll('h1').length!==1)throw Error('Class canonical or heading mismatch');
 if(/noindex/i.test(doc.querySelector('meta[name="robots"]')?.content||''))throw Error('DIT page is unexpectedly noindex');
 const hrefs=Array.from(doc.querySelectorAll('a[data-dit-note]'),a=>a.getAttribute('href'));
-if(hrefs.length!==36||new Set(hrefs).size!==36)throw Error('Direct chapter-guide count changed');
+if(hrefs.length!==45||new Set(hrefs).size!==45||hrefs.filter(h=>h.includes('-textbook-pages/')).length!==9)throw Error('Expected 36 study guides and nine textbook source pages');
 if(!doc.body.textContent.includes('35 of 35 syllabus modules'))throw Error('Live syllabus coverage is incomplete');
 const chapters=[];
 for(let offset=0;offset<hrefs.length;offset+=4){
@@ -32,7 +32,7 @@ for(let offset=0;offset<hrefs.length;offset+=4){
   return {url:base+href,status:result.status,canonical:true};
  }));chapters.push(...batch);
 }
-console.log('Verified 36 live guide pages and their canonical URLs.');
+console.log('Verified 36 live study guides and nine textbook source pages with their canonical URLs.');
 const banks=[];
 for(const bank of JSON.parse(await fs.readFile('content/dit/study-banks.generated.json','utf8'))){
  const {response:result,bytes}=await download(base+bank.url);

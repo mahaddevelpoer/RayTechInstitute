@@ -28,7 +28,7 @@ try{
   await page.waitForFunction(t=>document.documentElement.classList.contains('dark')===(t==='dark'),theme);
   await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(300);
   if(await page.locator('h1').count()!==1||await page.locator('details[id^="dit-subject-"]').count()!==5)throw Error('DIT heading or subjects mismatch');
-  if(await page.locator('a[data-dit-note]').count()!==36)throw Error('Missing direct chapter guides/workbook');
+  if(await page.locator('a[data-dit-note]').count()!==45||await page.locator('a[data-dit-note][href*="-textbook-pages/"]').count()!==9)throw Error('Expected 36 study guides/workbook and nine textbook source pages');
   if(await page.getByRole('link',{name:/^Download .* study book PDF$/}).count()!==5)throw Error('Missing full study-book downloads');
   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error(`DIT overflow at ${width} ${theme}`);
   const canonical=await page.locator('link[rel="canonical"]').getAttribute('href');
@@ -60,7 +60,7 @@ try{
    if(!os.ok()||!(await os.text()).includes('process-states.svg'))throw Error('New process guide/diagram missing from export');
   }
   if(errors.length)throw Error(errors.join('; '));
-  results.push({width,theme,canonical,notes:36,modules:35,studyBooks:5,subjects:5,overflow:false,pageErrors:errors});await context.close();
+  results.push({width,theme,canonical,notes:45,textbookSourcePages:9,modules:35,studyBooks:5,subjects:5,overflow:false,pageErrors:errors});await context.close();
  }
  await fs.writeFile(path.join(directory,'checks.json'),JSON.stringify({kind:'actual Next production export',results},null,2));
  console.log(JSON.stringify(results));

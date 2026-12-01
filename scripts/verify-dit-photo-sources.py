@@ -24,14 +24,16 @@ for doc in manifest['documents']:
     assert hashlib.sha256(file.read_bytes()).hexdigest() == doc['sha256']
     reader = PdfReader(file)
     assert len(reader.pages) == doc['count']
-    assert file.stat().st_size < 50 * 1024**2, 'Reduce PDF camera-frame size'
+    assert file.stat().st_size < 25 * 1024**2, 'Source PDF exceeds static hosting limit'
     for pdf_page, printed in zip(reader.pages, doc['pages']):
         assert f'Book page {printed}' in pdf_page.extract_text()
         content = pdf_page.get_contents().get_data()
         assert b'W*' in content or b' W ' in content, 'PDF needs a background clipping path'
     checked.append({'file': doc['file'], 'pages': len(reader.pages), 'sha256': doc['sha256']})
 for book, count in [('ict', 158), ('python', 65)]:
-    assert len(PdfReader(folder / f'dit-{book}-supplied-chapters.pdf').pages) == count
+    bundle=folder / f'dit-{book}-supplied-chapters.pdf'
+    assert bundle.stat().st_size < 25 * 1024**2, 'Source bundle exceeds static hosting limit'
+    assert len(PdfReader(bundle).pages) == count
 report = {'checkedOn': '2026-11-30', 'sourceImages': 262, 'uniquePages': 223, 'duplicatesExcluded': 39,
           'pdfs': checked, 'missingPythonPages': list(range(35, 40)), 'blurredPythonPages': [11, 46]}
 target = root / 'artifacts/dit-photo-review-20261130/integrity-checks.json'

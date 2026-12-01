@@ -10,6 +10,8 @@ const before=JSON.parse(await fs.readFile(dir+'/catalog-before.json','utf8'));
 const banks=JSON.parse(await fs.readFile('content/dit/book-answers/generated.json','utf8'));
 const catalog=await loadTypescript('src/data/staticCatalog.ts');
 const expected=new Set(banks.map(b=>b.noteId));
+// Hosting optimization changes the displayed size of this source resource only.
+expected.add('dit-python-chapter-2-textbook-pages');
 const changed=[];const counts={};
 for(const [key,rows] of Object.entries(before)){
  const after=catalog[key];counts[key]=after.length;assert.equal(after.length,rows.length);
@@ -20,7 +22,7 @@ for(const [key,rows] of Object.entries(before)){
   }
  }
 }
-assert.equal(changed.length,9);
+assert.equal(changed.length,10);
 const images=new Map(banks.flatMap(b=>[
  ...b.rows.flatMap(r=>r.references),
  ...b.mcqs.flatMap(q=>[...q.references,q.keyReference]),

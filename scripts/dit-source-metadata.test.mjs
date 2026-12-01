@@ -7,6 +7,13 @@ import {createRequire} from 'node:module';
 import {loadTypescript} from './load-typescript.mjs';
 const require=createRequire(import.meta.url);
 
+test('every public photographed chapter and supplied-chapter bundle fits static hosting',async()=>{
+ const directory='public/documents/dit/textbook-pages';
+ const files=(await fs.readdir(directory)).filter(f=>f.endsWith('.pdf'));
+ assert.equal(files.length,11);
+ for(const file of files)assert.ok((await fs.stat(directory+'/'+file)).size<25*1024*1024,'Oversized source PDF: '+file);
+});
+
 test('actual note metadata keeps nine photographed chapters distinct from their study guides',async()=>{
  const catalog=await loadTypescript('src/data/staticCatalog.ts');
  const mocks={

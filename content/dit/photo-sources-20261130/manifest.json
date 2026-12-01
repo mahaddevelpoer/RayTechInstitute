@@ -349,8 +349,8 @@
         77
       ],
       "count": 38,
-      "bytes": 32206316,
-      "sha256": "edca6e6f0d72f7a6f5d1300f664155bc8238d60fac401d0e11bcceb4acc253d9",
+      "bytes": 19915045,
+      "sha256": "4d3e97ba85e4c99cea29f36e5fcee1b46bbe06ddb33d1cd2b04f02f325bd121c",
       "missingPages": [],
       "rescanPages": [
         46
@@ -23109,5 +23109,21 @@
       ],
       "quality": "source-photo"
     }
-  ]
+  ],
+  "hostingOptimization": {
+    "date": "2026-12-01",
+    "jpegQualityByFile": {
+      "dit-python-chapter-2-source-pages.pdf": 65,
+      "dit-ict-supplied-chapters.pdf": 55,
+      "dit-python-supplied-chapters.pdf": 65
+    },
+    "retainOriginalJpegWhenSmaller": true,
+    "dimensionsUnchanged": true,
+    "originalPhotosUnchanged": true,
+    "files": [
+      "dit-python-chapter-2-source-pages.pdf",
+      "dit-ict-supplied-chapters.pdf",
+      "dit-python-supplied-chapters.pdf"
+    ]
+  }
 }

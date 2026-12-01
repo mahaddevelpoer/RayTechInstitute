@@ -1,0 +1,38 @@
+[
+  {
+    "file": "dit-python-chapter-2-source-pages.pdf",
+    "jpegQuality": 65,
+    "beforeBytes": 32206316,
+    "afterBytes": 19915045,
+    "sha256": "4d3e97ba85e4c99cea29f36e5fcee1b46bbe06ddb33d1cd2b04f02f325bd121c",
+    "pageCount": 38,
+    "pageContentStreamsUnchanged": true,
+    "pageGeometryAndTextUnchanged": true,
+    "checkedImages": 38,
+    "minimumImagePsnr": 32.98
+  },
+  {
+    "file": "dit-ict-supplied-chapters.pdf",
+    "jpegQuality": 55,
+    "beforeBytes": 37161156,
+    "afterBytes": 24441952,
+    "sha256": "d6bc2102af0ce69e49bef47c17963ce2161dcca806422e66503b8ba8469bd63c",
+    "pageCount": 158,
+    "pageContentStreamsUnchanged": true,
+    "pageGeometryAndTextUnchanged": true,
+    "checkedImages": 158,
+    "minimumImagePsnr": 38.31
+  },
+  {
+    "file": "dit-python-supplied-chapters.pdf",
+    "jpegQuality": 65,
+    "beforeBytes": 36461273,
+    "afterBytes": 23260868,
+    "sha256": "47d6eef81499a50b9a84455448493841127a2ed15dbce44135c842531971e517",
+    "pageCount": 65,
+    "pageContentStreamsUnchanged": true,
+    "pageGeometryAndTextUnchanged": true,
+    "checkedImages": 65,
+    "minimumImagePsnr": 32.98
+  }
+]
