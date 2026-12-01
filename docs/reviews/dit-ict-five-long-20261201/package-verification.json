@@ -1,0 +1,14 @@
+{
+  "chapterPdfs": 9,
+  "combinedPages": 169,
+  "completeAnswers": 255,
+  "pendingListedAnswers": 19,
+  "printedMcqs": 404,
+  "mappedLongAnswers": 37,
+  "partialLongAnswers": 1,
+  "packageBytes": 434926,
+  "zipEntries": 11,
+  "packageSha256": "0466c7d69f1daaa3cce7d2c5510131d5adf3dc901de81e319ef616de67f8c2bf",
+  "combinedSha256": "187d7c4f1087c90ba9b3978f3250f1def2e2d0a737d172cdec79c7380679cff8",
+  "productionWrites": 0
+}

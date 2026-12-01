@@ -39,8 +39,8 @@ test('404 printed MCQs retain source keys, declared gaps and review flags withou
  }
 });
 
-test('twenty-seven ICT long-answer mappings retain source passages and disclose partial coverage',async()=>{
- assert.equal(banks.reduce((n,b)=>n+b.longAnswers.length,0),27);
+test('thirty-seven ICT long-answer mappings retain source passages and disclose partial coverage',async()=>{
+ assert.equal(banks.reduce((n,b)=>n+b.longAnswers.length,0),37);
  for(const bank of banks){
   if(bank.longAnswers.length)assert.equal(bank.longSourceSha256,hash((await fs.readFile(`content/dit/book-answers/long/${bank.key}.mjs`,'utf8')).replace(/\r\n/g,'\n')));
   for(const a of bank.longAnswers){
@@ -85,6 +85,14 @@ test('twenty-seven ICT long-answer mappings retain source passages and disclose 
  assert.equal(fourth.pending,6);
  assert.deepEqual(fourth.longAnswers.find(a=>a.number===6).sections.filter(s=>s.id.startsWith('cloud-')).flatMap(s=>s.references.map(r=>r.printedPage)),[74,74,74,75,75]);
  assert.equal(fourth.rows.find(r=>r.number===22).text,null);
+ const fifth=banks.find(b=>b.key==='ict-5');
+ assert.deepEqual(fifth.longAnswers.map(a=>a.number),[1,2,3,4,5,6,7,8,9,10]);
+ assert.equal(fifth.rows.find(r=>r.number===22).text,null);assert.equal(fifth.pending,1);
+ assert.equal(fifth.longAnswers.find(a=>a.number===3).sections.length,12);
+ const maintenance=fifth.longAnswers.find(a=>a.number===10);
+ assert.equal(maintenance.sections.filter(s=>s.id.startsWith('utility-')).length,14);
+ assert.equal(maintenance.sections.filter(s=>s.id.startsWith('maintenance-')).length,8);
+ assert.deepEqual(maintenance.sections.find(s=>s.id==='utility-antivirus').references.map(r=>r.printedPage),[99,100]);
 });
 
 test('255 complete quotations are pinned to reviewed images and missing wording stays pending',async()=>{
