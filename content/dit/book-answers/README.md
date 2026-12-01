@@ -4,7 +4,7 @@ Mahad requires answers from every supplied book to retain the book's exact wordi
 
 ## Current reviewed batch
 
-English short answers were visually transcribed from the supplied teacher photographs. The nine `.mjs` banks contain 255 complete answers and 19 explicitly unresolved entries. Printed question numbers and answer pages are retained. Python Chapter 1 has additional unknown coverage because pages 35-39 were not supplied.
+English short answers were visually transcribed from the supplied teacher photographs. The nine `.mjs` banks contain 255 complete answers and 19 explicitly unresolved entries. The 1 December addition contains 404 printed English MCQs and five mapped long answers for ICT Chapter 1. Printed question numbers and source pages are retained. Python Chapter 1 has additional unknown coverage because pages 35-39 were not supplied.
 
 Only whitespace and line wrapping are normalised. Printed grammar and spelling are not silently corrected. Editorial clarification stays outside the quotation. The English text is transcribed; Urdu has not been proofread as typed text and remains available in the source photographs.
 
@@ -32,13 +32,35 @@ Each generated record pins its answer to the original image SHA-256, printed pag
 - Python Chapter 1, Q4: starts on page 34 and continues on missing page 35. Pages 35-39 are absent.
 - Python body pages 11 and 46 are blurred. They are not needed for the completed short quotations in this batch, but require rescanning for full body-text transcription.
 
+## Five separate first-semester books
+
+Mahad's list and the supplied teacher voice message identify five separate books. Existing syllabus study guides are not evidence that their wording matches a supplied textbook.
+
+| Book | Supplied textbook pages reviewed in this batch | Word-for-word status |
+| --- | --- | --- |
+| Computer Networks | No matching teacher book supplied here | Awaiting exact source |
+| MS Office | No matching teacher book supplied here | Awaiting exact source |
+| ICT | Chapters 1-7 | English short answers and printed MCQs transcribed with explicit gaps; five Chapter 1 long answers mapped; other long answers/body passages pending |
+| Python | Chapters 1-2 | English short answers and printed MCQs transcribed with explicit gaps; remaining chapters and long answers pending |
+| Operating System | No matching teacher book supplied here | Awaiting exact source |
+
+The private chat and voice transcript are not publication assets. No private message or audio is included in the public PDFs or content banks.
+
+## Printed MCQs and long answers
+
+The nine `mcqs/*.mjs` banks contain 404 photographed questions: ICT 50, 50, 30, 40, 50, 40 and 60; Python 40 and 44. Original option order and printed key letters are retained. Blanks are normalised to underscores. Python Chapter 2 skips Q3 in the photographed question sequence even though its key lists an answer. No missing question has been invented.
+
+Printed keys are not independently validated marking schemes. Source conflicts and ambiguous entries are flagged beside the question. For example, ICT Chapter 1 Q11 prints ICs for the second generation, ICT Chapter 7 Q30 prints Jobs for the World Wide Web, and Python Chapter 1 Q40 has a narrower printed answer than its options support. These keys do not replace the existing interactive quiz's scoring data.
+
+ICT Chapter 1's five long answers assemble exact source paragraphs and complete printed short answers. Every excerpt has source-page links and a text hash. Editorial section labels remain outside quotations. This organisation is not a claim that the book prints an official solved-paper answer.
+
 ## Remaining work across books
 
-The 255 quotations do not certify typed textbook MCQs, complete long-answer passages, all chapter body notes or the rest of the course. Printed examination questions have related short-answer pointers, not invented complete solutions. The existing RayTech MCQs and explanatory practice remain explicitly labelled original material, separate from quotations.
+The 255 short answers, 404 MCQs and five mapped long answers do not certify all chapter body notes or the rest of the course. Other printed examination questions have related short-answer pointers, not invented complete solutions. The existing RayTech MCQs and explanatory practice remain explicitly labelled original material, separate from quotations.
 
 All supplied Grade 11 books (Computer Science, Physics, Mathematics, English, Urdu, Islamiat, Economics, Civics and Statistics) still need their own answer-by-answer wording review against the relevant supplied edition and ALP exclusions. Existing worked solutions must not be called printed textbook answers without locating the printed passage or key. The absence of a printed solution must be established from the source rather than assumed.
 
-The remaining DIT Python chapters and OS/Networking guides also have no word-for-word certification from this batch. Their exact source books/pages must be established. Do not label the full book set complete while any of this review remains outstanding.
+The remaining DIT Python chapters and MS Office, Operating System and Computer Networks guides have no word-for-word certification from this batch. Their exact source books/pages must be established. Do not label the full book set complete while any of this review remains outstanding.
 
 ## Rebuild and check
 

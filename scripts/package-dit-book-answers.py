@@ -17,12 +17,12 @@ for bank in banks:
     reader = PdfReader(file)
     writer.append(reader, outline_item=f'{bank["book"].upper()} Chapter {bank["chapter"]}: {bank["title"]}')
     total += len(reader.pages)
-writer.add_metadata({'/Title':'DIT ICT and Python: Reviewed Textbook Short Answers', '/Author':'RayTech Institute'})
-combined = output / 'DIT-ICT-Python-Reviewed-Textbook-Short-Answers.pdf'
+writer.add_metadata({'/Title':'DIT ICT and Python: Textbook Answers and MCQs', '/Author':'RayTech Institute'})
+combined = output / 'DIT-ICT-Python-Textbook-Answers-and-MCQs.pdf'
 with combined.open('wb') as stream:
     writer.write(stream)
 assert len(PdfReader(combined).pages) == total
-package = output / 'DIT-Reviewed-Textbook-Answers-2026-11-30.zip'
+package = output / 'DIT-Textbook-Answers-and-MCQs-2026-12-01.zip'
 with zipfile.ZipFile(package, 'w', zipfile.ZIP_DEFLATED) as archive:
     for bank in banks:
         file = root / ('public'+bank['pdfUrl'])
@@ -33,6 +33,7 @@ with zipfile.ZipFile(package) as archive:
     assert archive.testzip() is None
     assert len(archive.namelist()) == 11
 receipt = {'chapterPdfs':9,'combinedPages':total,'completeAnswers':255,'pendingListedAnswers':19,
+           'printedMcqs':sum(len(b['mcqs']) for b in banks),'mappedLongAnswers':sum(len(b['longAnswers']) for b in banks),
            'packageBytes':package.stat().st_size,'zipEntries':11,'packageSha256':hashlib.sha256(package.read_bytes()).hexdigest(),
            'combinedSha256':hashlib.sha256(combined.read_bytes()).hexdigest(),'productionWrites':0}
 (output / 'package-verification.json').write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf-8')

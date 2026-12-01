@@ -8,11 +8,15 @@ from pypdf import PdfReader
 
 root = Path(__file__).resolve().parents[1]
 banks = json.loads((root / 'content/dit/book-answers/generated.json').read_text(encoding='utf-8'))
-qa = root / 'artifacts/dit-book-wording-20261130/pdf-qa'
+qa = root / 'artifacts/dit-book-wording-20261130/pdf-qa-20261201'
 qa.mkdir(parents=True, exist_ok=True)
 
 def render(bank):
     file = root / ('public'+bank['pdfUrl'])
+    # Remove only this renderer's individual page images in the explicit QA folder.
+    for previous in qa.glob(bank['key']+'-*.png'):
+        if previous.is_file():
+            previous.unlink()
     subprocess.run(['pdftoppm', '-scale-to', '1000', '-png', str(file), str(qa / bank['key'])], check=True, capture_output=True)
     pages = sorted(qa.glob(bank['key']+'-*.png'))
     assert len(pages) == len(PdfReader(file).pages)

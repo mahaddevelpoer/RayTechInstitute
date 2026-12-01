@@ -21,7 +21,11 @@ for(const [key,rows] of Object.entries(before)){
  }
 }
 assert.equal(changed.length,9);
-const images=new Map(banks.flatMap(b=>b.rows.flatMap(r=>r.references.map(ref=>[ref.image,ref.imageSha256]))));
+const images=new Map(banks.flatMap(b=>[
+ ...b.rows.flatMap(r=>r.references),
+ ...b.mcqs.flatMap(q=>[...q.references,q.keyReference]),
+ ...b.longAnswers.flatMap(a=>a.sections.flatMap(s=>s.references)),
+].map(ref=>[ref.image,ref.imageSha256])));
 for(const [name,sha] of images){
  const file=path.join('C:/Users/HP/Downloads/Video/Upgrades/ict ch-1/Images',name);
  assert.equal(hash(await fs.readFile(file)),sha,`Original image changed: ${name}`);

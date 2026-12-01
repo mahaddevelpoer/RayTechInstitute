@@ -12,7 +12,7 @@ export function withDitBookAnswers(note: NoteItem): NoteItem {
     .replace(/^## Solved long questions$/gm, '## Original practice: solved long questions');
   const oldPdf = note.pdfUrl ? `\n\n[Download the original explanatory study guide](${note.pdfUrl})` : '';
   return {...note,
-    description: `Read ${bank.ready} English textbook answers for DIT ${bank.book === 'ict' ? 'ICT' : 'Python'} Chapter ${bank.chapter}, with source-page links, pending-answer flags and separate revision practice.`,
+    description: `Read ${bank.ready} English textbook answers and ${bank.mcqs.length} printed MCQs for DIT ${bank.book === 'ict' ? 'ICT' : 'Python'} Chapter ${bank.chapter}, with source pages and review flags.`,
     content: `${bank.content}\n\n## RayTech explanations and original practice\n\nThe following notes, MCQs, solved questions and practice-test answers are authored explanations. They are not word-for-word textbook quotations. Their answer numbering is separate from the Book Q numbering above.${oldPdf}\n\n${original}`,
     pdfUrl: bank.pdfUrl, previewPdfUrl: bank.pdfUrl, actionButtonUrl: bank.pdfUrl, fileSize: `${Math.ceil(bank.pdfBytes / 1024)} KB`,
     actionButtonText: 'Download textbook answers', lastUpdated: bank.reviewedOn};

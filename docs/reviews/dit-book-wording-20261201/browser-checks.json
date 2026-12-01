@@ -1,0 +1,53 @@
+{
+  "scope": "Local real-component preview, not production",
+  "checks": [
+    {
+      "width": 360,
+      "theme": "light",
+      "guides": 9,
+      "quotedAnswers": 255,
+      "printedMcqs": 404,
+      "mappedLongAnswers": 5,
+      "pageLinks": true,
+      "downloadPdfs": true,
+      "noOverflow": true,
+      "noPageErrors": true
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "guides": 9,
+      "quotedAnswers": 255,
+      "printedMcqs": 404,
+      "mappedLongAnswers": 5,
+      "pageLinks": true,
+      "downloadPdfs": true,
+      "noOverflow": true,
+      "noPageErrors": true
+    },
+    {
+      "width": 1366,
+      "theme": "light",
+      "guides": 9,
+      "quotedAnswers": 255,
+      "printedMcqs": 404,
+      "mappedLongAnswers": 5,
+      "pageLinks": true,
+      "downloadPdfs": true,
+      "noOverflow": true,
+      "noPageErrors": true
+    },
+    {
+      "width": 1366,
+      "theme": "dark",
+      "guides": 9,
+      "quotedAnswers": 255,
+      "printedMcqs": 404,
+      "mappedLongAnswers": 5,
+      "pageLinks": true,
+      "downloadPdfs": true,
+      "noOverflow": true,
+      "noPageErrors": true
+    }
+  ]
+}

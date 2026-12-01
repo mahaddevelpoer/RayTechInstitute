@@ -8,6 +8,58 @@ const banks=JSON.parse(await fs.readFile('content/dit/book-answers/generated.jso
 const manifest=JSON.parse(await fs.readFile('content/dit/photo-sources-20261130/manifest.json','utf8'));
 const {withDitBookAnswers}=await loadTypescript('src/data/ditBookAnswers.ts');
 
+test('404 printed MCQs retain source keys, declared gaps and review flags without replacing quiz scores',async()=>{
+ assert.equal(banks.reduce((n,b)=>n+b.mcqs.length,0),404);
+ for(const bank of banks){
+  assert.equal(bank.mcqSourceSha256,hash((await fs.readFile(`content/dit/book-answers/mcqs/${bank.key}.mjs`,'utf8')).replace(/\r\n/g,'\n')));
+  const source=(await import(`../content/dit/book-answers/mcqs/${bank.key}.mjs`)).default;
+  assert.equal(bank.mcqs.length,source.questions.length);
+  for(const q of bank.mcqs){
+   const original=source.questions.find(row=>row[0]===q.number);
+   assert.equal(q.question,original[2]);assert.deepEqual(q.options,original[3]);
+   assert.equal(q.printedKey,source.printedKey[q.number-1]);
+   assert.equal(q.reviewRequired,source.keyIssues.includes(q.number));
+   assert.equal(q.textSha256,hash(JSON.stringify({question:q.question,options:q.options,printedKey:q.printedKey})));
+   assert.equal(q.correctOptionIndex,undefined);
+   for(const ref of [...q.references,q.keyReference]){
+    const image=manifest.images.find(i=>i.file===ref.image);
+    assert.ok(image?.selected);assert.equal(image.sha256,ref.imageSha256);
+    assert.equal(image.book,bank.book);assert.equal(image.chapter,bank.chapter);assert.equal(image.page,ref.printedPage);
+    const doc=manifest.documents.find(d=>d.book===bank.book&&d.chapter===bank.chapter);
+    assert.equal(doc.pages[ref.pdfPage-1],ref.printedPage);
+   }
+   assert.ok(bank.content.includes(`### Book MCQ ${q.number}. ${q.question}`));
+  }
+ }
+ const python=banks.find(b=>b.key==='python-2');
+ assert.deepEqual(python.missingMcqNumbers,[3]);assert.equal(python.mcqs.find(q=>q.number===3),undefined);
+ for(const [key,n,letter] of [['ict-1',11,'c'],['ict-4',16,'b'],['ict-7',30,'b'],['python-1',40,'b']]){
+  const q=banks.find(b=>b.key===key).mcqs.find(q=>q.number===n);
+  assert.equal(q.printedKey,letter);assert.equal(q.reviewRequired,true);
+ }
+});
+
+test('five ICT chapter-one long answers use only mapped complete source passages',async()=>{
+ assert.equal(banks.reduce((n,b)=>n+b.longAnswers.length,0),5);
+ for(const bank of banks){
+  if(bank.longAnswers.length)assert.equal(bank.longSourceSha256,hash((await fs.readFile(`content/dit/book-answers/long/${bank.key}.mjs`,'utf8')).replace(/\r\n/g,'\n')));
+  for(const a of bank.longAnswers){
+   assert.ok(bank.examination.some(e=>e.number===a.number&&e.question===a.question));
+   assert.ok(a.sections.length);
+   for(const s of a.sections){
+    assert.equal(hash(s.text),s.textSha256);assert.ok(bank.content.includes('> '+s.text));
+    assert.ok(s.references.length);
+    for(const ref of s.references){
+     const image=manifest.images.find(i=>i.file===ref.image);
+     assert.equal(image.sha256,ref.imageSha256);assert.equal(image.page,ref.printedPage);
+     assert.equal(image.book,bank.book);assert.equal(image.chapter,bank.chapter);
+    }
+    if(s.id.startsWith('short:'))assert.equal(s.text,bank.rows.find(r=>r.number===Number(s.id.slice(6))).text);
+   }
+  }
+ }
+});
+
 test('255 complete quotations are pinned to reviewed images and missing wording stays pending',async()=>{
  assert.equal(banks.length,9);assert.equal(banks.reduce((n,b)=>n+b.ready,0),255);
  assert.equal(banks.reduce((n,b)=>n+b.pending,0),19);

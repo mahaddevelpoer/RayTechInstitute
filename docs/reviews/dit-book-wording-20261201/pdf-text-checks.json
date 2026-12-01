@@ -1,0 +1,74 @@
+[
+  {
+    "key": "ict-1",
+    "pages": 21,
+    "completeAnswers": 34,
+    "pending": 0,
+    "printedMcqs": 50,
+    "quotationTextChecks": "passed"
+  },
+  {
+    "key": "ict-2",
+    "pages": 15,
+    "completeAnswers": 37,
+    "pending": 0,
+    "printedMcqs": 50,
+    "quotationTextChecks": "passed"
+  },
+  {
+    "key": "ict-3",
+    "pages": 10,
+    "completeAnswers": 21,
+    "pending": 5,
+    "printedMcqs": 30,
+    "quotationTextChecks": "passed"
+  },
+  {
+    "key": "ict-4",
+    "pages": 12,
+    "completeAnswers": 18,
+    "pending": 6,
+    "printedMcqs": 40,
+    "quotationTextChecks": "passed"
+  },
+  {
+    "key": "ict-5",
+    "pages": 16,
+    "completeAnswers": 37,
+    "pending": 1,
+    "printedMcqs": 50,
+    "quotationTextChecks": "passed"
+  },
+  {
+    "key": "ict-6",
+    "pages": 10,
+    "completeAnswers": 19,
+    "pending": 0,
+    "printedMcqs": 40,
+    "quotationTextChecks": "passed"
+  },
+  {
+    "key": "ict-7",
+    "pages": 19,
+    "completeAnswers": 49,
+    "pending": 6,
+    "printedMcqs": 60,
+    "quotationTextChecks": "passed"
+  },
+  {
+    "key": "python-1",
+    "pages": 7,
+    "completeAnswers": 3,
+    "pending": 1,
+    "printedMcqs": 40,
+    "quotationTextChecks": "passed"
+  },
+  {
+    "key": "python-2",
+    "pages": 13,
+    "completeAnswers": 37,
+    "pending": 0,
+    "printedMcqs": 44,
+    "quotationTextChecks": "passed"
+  }
+]

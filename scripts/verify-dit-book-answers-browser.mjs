@@ -37,6 +37,13 @@ try{for(const width of [360,1366])for(const theme of ['light','dark']){
   assert.equal(await page.locator('h1').count(),1);
   const quotes=await page.locator('.markdown-article blockquote').allTextContents();
   assert.deepEqual(quotes.slice(0,bank.ready).map(t=>t.trim()),bank.rows.filter(r=>r.text!==null).map(r=>r.text));
+  assert.deepEqual(quotes.slice(bank.ready).map(t=>t.trim()),bank.longAnswers.flatMap(a=>a.sections.map(s=>s.text)));
+  await page.getByRole('heading',{name:'Printed MCQs and textbook key',exact:true}).waitFor();
+  assert.equal(await page.locator('.markdown-article h3').filter({hasText:/^Book MCQ \d+\./}).count(),bank.mcqs.length);
+  const articleText=await page.locator('.markdown-article').textContent();
+  for(const q of bank.mcqs){assert.ok(articleText.includes(q.question));for(const option of q.options)assert.ok(articleText.includes(option));}
+  if(bank.missingMcqNumbers.length)assert.ok(articleText.includes('Numbering gap in the source'));
+  for(const q of bank.mcqs.filter(q=>q.reviewRequired))assert.ok(articleText.includes('Review required:'));
   const first=await page.locator('.markdown-article h2').first().textContent();assert.equal(first,'Quick summary: textbook answers');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
   for(const target of [bank.sourceUrl,base+bank.pdfUrl]){
@@ -47,6 +54,6 @@ try{for(const width of [360,1366])for(const theme of ['light','dark']){
   for(const row of bank.rows)for(const r of row.references)assert.ok(anchors.includes(r.url));
   if(width===360&&theme==='light'&&['ict-1','ict-3','python-1'].includes(bank.key))await page.screenshot({path:`${dir}/${bank.key}.png`});
  }
- assert.deepEqual(errors,[]);checks.push({width,theme,guides:9,quotedAnswers:255,pageLinks:true,downloadPdfs:true,noOverflow:true,noPageErrors:true});await page.close();
+ assert.deepEqual(errors,[]);checks.push({width,theme,guides:9,quotedAnswers:255,printedMcqs:404,mappedLongAnswers:5,pageLinks:true,downloadPdfs:true,noOverflow:true,noPageErrors:true});await page.close();
 }}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 await fs.writeFile(dir+'/checks.json',JSON.stringify({scope:'Local real-component preview, not production',checks},null,2)+'\n');console.log(JSON.stringify(checks));
