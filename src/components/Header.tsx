@@ -177,7 +177,7 @@ export const Header: React.FC<{ scrollContainer?: React.RefObject<HTMLElement>; 
                     className={`nav-link inline-flex items-center gap-1.5 ${isOpen ? "nav-link-active" : ""}`}
                     aria-expanded={isOpen}
                     aria-haspopup="true"
-                    onClick={() => setOpenCategory(isOpen ? null : item.key)}
+                    onClick={(event) => setOpenCategory(event.detail === 0 && isOpen ? null : item.key)}
                     onFocus={() => setOpenCategory(item.key)}
                   >
                     <Icon className="h-3.5 w-3.5" aria-hidden="true" />
