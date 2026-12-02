@@ -1,0 +1,229 @@
+{
+  "checkedAt": "2026-12-02T11:24:10.110Z",
+  "base": "https://raytechinstitute.com",
+  "revision": "f1a1625dde1bff84c6c82e7748ff52eff8b5c577",
+  "build": "https://github.com/mahaddevelpoer/RayTechInstitute/actions/runs/46868797230",
+  "guides": [
+    {
+      "path": "/classes/dit-intermediate/dit-ict/notes/dit-ict-chapter-1-introduction-to-computers/",
+      "shortAnswers": 34,
+      "mcqs": 50,
+      "longAnswers": 5,
+      "pendingShorts": 0,
+      "canonical": true,
+      "indexable": true,
+      "sitemap": true
+    },
+    {
+      "path": "/classes/dit-intermediate/dit-ict/notes/dit-ict-chapter-2-system-unit-components/",
+      "shortAnswers": 37,
+      "mcqs": 50,
+      "longAnswers": 10,
+      "pendingShorts": 0,
+      "canonical": true,
+      "indexable": true,
+      "sitemap": true
+    },
+    {
+      "path": "/classes/dit-intermediate/dit-ict/notes/dit-ict-chapter-3-input-output-devices/",
+      "shortAnswers": 21,
+      "mcqs": 30,
+      "longAnswers": 6,
+      "pendingShorts": 5,
+      "canonical": true,
+      "indexable": true,
+      "sitemap": true
+    },
+    {
+      "path": "/classes/dit-intermediate/dit-ict/notes/dit-ict-chapter-4-digital-storage/",
+      "shortAnswers": 18,
+      "mcqs": 40,
+      "longAnswers": 6,
+      "pendingShorts": 6,
+      "canonical": true,
+      "indexable": true,
+      "sitemap": true
+    },
+    {
+      "path": "/classes/dit-intermediate/dit-ict/notes/dit-ict-chapter-5-system-software/",
+      "shortAnswers": 37,
+      "mcqs": 50,
+      "longAnswers": 10,
+      "pendingShorts": 1,
+      "canonical": true,
+      "indexable": true,
+      "sitemap": true
+    },
+    {
+      "path": "/classes/dit-intermediate/dit-ict/notes/dit-ict-chapter-6-application-software/",
+      "shortAnswers": 19,
+      "mcqs": 40,
+      "longAnswers": 5,
+      "pendingShorts": 0,
+      "canonical": true,
+      "indexable": true,
+      "sitemap": true
+    },
+    {
+      "path": "/classes/dit-intermediate/dit-ict/notes/dit-ict-chapter-7-the-internet-and-world-wide-web/",
+      "shortAnswers": 49,
+      "mcqs": 60,
+      "longAnswers": 10,
+      "pendingShorts": 6,
+      "canonical": true,
+      "indexable": true,
+      "sitemap": true
+    },
+    {
+      "path": "/classes/dit-intermediate/dit-python/notes/dit-complete-python-1-study-guide/",
+      "shortAnswers": 3,
+      "mcqs": 40,
+      "longAnswers": 0,
+      "pendingShorts": 1,
+      "canonical": true,
+      "indexable": true,
+      "sitemap": true
+    },
+    {
+      "path": "/classes/dit-intermediate/dit-python/notes/dit-complete-python-2-study-guide/",
+      "shortAnswers": 37,
+      "mcqs": 44,
+      "longAnswers": 0,
+      "pendingShorts": 0,
+      "canonical": true,
+      "indexable": true,
+      "sitemap": true
+    }
+  ],
+  "downloads": [
+    {
+      "path": "/documents/dit/mcq-banks/dit-ict-mcq-bank.pdf",
+      "bytes": 1649023,
+      "sha256": "8a2088e26d7bde5d1adee43a1dddf1771ee972db3be1adf7caadf7e0efe04090"
+    },
+    {
+      "path": "/documents/dit/mcq-banks/ms-office-mcq-bank.pdf",
+      "bytes": 3077771,
+      "sha256": "8510bba44badcbf17763bfa6bcbea122fb418a18adc9bd58b572bb22b035a5d4"
+    },
+    {
+      "path": "/documents/dit/mcq-banks/computer-networks-mcq-bank.pdf",
+      "bytes": 4757315,
+      "sha256": "2aff29e34cbd76ddd4ab6dcb2363f326a3091976605f50cd9a0b74f3c7cd8934"
+    },
+    {
+      "path": "/documents/dit/mcq-banks/dit-operating-systems-mcq-bank.pdf",
+      "bytes": 505871,
+      "sha256": "185fd93f60f3a9ee0244bd47a2fcade9fef201e5c67426a111d933459f173467"
+    },
+    {
+      "path": "/documents/dit/mcq-banks/dit-python-mcq-bank.pdf",
+      "bytes": 670669,
+      "sha256": "596e261df207b00f2c1c19a8c7b9290a48d7141ca2ef1c036162fda01d439fb9"
+    },
+    {
+      "path": "/documents/dit/book-answers/dit-ict-1-textbook-answers.pdf",
+      "bytes": 74709,
+      "sha256": "6c6efd969426984506815961789f67989507785f2cb70c02d56bb12d3b38aca6"
+    },
+    {
+      "path": "/documents/dit/textbook-pages/dit-ict-chapter-1-source-pages.pdf",
+      "bytes": 4888574,
+      "sha256": "a5f95989f62db149e9bd21f4378c93151866d4edc709ca8fcdb145c657da4062"
+    },
+    {
+      "path": "/documents/dit/book-answers/dit-ict-2-textbook-answers.pdf",
+      "bytes": 102219,
+      "sha256": "c6a706902b21952f6fc6ba86a9ab5f509e0a7aa60b3910ca6c64ace774578c1a"
+    },
+    {
+      "path": "/documents/dit/textbook-pages/dit-ict-chapter-2-source-pages.pdf",
+      "bytes": 6071082,
+      "sha256": "9ede505705738e8066f3a5214974d095c19f0fd26bfbf48ddb39ff96ed4155bb"
+    },
+    {
+      "path": "/documents/dit/book-answers/dit-ict-3-textbook-answers.pdf",
+      "bytes": 62823,
+      "sha256": "c23a46846ea107e86d6f4f2416b1672271d9c07264a8eb3fa22dc5be20482223"
+    },
+    {
+      "path": "/documents/dit/textbook-pages/dit-ict-chapter-3-source-pages.pdf",
+      "bytes": 3488129,
+      "sha256": "39f375e4f88de7fe551aab4074d7ee0552db7866ddc88ae246fccd6811aecb90"
+    },
+    {
+      "path": "/documents/dit/book-answers/dit-ict-4-textbook-answers.pdf",
+      "bytes": 61418,
+      "sha256": "5b18705af169f2d5f5c97f0e930df47ddbf3fe78125fa25a5ae52024c5a949cf"
+    },
+    {
+      "path": "/documents/dit/textbook-pages/dit-ict-chapter-4-source-pages.pdf",
+      "bytes": 3119948,
+      "sha256": "272290b7c0620512fe4378c5ddceb02b71eace8ec529cf42b43b02c55b95e7bf"
+    },
+    {
+      "path": "/documents/dit/book-answers/dit-ict-5-textbook-answers.pdf",
+      "bytes": 120950,
+      "sha256": "8b9cb4c95990472a7638aa813c0360d9ef7609e311887916c4734b1661c8b108"
+    },
+    {
+      "path": "/documents/dit/textbook-pages/dit-ict-chapter-5-source-pages.pdf",
+      "bytes": 7191993,
+      "sha256": "8b739bddaa1c48274edcdeb51fd0052562497c35064609f6bd56e1e9e3f63ace"
+    },
+    {
+      "path": "/documents/dit/book-answers/dit-ict-6-textbook-answers.pdf",
+      "bytes": 53311,
+      "sha256": "dc7cc40f28a351cb387834a2e880cf42bd533391ba5623ae309d7523d319720f"
+    },
+    {
+      "path": "/documents/dit/textbook-pages/dit-ict-chapter-6-source-pages.pdf",
+      "bytes": 3448785,
+      "sha256": "4a4cbfdc6da2058dde3a36e6029c25d6bb3eb31c35a3f2eee22b4f2bacfe8ded"
+    },
+    {
+      "path": "/documents/dit/book-answers/dit-ict-7-textbook-answers.pdf",
+      "bytes": 110079,
+      "sha256": "396cbc7ae6f32bf4254b456d8d97ba02edb5d4c09487aee8a68bb6ecf4aeebbc"
+    },
+    {
+      "path": "/documents/dit/textbook-pages/dit-ict-chapter-7-source-pages.pdf",
+      "bytes": 8963181,
+      "sha256": "6f43e1c905131a486963a201b6e239ec4047039c65ca6fb1e39b9da18432ade5"
+    },
+    {
+      "path": "/documents/dit/book-answers/dit-python-1-textbook-answers.pdf",
+      "bytes": 25628,
+      "sha256": "d6605d73039763b03eb0ffc7baddf858d003cd0f964d8d3a02eeac474b57987e"
+    },
+    {
+      "path": "/documents/dit/textbook-pages/dit-python-chapter-1-source-pages.pdf",
+      "bytes": 4283764,
+      "sha256": "c3cfb32c64db03fa8caf2a187b2febc9a85f64160fa0a48e78afc48ef3586265"
+    },
+    {
+      "path": "/documents/dit/book-answers/dit-python-2-textbook-answers.pdf",
+      "bytes": 46095,
+      "sha256": "b776c1e772260fabe27aee60d15c0b7d4e0caecd3565d9eb7f066588cb7c4b53"
+    },
+    {
+      "path": "/documents/dit/textbook-pages/dit-python-chapter-2-source-pages.pdf",
+      "bytes": 19915045,
+      "sha256": "4d3e97ba85e4c99cea29f36e5fcee1b46bbe06ddb33d1cd2b04f02f325bd121c"
+    },
+    {
+      "path": "/documents/dit/textbook-pages/dit-ict-supplied-chapters.pdf",
+      "bytes": 24441952,
+      "sha256": "d6bc2102af0ce69e49bef47c17963ce2161dcca806422e66503b8ba8469bd63c"
+    },
+    {
+      "path": "/documents/dit/textbook-pages/dit-python-supplied-chapters.pdf",
+      "bytes": 23260868,
+      "sha256": "47d6eef81499a50b9a84455448493841127a2ed15dbce44135c842531971e517"
+    }
+  ],
+  "classLinks": 45,
+  "printableMcqBanks": 5,
+  "sourcePages": 9,
+  "subjectDirectories": true
+}
