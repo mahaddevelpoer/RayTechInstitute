@@ -43,7 +43,7 @@ for(let offset=0;offset<files.length;offset+=3){
  })));
 }
 const dit=await get(base+'/classes/dit-intermediate/');assert.ok(dit.response.ok);
-const ditDoc=new JSDOM(dit.bytes.toString()).window.document;assert.equal(ditDoc.querySelectorAll('a[data-dit-note]').length,36);assert.ok(ditDoc.body.textContent.includes('35 of 35 syllabus modules'));
+const ditDoc=new JSDOM(dit.bytes.toString()).window.document;assert.equal(ditDoc.querySelectorAll('a[data-dit-note]').length,45);assert.ok(ditDoc.body.textContent.includes('35 of 35 syllabus modules'));
 const report={checkedAt:new Date().toISOString(),revision:deployment.revision,build:deployment.workflowUrl,pages,downloads,dit:{guides:36,modules:35},published:true};
 await fs.mkdir('artifacts/class11-computer-live',{recursive:true});
 await fs.writeFile('artifacts/class11-computer-live/http-checks.json',JSON.stringify(report,null,2)+'\n');
