@@ -14,4 +14,6 @@ Before/after rendered samples were visually reviewed for Python chapter 2 pages 
 
 ## Publication evidence
 
-Final build, deployment and custom-domain checks will be recorded here after success. Historical local review receipts describe earlier PDF hashes and publication states; they are preserved as historical evidence.
+Published and verified on 2 December 2026 (Pakistan client date). Application revision: f1a1625dde1bff84c6c82e7748ff52eff8b5c577. All release gates passed in build 46868797230. That exact artifact was deployed successfully in run 46870306328.
+
+Custom-domain verification passed nine typed-answer guides, nine photographed-source pages, all 25 PDFs (nine typed, eleven source chapter/bundle files and five printable MCQ banks), subject directory links, all quoted short/long text, source notes, canonical/indexability and sitemap checks. Download SHA-256 hashes match the reviewed public files. The DIT class contains the expected 36 original guide/workbook links plus nine source pages. See live-checks-20261202.json. The private chat/audio and unrelated dirty local snapshot were not committed or deployed. Historical local review receipts describe earlier PDF hashes and publication states; they are preserved as historical evidence.
