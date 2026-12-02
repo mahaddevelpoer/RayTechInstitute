@@ -32,11 +32,12 @@ try{for(const width of [360,1366])for(const dark of [false,true]){
  const result=await completeTopicAttempt(page,topic.questions);assert.equal(result.count,10);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'test result overflow');
  await page.screenshot({path:`${folder}/result-${width}-${dark?'dark':'light'}.png`});
+ const nextLink=page.getByRole('link',{name:/^Next topic:/});const nextHref=await nextLink.getAttribute('href');const nextTopic=topics.find(t=>t.href===nextHref);assert.ok(nextTopic);await nextLink.click();await page.waitForURL(base+nextHref);await page.locator('.topic-question-bank>li').first().waitFor();assert.equal(await page.locator('.topic-question-bank>li').count(),nextTopic.questions.length);assert.equal(await page.getByRole('heading',{name:/Your result:/}).count(),0);await page.goBack({waitUntil:'domcontentloaded'});await page.waitForURL(base+topic.href);
  await page.goBack({waitUntil:'domcontentloaded'});await page.locator('.topic-link-list a').first().waitFor();assert.equal(new URL(page.url()).pathname,'/classes/dit-intermediate/dit-ict/mcqs/');
  const small=topics.find(t=>t.subjectSlug==='dit-operating-systems'&&t.questions.length<10);await visit(small.href);assert.ok(await page.getByRole('button',{name:`Start ${small.questions.length}-question test`,exact:true}).count());
  const smallResult=await completeTopicAttempt(page,small.questions);assert.equal(smallResult.count,small.questions.length);
  assert.deepEqual(errors,[]);assert.equal(dbReads,0);
- checks.push({width,dark,topicUrl:topic.href,questionBank:true,directRefresh:true,browserBack:true,topicScore:result,smallerBank:smallResult,flatDirectories:true,overflow:false,pageErrors:errors,databaseReads:dbReads});
+ checks.push({width,dark,topicUrl:topic.href,questionBank:true,directRefresh:true,browserBack:true,topicSwitchResetsAttempt:true,topicScore:result,smallerBank:smallResult,flatDirectories:true,overflow:false,pageErrors:errors,databaseReads:dbReads});
  await context.close();
 }
  const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:360,height:950}});const page=await plain.newPage();
