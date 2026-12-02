@@ -14,11 +14,11 @@ async function download(url){
 }
 const deployment=await(await get(base+'/deployment.json')).json();
 if(deployment.revision!==expected)throw Error('Live revision differs from reviewed application source');
-const response=await get(base+'/classes/dit-intermediate/');
+const response=await get(base+'/classes/dit-intermediate/syllabus/');
 if(!response.ok)throw Error('DIT class page is not available');
 const doc=new JSDOM(await response.text()).window.document;
 const canonical=doc.querySelector('link[rel="canonical"]')?.href;
-if(canonical!==base+'/classes/dit-intermediate/'||doc.querySelectorAll('h1').length!==1)throw Error('Class canonical or heading mismatch');
+if(canonical!==base+'/classes/dit-intermediate/syllabus/'||doc.querySelectorAll('h1').length!==1)throw Error('Class canonical or heading mismatch');
 if(/noindex/i.test(doc.querySelector('meta[name="robots"]')?.content||''))throw Error('DIT page is unexpectedly noindex');
 const hrefs=Array.from(doc.querySelectorAll('a[data-dit-note]'),a=>a.getAttribute('href'));
 if(hrefs.length!==45||new Set(hrefs).size!==45||hrefs.filter(h=>h.includes('-textbook-pages/')).length!==9)throw Error('Expected 36 study guides and nine textbook source pages');

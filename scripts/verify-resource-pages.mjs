@@ -42,29 +42,17 @@ try{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto(base+'/',{waitUntil:'domcontentloaded'});assert.equal(await page.locator('.study-strip-track').evaluate(e=>getComputedStyle(e).animationName),'none');
  const {STATIC_OVERRIDES}=await loadTypescript('src/data/staticOverrides.ts');const ditBank=(STATIC_OVERRIDES.mcqs||[]).filter(q=>q.id.startsWith('dit-cn-ch1-'));
  if(ditBank.length){
-  assert.equal(ditBank.length,80);await page.goto(base+'/classes/dit-intermediate/dit-computer-science/mcqs/',{waitUntil:'domcontentloaded'});
-  // Chapter cards are present in SSR. Wait for hydration before sending a click,
-  // then wait for the resulting topic view before checking its exact contents.
-  await page.waitForFunction(()=>{const toggle=document.querySelector('.site-header button[aria-label^="Switch to"]');return toggle&&!toggle.disabled;});
-  await page.getByRole('button',{name:/Chapter 1: Basic Terminologies/}).click();
-  await page.getByRole('heading',{name:'Choose a topic',exact:true}).waitFor();
-  assert.equal(await page.locator('.mcq-topic-grid>button').count(),8,'Chapter 1 must offer all eight source topics');
-  await page.locator('.mcq-topic-grid>button').first().click();assert.match(await page.locator('.mcq-page').innerText(),/Question 1 \/ 10/);
-  await page.getByRole('button',{name:'Change topic',exact:true}).click();await page.getByRole('button',{name:'Mixed chapter practice (80 MCQs)',exact:true}).click();assert.equal(await page.locator('.mcq-page button[aria-pressed]').count(),4);
-  assert.equal(await page.locator('.mcq-page h2 [lang="ur"]').evaluate(e=>getComputedStyle(e).direction),'rtl');
-  assert.equal(await page.evaluate(async()=>{await document.fonts.load('18px "RayTech Urdu"');return document.fonts.check('18px "RayTech Urdu"');}),true,'bundled Urdu font loads');
-  for(const [width,dark]of[[1366,false],[360,true]]){
-   await page.setViewportSize({width,height:900});await ensureTheme(page,dark);await page.waitForTimeout(200);
-   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);await page.screenshot({path:`artifacts/resource-pages/dit-quiz-${width}.png`});
+  assert.equal(ditBank.length,80);
+  const {INITIAL_CHAPTERS}=await loadTypescript('src/data/academicResourceSnapshot.ts');const {buildMcqTopics}=await loadTypescript('src/utils/mcq-topics.ts');
+  const topics=buildMcqTopics(ditBank,INITIAL_CHAPTERS);assert.equal(topics.length,8);
+  for(const topic of topics){
+   await page.goto(base+topic.href,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('.topic-question-bank>li').count(),10);
+   assert.equal(await page.locator('.topic-question-bank .bilingual-line[lang="ur"]').first().evaluate(e=>getComputedStyle(e).direction),'rtl');
+   assert.equal(await page.evaluate(async()=>{await document.fonts.load('18px "RayTech Urdu"');return document.fonts.check('18px "RayTech Urdu"');}),true);
+   if(topic===topics[0])for(const [width,dark]of[[1366,false],[360,true]]){await page.setViewportSize({width,height:900});await ensureTheme(page,dark);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);await page.screenshot({path:`artifacts/resource-pages/dit-quiz-${width}.png`});}
+   const result=await completeTopicAttempt(page,topic.questions);assert.equal(result.score,10);
   }
-  await page.setViewportSize({width:1366,height:900});
-  for(let index=0;index<80;index++){
-   assert.ok(!(await page.locator('.mcq-page').innerText()).includes('Correct answer:'));
-   const question=await page.locator('.mcq-page h2 .bilingual-line[lang="en"]').innerText();const item=ditBank.find(q=>q.question.split('\n')[0]===question);assert.ok(item,question);
-   const answer=item.options[item.correctIndex].split('\n')[0];await page.locator('.mcq-page button[aria-pressed]').filter({has:page.getByText(answer,{exact:true})}).click();
-   await page.getByRole('button',{name:index===79?'View Result':'Next',exact:true}).click();
-  }
-  assert.match(await page.locator('.mcq-page').innerText(),/Your score:\s*80\s*\/\s*80/);console.log('[dit-quiz] All 80 bilingual source questions scored correctly after shuffling; answers stayed hidden until the result. Desktop/mobile RTL layout passed.');
+  await page.setViewportSize({width:1366,height:900});console.log('[dit-quiz] All 80 bilingual source questions scored correctly on their eight dedicated topic pages; RTL and desktop/mobile layouts passed.');
   // Use the completed public record, including its upgraded title and PDF,
   // rather than the earlier database revision of this preserved note identity.
   const {INITIAL_NOTES}=await loadTypescript('src/data/staticCatalog.ts');
@@ -82,25 +70,11 @@ try{
  const officeBank=(STATIC_OVERRIDES.mcqs||[]).filter(q=>q.id.startsWith('dit-ms-office-ch1-'));
  if(officeBank.length){
   assert.equal(officeBank.length,60);assert.ok(officeBank.every(q=>q.chapterNumber===2));
-  const officeChapter=(STATIC_OVERRIDES.chapters||[]).find(chapter=>chapter.id==='chapter-dit-computer-science-ms-office');assert.equal(officeChapter?.title,'MS Office');
-  await page.goto(base+'/classes/dit-intermediate/dit-computer-science/mcqs/',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>{const toggle=document.querySelector('.site-header button[aria-label^="Switch to"]');return toggle&&!toggle.disabled;});
-  await page.getByRole('button',{name:/Chapter 1: Introduction to MS Office/}).click();assert.equal(await page.locator('.mcq-topic-grid>button').count(),6);
-  const {isRecentTopic}=await loadTypescript('src/utils/topic-freshness.ts');
-  const topics=Array.from(new Set(officeBank.map(q=>q.topic)));
-  for(const topic of topics){
-   const questions=officeBank.filter(q=>q.topic===topic);assert.equal(questions.length,10);
-   const card=page.locator('.mcq-topic-grid>button').filter({has:page.getByText(topic,{exact:true})});
-   assert.equal(await card.getAttribute('data-new'),isRecentTopic(questions,Date.now())?'true':null);
-   await card.click();const seen=new Set();
-   for(let index=0;index<10;index++){
-    assert.ok(!(await page.locator('.mcq-page').innerText()).includes('Correct answer:'));
-    const text=await page.locator('.mcq-page h2 .bilingual-line[lang="en"]').innerText();const item=questions.find(q=>q.question.split('\n')[0]===text);assert.ok(item);assert.ok(!seen.has(item.id));seen.add(item.id);
-    const answer=item.options[item.correctIndex].split('\n')[0];await page.locator('.mcq-page button[aria-pressed]').filter({has:page.getByText(answer,{exact:true})}).click();await page.getByRole('button',{name:index===9?'View Result':'Next',exact:true}).click();
-   }
-   assert.match(await page.locator('.mcq-page').innerText(),/Your score:\s*10\s*\/\s*10/);await page.getByRole('button',{name:'Choose another topic',exact:true}).click();
-  }
-  console.log('[office-mcqs] Chapter 2 has all six source topics; sixty shuffled bilingual questions scored correctly. Golden status follows original creation timestamps.');
+  const {INITIAL_CHAPTERS}=await loadTypescript('src/data/academicResourceSnapshot.ts');const {buildMcqTopics}=await loadTypescript('src/utils/mcq-topics.ts');
+  const topics=buildMcqTopics(officeBank,INITIAL_CHAPTERS);assert.equal(topics.length,6);
+  for(const topic of topics){assert.equal(topic.questions.length,10);await page.goto(base+topic.href,{waitUntil:'domcontentloaded'});assert.equal((await completeTopicAttempt(page,topic.questions)).score,10);}
+  console.log('[office-mcqs] All sixty source questions scored correctly across six dedicated Office topic pages.');
+
  }
  assert.deepEqual(errors,[]);assert.equal(publicDatabaseReads,0);console.log(`[resource-pages] ${routes.length} routes passed in desktop light and mobile charcoal; Python topic count and published video placement matched the catalog. Study strip motion, pause, keyboard access and reduced motion passed. No public database reads.`);
 }finally{await browser.close();}

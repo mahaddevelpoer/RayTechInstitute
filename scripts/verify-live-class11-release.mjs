@@ -42,7 +42,7 @@ for(let offset=0;offset<files.length;offset+=3){
   return {url:base+file.pathname,status:response.status,bytes:bytes.length,sha256:file.sha256};
  })));
 }
-const dit=await get(base+'/classes/dit-intermediate/');assert.ok(dit.response.ok);
+const dit=await get(base+'/classes/dit-intermediate/syllabus/');assert.ok(dit.response.ok);
 const ditDoc=new JSDOM(dit.bytes.toString()).window.document;assert.equal(ditDoc.querySelectorAll('a[data-dit-note]').length,45);assert.ok(ditDoc.body.textContent.includes('35 of 35 syllabus modules'));
 const report={checkedAt:new Date().toISOString(),revision:deployment.revision,build:deployment.workflowUrl,pages,downloads,dit:{guides:36,modules:35},published:true};
 await fs.mkdir('artifacts/class11-computer-live',{recursive:true});

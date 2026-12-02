@@ -134,7 +134,7 @@ jobs:
         run: node scripts/verify-article-indexing.mjs && node scripts/verify-unlisted-articles.mjs && node scripts/verify-educational-cleanup.mjs && node scripts/verify-static-release.mjs && node --max-old-space-size=512 scripts/audit-export-links.mjs && node --test scripts/codi-audio-pipeline.test.mjs scripts/hosted-documents.test.mjs
 
       - name: Verify printed DIT banks against the exported academic catalog
-        run: node --test scripts/dit-study.test.mjs scripts/dit-completion.test.mjs scripts/class11-computer-2027.test.mjs scripts/static-navigation.test.mjs scripts/related-studies.test.mjs
+        run: node --test scripts/dit-study.test.mjs scripts/dit-completion.test.mjs scripts/class11-computer-2027.test.mjs scripts/static-navigation.test.mjs scripts/related-studies.test.mjs scripts/mcq-topic-pages.test.mjs
 
       - name: Verify separate textbook exercises and related-study companions
         run: node scripts/verify-related-studies-browser.mjs
@@ -195,6 +195,22 @@ jobs:
         env:
           VERIFY_BASE_URL: http://127.0.0.1:4178
         run: node --max-old-space-size=384 scripts/verify-study-finder.mjs
+
+      - name: Verify dedicated topic pages and ten-question practice
+        env:
+          VERIFY_BASE_URL: http://127.0.0.1:4178
+        run: node scripts/verify-mcq-topic-pages.mjs
+
+      - name: Audit the static topic directory with Lighthouse
+        run: npx --yes lighthouse@13.6.0 http://127.0.0.1:4178/classes/dit-intermediate/dit-ict/mcqs/ --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=artifacts/topic-mcq-redesign-20261202/lighthouse.json --quiet
+
+      - name: Retain topic navigation and practice review
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: topic-mcq-redesign-review
+          path: artifacts/topic-mcq-redesign-20261202/
+          if-no-files-found: ignore
 
       - name: Verify DIT chapter access and printable bank downloads
         env:

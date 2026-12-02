@@ -10,7 +10,8 @@ try{
  page=await browser.newPage();const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await fs.mkdir('artifacts/study-finder-review',{recursive:true});
  const html=await(await fetch(origin+'/classes/')).text();
- for(const s of navigation.directory.filter(s=>s.notes+s.mcqs+s.papers>0))assert.ok(html.includes(`/classes/${s.classSlug}/${s.slug}/`),'Subject must be reachable without JavaScript: '+s.id);
+ const {studentSubjects}=await import('./load-typescript.mjs').then(m=>m.loadTypescript('src/utils/student-subjects.ts'));
+ for(const s of studentSubjects(navigation.directory.filter(s=>s.notes+s.mcqs+s.papers>0)))assert.ok(html.includes(s.href),'Subject or book must be reachable without JavaScript: '+s.id);
  for(const width of [360,1366])for(const dark of [false,true]){
   await page.setViewportSize({width,height:950});await page.goto(origin+'/classes/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>{const b=document.querySelector('.site-header button[aria-label^="Switch to"]');return b&&!b.disabled;});
@@ -18,7 +19,7 @@ try{
   const toggle=page.getByRole('button',{name:dark?'Switch to dark theme':'Switch to light theme',exact:true});if(await toggle.count())await toggle.click();
   await page.waitForFunction(value=>document.documentElement.classList.contains('dark')===value,dark);
   const finder=page.locator('.study-finder');
-  assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.study-result').count(),navigation.directory.filter(s=>s.notes+s.mcqs+s.papers>0).length);
+  assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.study-result').count(),0);assert.ok(await page.locator('.class-direct-directory a').count());
   await finder.getByLabel('Subject or topic',{exact:true}).fill('network topology');
   await page.waitForFunction(()=>document.querySelectorAll('.study-result').length===1);
   assert.ok((await finder.innerText()).includes('Network Topology'));
@@ -32,7 +33,7 @@ try{
   assert.ok((await finder.innerText()).includes('488 MCQs'));assert.ok((await finder.innerText()).includes('15 notes & PDFs'));
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   await finder.scrollIntoViewIfNeeded();await page.screenshot({path:`artifacts/study-finder-review/classes-${width}-${dark?'dark':'light'}.png`});
-  const link=finder.locator('a[href="/classes/dit-intermediate/dit-ict/mcqs/?chapter=7"]');assert.equal(await link.count(),1);
+  const link=finder.locator('a[href="/classes/dit-intermediate/dit-ict/mcqs/"]');assert.equal(await link.count(),1);
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});await page.locator('.study-quick-find').getByLabel('What are you studying?',{exact:true}).fill('DIT ICT');
   await page.waitForFunction(()=>Array.from(document.querySelectorAll('.home-hero-copy,.home-course-preview')).every(node=>Number(getComputedStyle(node).opacity)>.99));
   await page.screenshot({path:`artifacts/study-finder-review/home-${width}-${dark?'dark':'light'}.png`});

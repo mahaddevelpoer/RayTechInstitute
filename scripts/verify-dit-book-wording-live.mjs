@@ -16,7 +16,7 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const report={checkedAt:new Date().toISOString(),base,revision:expected,build:deployment.workflowUrl,guides:[],downloads:[]};
 const downloads=new Map();
 const sitemap=await(await get('/sitemap.xml')).text();
-const classDoc=new JSDOM(await(await get('/classes/dit-intermediate/')).text()).window.document;
+const classDoc=new JSDOM(await(await get('/classes/dit-intermediate/syllabus/')).text()).window.document;
 assert.equal(classDoc.querySelectorAll('a[data-dit-note]').length,45);
 report.classLinks=45;
 const mcqBanks=JSON.parse(await fs.readFile('content/dit/study-banks.generated.json','utf8'));

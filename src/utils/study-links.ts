@@ -1,4 +1,5 @@
 import type { ClassItem, SubjectItem, GazetteItem } from '@/types/educational';
+import {studentSubjects} from './student-subjects';
 
 export interface StudyLink { id: string; label: string; href: string }
 export function buildStudyLinks(classes: ClassItem[], subjects: SubjectItem[], gazettes: Pick<GazetteItem, 'id' | 'title' | 'classSlug'>[] = []): StudyLink[] {
@@ -9,9 +10,9 @@ export function buildStudyLinks(classes: ClassItem[], subjects: SubjectItem[], g
     const base = `/classes/${encodeURIComponent(grade.slug)}/`;
     links.push({ id: grade.slug, label: `${label} subjects`, href: base });
     const matched = Array.from(new Map(subjects.filter(s => s.classSlug === grade.slug).map(s => [s.slug, s])).values()).sort((a, b) => a.title.localeCompare(b.title));
-    for (const subject of matched)
-      for (const [route, resource] of [['notes', 'Notes'], ['mcqs', 'MCQs'], ['past-papers', 'Past Papers']])
-        links.push({ id: `${grade.slug}/${subject.slug}/${route}`, label: `${label} ${subject.title} ${resource}`, href: `${base}${encodeURIComponent(subject.slug)}/${route}/` });
+    for (const subject of studentSubjects(matched))
+      for (const [route,resource,href] of [['notes','Notes',subject.notesHref],['mcqs','MCQs',subject.mcqsHref],['past-papers','Past Papers',subject.papersHref]])
+        if(href)links.push({id:`${grade.slug}/${subject.bookId||subject.subjectSlug}/${route}`,label:`${label} ${subject.title} ${resource}`,href});
   }
   for (const gazette of gazettes.filter(g => active.some(c => c.slug === g.classSlug))) {
     const slug = gazette.id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

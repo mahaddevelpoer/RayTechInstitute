@@ -3,6 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
+import {loadTypescript} from './load-typescript.mjs';
 const data=JSON.parse(await fs.readFile('content/class11-computer-2027/generated.json','utf8'));
 const pdfs=JSON.parse(await fs.readFile('content/class11-computer-2027/pdf-manifest.json','utf8'));
 const base=process.env.VERIFY_BASE_URL||'http://127.0.0.1:4178';
@@ -22,8 +23,8 @@ try{
   const decline=page.getByRole('button',{name:'Decline Optional',exact:true});if(await decline.isVisible())await decline.click();
   const toggle=page.getByRole('button',{name:`Switch to ${theme} theme`,exact:true});if(await toggle.count())await toggle.click();
   await page.waitForFunction(t=>document.documentElement.classList.contains('dark')===(t==='dark'),theme);
-  assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.study-chapter-card').count(),9);
-  assert.match(await page.locator('#class11-alp-heading').innerText(),/ALP 2027/);
+  assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.study-chapter-card').count(),0);assert.equal(await page.locator('.subject-resource-item[href$="/mcqs/"]').count(),1);
+  assert.ok(await page.locator('a[href^="/smart-syllabus/"]').count());
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://raytechinstitute.com'+route+'/');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`hub overflow ${width} ${theme}`);
   await page.screenshot({path:path.join(dir,`${width}-${theme}-hub.png`)});
@@ -38,11 +39,15 @@ try{
    for(const [key,pdf] of Object.entries(pdfs)){
     const r=await context.request.get(base+'/documents/class11/computer-2027/'+key+'.pdf',{maxRetries:3});assert.ok(r.ok(),key);assert.equal(createHash('sha256').update(await r.body()).digest('hex'),pdf.sha256);
    }
+   const snapshot=await loadTypescript('src/data/academicResourceSnapshot.ts');const {buildMcqTopics}=await loadTypescript('src/utils/mcq-topics.ts');
+   const topics=buildMcqTopics(snapshot.INITIAL_MCQS,snapshot.INITIAL_CHAPTERS).filter(t=>t.classSlug==='11th-class'&&t.subjectSlug==='computer-science');
    for(const chapter of [1,2,3,4,5,6,7,8,9]){
-    await navigate(page,base+route+'/mcqs/?chapter='+chapter);await page.locator('.mcq-topic-grid>button').first().waitFor();
-    const text=await page.locator('.mcq-topic-grid').innerText();assert.ok(!/Supplementary|excluded in 2027|Graphical Representation|Object-Oriented|Advanced Python/.test(text));
-    await page.getByRole('button',{name:/Mixed chapter practice/}).click();await page.locator('button[aria-pressed]').first().waitFor();assert.equal(await page.locator('button[aria-pressed]').count(),4);
-    await page.locator('button[aria-pressed]').first().click();
+    await navigate(page,base+route+'/mcqs/?chapter='+chapter);
+    const chapterLinks=page.locator('#chapter-'+chapter+' .topic-link-list a');assert.ok(await chapterLinks.count());
+    assert.ok(!/Supplementary|excluded in 2027|Graphical Representation|Object-Oriented|Advanced Python/.test(await chapterLinks.allTextContents().then(a=>a.join(' '))));
+    const topic=topics.find(t=>t.chapterNumber===chapter);await page.locator(`a[href="${topic.href}"]`).click();
+    await page.getByRole('button',{name:/Start .*question test/}).click();await page.locator('.topic-test-options input').first().waitFor();assert.equal(await page.locator('.topic-test-options input').count(),4);
+    await page.locator('.topic-test-options input').first().check();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'quiz overflow chapter '+chapter);
    }
    await page.screenshot({path:path.join(dir,'360-chapter9-quiz.png')});

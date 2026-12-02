@@ -28,7 +28,7 @@ const missing=await get('/classes/not-a-published-class/index.txt','manual');ass
 const robots=await get('/robots.txt','manual');assert.equal(robots.response.status,200);assert.match(robots.bytes.toString(),/User-agent:/);
 const manifest=JSON.parse(await fs.readFile('content/class11-computer-2027/pdf-manifest.json','utf8'));
 const pdf=await get('/documents/class11/computer-2027/chapter-5.pdf');assert.ok(pdf.response.ok);assert.equal(createHash('sha256').update(pdf.bytes).digest('hex'),manifest['chapter-5'].sha256);
-const dit=await get('/classes/dit-intermediate/');assert.ok(dit.response.ok);assert.equal(new JSDOM(dit.bytes.toString()).window.document.querySelectorAll('a[data-dit-note]').length,45);
+const dit=await get('/classes/dit-intermediate/syllabus/');assert.ok(dit.response.ok);assert.equal(new JSDOM(dit.bytes.toString()).window.document.querySelectorAll('a[data-dit-note]').length,45);
 const report={checkedAt:new Date().toISOString(),revision:deployment.revision,base,redirects,unknownRoute:404,robots:true,chapter5PdfHash:true,ditGuides:36};
 await fs.mkdir('artifacts/static-navigation-live-http',{recursive:true});await fs.writeFile('artifacts/static-navigation-live-http/checks.json',JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report));

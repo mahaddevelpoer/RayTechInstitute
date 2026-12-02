@@ -11,8 +11,12 @@ import {
   INITIAL_SUBJECTS,
   INITIAL_CLASSES,
   INITIAL_MCQS,
+  INITIAL_CHAPTERS,
 } from "@/data/staticCatalog";
-import { MCQClientView } from "@/components/educational/MCQClientView";
+import { MCQTopicDirectory } from "@/components/educational/MCQTopicDirectory";
+import {buildMcqTopics} from "@/utils/mcq-topics";
+import Link from "next/link";
+import banks from "../../../../../../content/dit/study-banks.generated.json";
 import { serializeJsonLd, buildResourceSeoTitle, buildDocumentDescription } from "@/utils/seo";
 import { studyResourceKeywords } from '@/utils/study-resource-seo';
 
@@ -82,40 +86,8 @@ export default async function SubjectMCQsServerPage({ params }: PageProps) {
     (m) => m.classSlug === classSlug && m.subjectSlug === subjectSlug,
   );
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Quiz",
-    name: `${currentClass.title} ${currentSubject.title} MCQs Practice Examination`,
-    description: `Practise ${currentClass.title} ${currentSubject.title} MCQs by chapter and topic. Review answers and explanations after completing the test.`,
-    url: siteUrl(`/classes/${classSlug}/${subjectSlug}/mcqs/`),
-    inLanguage: subjectMCQs.some(item => /[\u0600-\u06ff]/.test(item.question)) ? ['en', 'ur'] : ['en'],
-    isAccessibleForFree: true,
-    educationalLevel: currentClass.title,
-    hasPart: subjectMCQs.map((m) => ({
-      "@type": "Question",
-      name: m.question,
-      ...(m.topic ? { about: { '@type': 'Thing', name: m.topic } } : {}),
-      suggestedAnswer: m.options.map((opt, i) => ({
-        "@type": "Answer",
-        text: opt,
-        position: i + 1,
-      })),
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: m.options[m.correctIndex],
-      },
-    })),
-  };
-
-  return (
-    <div className="min-h-screen bg-white text-slate-800 flex flex-col">
-      <Header />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
-      />
-      <MCQClientView key={`${classSlug}/${subjectSlug}`} classSlug={classSlug} subjectSlug={subjectSlug} />
-      <Footer />
-    </div>
-  );
+  const topics=buildMcqTopics(subjectMCQs,INITIAL_CHAPTERS);
+  const bank=classSlug==='dit-intermediate'?banks.find(b=>b.id===subjectSlug):undefined;
+  const jsonLd={'@context':'https://schema.org','@type':'CollectionPage',name:currentSubject.title+' MCQ topics',url:siteUrl(`/classes/${classSlug}/${subjectSlug}/mcqs/`),mainEntity:{'@type':'ItemList',itemListElement:topics.map((t,index)=>({'@type':'ListItem',position:index+1,name:t.title,url:siteUrl(t.href)}))}};
+  return <div className="academic-page"><Header/><main id="main-content" tabIndex={-1} className="page-main topic-index-page"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(jsonLd)}}/><nav className="breadcrumb"><Link prefetch={false} href={`/classes/${classSlug}/`}>{currentClass.title}</Link><span>/</span><Link prefetch={false} href={`/classes/${classSlug}/${subjectSlug}/`}>{currentSubject.title}</Link><span>/</span><span>MCQs</span></nav><header className="topic-page-intro"><h1>{currentSubject.title} MCQs</h1><p>Choose a topic below. Each topic opens its own question bank and practice test.</p></header><>{bank&&<a href={bank.url} download className="learn-button">Download MCQ bank PDF</a>}</><MCQTopicDirectory topics={topics.map(t=>({chapterNumber:t.chapterNumber,displayChapterNumber:t.displayChapterNumber,bookTitle:t.bookTitle,chapterLabel:t.chapterLabel,title:t.title,href:t.href,count:t.questions.length}))}/></main><Footer/></div>;
 }

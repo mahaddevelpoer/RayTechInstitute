@@ -111,14 +111,16 @@ export default async function NoteDetailPage({
   if (!note || !currentClass || !currentSubject) notFound();
   const canonical = siteUrl(`/classes/${classSlug}/${subjectSlug}/notes/${noteSlug}/`);
   const sourceChapter = resolveChapterForResource({ ...note, title: note.chapterTitle }, INITIAL_CHAPTERS);
+  const placement=classSlug==='dit-intermediate'&&subjectSlug==='dit-computer-science'?chapterPlacement(sourceChapter):null;
+  const parentBook=placement&&['ms-office','computer-networking'].includes(placement.bookId)?placement:null;
   const topics = Array.from(new Set(INITIAL_MCQS.filter(item => item.classSlug === classSlug && item.subjectSlug === subjectSlug && item.chapterNumber === note.chapterNumber).map(item => item.topic?.trim()).filter((topic): topic is string => !!topic)));
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-800">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(noteStructuredData(note, currentClass.title, currentSubject.title, canonical, topics)) }} />
       <PdfDetailClientView
-        backHref={`/classes/${classSlug}/${subjectSlug}/notes/`}
-        backLabel="Back to notes"
+        backHref={parentBook?`/classes/${classSlug}/${subjectSlug}/notes/books/${parentBook.bookId}/`:`/classes/${classSlug}/${subjectSlug}/notes/`}
+        backLabel={parentBook?`Back to ${parentBook.bookTitle} notes`:'Back to notes'}
         eyebrow={chapterDisplayLabel(sourceChapter)}
         title={note!.title}
         description={note!.description}
@@ -128,7 +130,7 @@ export default async function NoteDetailPage({
         previewPdfUrl={note!.previewPdfUrl}
         metadata={[
           currentClass!.title,
-          currentSubject!.title,
+          parentBook?.bookTitle || currentSubject!.title,
           chapterDisplayLabel(sourceChapter),
           note!.fileSize || "PDF resource",
         ]}

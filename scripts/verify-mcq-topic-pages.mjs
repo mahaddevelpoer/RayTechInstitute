@@ -1,0 +1,46 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import {loadTypescript} from './load-typescript.mjs';
+import {completeTopicAttempt} from './mcq-topic-browser-helpers.mjs';
+const base=process.env.VERIFY_BASE_URL||'http://localhost:4187';
+const {INITIAL_MCQS,INITIAL_CHAPTERS}=await loadTypescript('src/data/academicResourceSnapshot.ts');
+const {buildMcqTopics}=await loadTypescript('src/utils/mcq-topics.ts');
+const topics=buildMcqTopics(INITIAL_MCQS,INITIAL_CHAPTERS);
+const folder='artifacts/topic-mcq-redesign-20261202';await fs.mkdir(folder,{recursive:true});
+const browser=await chromium.launch({...(process.platform==='win32'?{channel:'msedge'}:{}),headless:true});
+const checks=[];
+try{for(const width of [360,1366])for(const dark of [false,true]){
+ const context=await browser.newContext({viewport:{width,height:950}});
+ await context.addCookies([{name:'raytech_cookie_consent_v1',value:'rejected',url:base},{name:'raytech_cookie_preferences',value:encodeURIComponent(JSON.stringify({essential:true,analytics:false,functional:false})),url:base}]);
+ const page=await context.newPage();const errors=[];let dbReads=0;
+ page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.url().includes('.supabase.co/rest/v1/'))dbReads++;});
+ async function visit(path){const r=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:120000});assert.equal(r.status(),200,path);await page.locator('h1').waitFor();await page.waitForFunction(()=>{const b=document.querySelector('.site-header button[aria-label^="Switch to"]');return b&&!b.disabled;},null,{timeout:60000});const toggle=page.getByRole('button',{name:dark?'Switch to dark theme':'Switch to light theme',exact:true});if(await toggle.count())await toggle.click();await page.waitForFunction(v=>document.documentElement.classList.contains('dark')===v,dark);assert.equal(await page.locator('h1').count(),1);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,path+' overflow');}
+ await visit('/classes/');assert.equal(await page.locator('.study-card-hit').count(),0);assert.ok(await page.locator('.class-direct-directory a[href="/classes/dit-intermediate/"]').count());
+ await page.screenshot({path:`${folder}/classes-${width}-${dark?'dark':'light'}.png`});
+ await visit('/classes/dit-intermediate/');assert.equal(await page.locator('a[data-dit-note]').count(),0);assert.equal(await page.locator('.subject-directory-item').count(),5);
+ await visit('/classes/dit-intermediate/dit-ict/');assert.equal(await page.locator('.study-chapter-hit').count(),0);assert.equal(await page.locator('.subject-resource-item[href$="/mcqs/"]').count(),1);
+ await visit('/classes/dit-intermediate/dit-ict/mcqs/');assert.equal(await page.locator('.topic-link-list a').count(),topics.filter(t=>t.subjectSlug==='dit-ict').length);assert.equal(await page.locator('.mcq-topic-grid').count(),0);
+ await page.getByLabel('Find a topic',{exact:true}).fill('Internet');assert.ok(await page.locator('.topic-link-list a').count());await page.getByLabel('Find a topic',{exact:true}).fill('');
+ await page.screenshot({path:`${folder}/topics-${width}-${dark?'dark':'light'}.png`});
+ const topic=topics.find(t=>t.subjectSlug==='dit-ict'&&t.chapterNumber===7);
+ await page.locator(`.topic-link-list a[href="${topic.href}"]`).click();await page.getByRole('button',{name:/Start .*question test/}).waitFor();
+ assert.equal(new URL(page.url()).pathname,topic.href);await page.reload({waitUntil:'domcontentloaded'});await page.locator('.topic-question-bank>li').first().waitFor();await page.waitForFunction(()=>{const b=document.querySelector('.topic-primary');return b&&!b.disabled;});await page.locator('aside[aria-label="Cookie and Privacy Consent"]').waitFor({state:'hidden'});
+ assert.equal(await page.locator('.topic-question-bank>li').count(),topic.questions.length);assert.equal(await page.locator('.book-answers,.study-chapter-card,.mcq-topic-picker').count(),0);
+ await page.locator('.topic-answer summary').first().click();assert.ok((await page.locator('.topic-answer').first().innerText()).includes('Correct answer:'));
+ await page.screenshot({path:`${folder}/bank-${width}-${dark?'dark':'light'}.png`});
+ const result=await completeTopicAttempt(page,topic.questions);assert.equal(result.count,10);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'test result overflow');
+ await page.screenshot({path:`${folder}/result-${width}-${dark?'dark':'light'}.png`});
+ await page.goBack({waitUntil:'domcontentloaded'});await page.locator('.topic-link-list a').first().waitFor();assert.equal(new URL(page.url()).pathname,'/classes/dit-intermediate/dit-ict/mcqs/');
+ const small=topics.find(t=>t.subjectSlug==='dit-operating-systems'&&t.questions.length<10);await visit(small.href);assert.ok(await page.getByRole('button',{name:`Start ${small.questions.length}-question test`,exact:true}).count());
+ const smallResult=await completeTopicAttempt(page,small.questions);assert.equal(smallResult.count,small.questions.length);
+ assert.deepEqual(errors,[]);assert.equal(dbReads,0);
+ checks.push({width,dark,topicUrl:topic.href,questionBank:true,directRefresh:true,browserBack:true,topicScore:result,smallerBank:smallResult,flatDirectories:true,overflow:false,pageErrors:errors,databaseReads:dbReads});
+ await context.close();
+}
+ const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:360,height:950}});const page=await plain.newPage();
+ const topic=topics.find(t=>t.subjectSlug==='dit-ict');const response=await page.goto(base+topic.href,{waitUntil:'domcontentloaded',timeout:120000});assert.equal(response.status(),200);
+ assert.equal(await page.locator('.topic-question-bank>li').count(),topic.questions.length);await page.locator('.topic-answer summary').first().click();assert.equal(await page.locator('.topic-answer').first().getAttribute('open'),'');
+ const missing=await page.request.get(base+'/classes/dit-intermediate/dit-ict/mcqs/chapter-999/no-such-topic/',{timeout:120000});assert.equal(missing.status(),404);await plain.close();
+ await fs.writeFile(folder+'/browser-checks.json',JSON.stringify({checks,topicPages:topics.length,bankWorksWithoutJavaScript:true,invalidTopicStatus:404},null,2)+'\n');console.log(JSON.stringify({scenarios:checks.length,topicPages:topics.length,bankWorksWithoutJavaScript:true,allPassed:true}));}finally{await browser.close();}

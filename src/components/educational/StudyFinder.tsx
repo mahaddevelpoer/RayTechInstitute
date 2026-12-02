@@ -3,6 +3,9 @@ import {useEffect, useId, useState} from 'react';
 import Link from 'next/link';
 import {ArrowRight, BookOpen, Search} from 'lucide-react';
 import navigation from '@/data/studyNavigation.json';
+import {topicSlug,mcqChapterSlug} from '@/utils/mcq-topics';
+import {studentStudySubjects} from '@/utils/student-subjects';
+const studentDirectory=studentStudySubjects(navigation.directory);
 import {hasStudyResources, matchesStudySearch, matchingStudyChapters, type StudyResource} from '@/utils/study-directory';
 
 export function StudyQuickFind() {
@@ -13,7 +16,7 @@ export function StudyQuickFind() {
   </form>;
 }
 
-export function StudyFinder({classSlug = ''}: {classSlug?: string}) {
+export function StudyFinder({classSlug = '',compact=false}: {classSlug?: string;compact?:boolean}) {
   const id = useId();
   const [query,setQuery] = useState(''), [grade,setGrade] = useState(classSlug), [resource,setResource] = useState<StudyResource>('all');
   useEffect(() => {
@@ -24,7 +27,8 @@ export function StudyFinder({classSlug = ''}: {classSlug?: string}) {
     const kind = params.get('resource');
     setResource(kind === 'notes' || kind === 'mcqs' || kind === 'papers' ? kind : 'all');
   },[classSlug]);
-  const matches = navigation.directory.filter(s=>(!grade || s.classSlug === grade) && hasStudyResources(s,resource) && matchesStudySearch(s,query));
+  const matches = studentDirectory.filter(s=>(!grade || s.classSlug === grade) && hasStudyResources(s,resource) && matchesStudySearch(s,query));
+  const showResults=!compact||!!query.trim()||!!grade||resource!=='all';
   const groups = navigation.classes.filter(c=>(!grade || c.slug===grade) && matches.some(s=>s.classSlug===c.slug));
   const reset = () => {setQuery('');setGrade(classSlug);setResource('all');};
   return <section id="find-resources" className="study-finder" aria-labelledby={id+'-title'}>
@@ -35,13 +39,15 @@ export function StudyFinder({classSlug = ''}: {classSlug?: string}) {
       <div><label htmlFor={id+'-resource'}>Resource type</label><select id={id+'-resource'} name="resource" value={resource} onChange={e=>setResource(e.target.value as StudyResource)}><option value="all">All resources</option><option value="notes">Notes & PDFs</option><option value="mcqs">MCQ practice</option><option value="papers">Past papers</option></select></div>
       <button type="button" className="study-finder-reset" onClick={reset}>Clear filters</button>
     </form>
-    <p className="study-finder-status" role="status">{matches.length} {matches.length===1?'subject':'subjects'} with available {resource==='all'?'study resources':resource==='mcqs'?'MCQ practice':resource==='notes'?'notes':'past papers'}{query ? ` matching “${query}”` : ''}.</p>
-    {!matches.length && <div className="study-finder-empty"><BookOpen size={25}/><h3>No published resources match these filters</h3><p>Try a broader topic or clear the resource filter. Subjects still being prepared are not shown as available.</p><button type="button" onClick={reset}>Show available subjects</button><Link href="/courses/">Browse programming courses<ArrowRight size={16}/></Link></div>}
-    {groups.map(c=><section className="study-result-group" key={c.slug} aria-labelledby={id+'-'+c.slug}><h3 id={id+'-'+c.slug}><Link prefetch={false} href={`/classes/${c.slug}/`}>{c.title}<ArrowRight size={18}/></Link></h3>
+    <p className="study-finder-status" role="status">{showResults?`${matches.length} ${matches.length===1?'subject':'subjects'} with available ${resource==='all'?'study resources':resource==='mcqs'?'MCQ practice':resource==='notes'?'notes':'past papers'}${query?` matching “${query}”`:''}.`:'Search for a subject or topic to see matching resources.'}</p>
+    {showResults&&!matches.length && <div className="study-finder-empty"><BookOpen size={25}/><h3>No published resources match these filters</h3><p>Try a broader topic or clear the resource filter. Subjects still being prepared are not shown as available.</p><button type="button" onClick={reset}>Show available subjects</button><Link href="/courses/">Browse programming courses<ArrowRight size={16}/></Link></div>}
+    {showResults&&groups.map(c=><section className="study-result-group" key={c.slug} aria-labelledby={id+'-'+c.slug}><h3 id={id+'-'+c.slug}><Link prefetch={false} href={`/classes/${c.slug}/`}>{c.title}<ArrowRight size={18}/></Link></h3>
       {matches.filter(s=>s.classSlug===c.slug).map(s=><article className="study-result" key={s.id}>
-        <div className="study-result-heading"><div><h4><Link prefetch={false} href={`/classes/${s.classSlug}/${s.slug}/`}>{s.title}</Link></h4><p>{s.chapters.length} {s.chapters.length===1?'chapter':'chapters'} with published material</p></div><Link prefetch={false} className="study-result-open" href={`/classes/${s.classSlug}/${s.slug}/`}>Open subject<ArrowRight size={17}/></Link></div>
-        <div className="resource-quick-links">{s.notes>0 && <Link prefetch={false} href={`/classes/${s.classSlug}/${s.slug}/notes/`}>{s.notes} notes & PDFs</Link>}{s.mcqs>0 && <Link prefetch={false} href={`/classes/${s.classSlug}/${s.slug}/mcqs/`}>{s.mcqs} MCQs</Link>}{s.papers>0 && <Link prefetch={false} href={`/classes/${s.classSlug}/${s.slug}/past-papers/`}>{s.papers} past papers</Link>}</div>
-        {!!s.chapters.length && <details className="study-result-chapters" open={query.trim() ? true : undefined}><summary>Chapters and topics</summary><ol>{matchingStudyChapters(s,query).map(ch=><li key={ch.number}><strong>{ch.label}</strong>{!!ch.topics.length && <p>{ch.topics.join(' · ')}</p>}<div>{ch.notes>0 && <Link prefetch={false} href={`/classes/${s.classSlug}/${s.slug}/notes/?chapter=${ch.number}`}>Read chapter notes</Link>}{ch.mcqs>0 && <Link prefetch={false} href={`/classes/${s.classSlug}/${s.slug}/mcqs/?chapter=${ch.number}`}>Practise {ch.mcqs} MCQs</Link>}</div></li>)}</ol></details>}
+        <div className="study-result-heading"><div><h4><Link prefetch={false} href={s.href}>{s.title}</Link></h4><p>{s.chapters.length} {s.chapters.length===1?'chapter':'chapters'} with published material</p></div><Link prefetch={false} className="study-result-open" href={s.href}>Open subject<ArrowRight size={17}/></Link></div>
+        <div className="resource-quick-links">{(resource==='all'||resource==='notes')&&s.notes>0 && <Link prefetch={false} href={s.notesHref}>{s.notes} notes & PDFs</Link>}{(resource==='all'||resource==='mcqs')&&s.mcqs>0 && <Link prefetch={false} href={s.mcqsHref}>{s.mcqs} MCQs</Link>}{(resource==='all'||resource==='papers')&&s.papers>0 && <Link prefetch={false} href={s.papersHref!}>{s.papers} past papers</Link>}</div>
+
+        {query.trim()&&<p className="study-match-context">{matchingStudyChapters(s,query).slice(0,3).map(ch=>ch.label).join(' / ')}</p>}
+        {query.trim()&&(resource==='all'||resource==='mcqs')&&<ul className="study-match-links">{matchingStudyChapters(s,query).flatMap(ch=>ch.topics.map(topic=>({topic,chapter:ch.number,label:ch.label}))).filter(row=>row.topic.toLowerCase().includes(query.toLowerCase().trim())).slice(0,6).map(row=><li key={row.chapter+row.topic}><Link prefetch={false} href={`/classes/${s.classSlug}/${s.slug}/mcqs/${mcqChapterSlug(row.chapter,row.label)}/${topicSlug(row.topic)}/`}>{row.topic} MCQs</Link></li>)}</ul>}
       </article>)}
     </section>)}
   </section>;

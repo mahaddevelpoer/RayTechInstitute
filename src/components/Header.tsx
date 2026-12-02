@@ -4,6 +4,7 @@ import React, { useMemo, useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { channelData } from "@/data/channel";
 import studyNavigation from '@/data/studyNavigation.json';
+import {studentStudySubjects} from '@/utils/student-subjects';
 import {
   ArrowUpRight,
   BookOpen,
@@ -24,7 +25,8 @@ import { ThemeToggle } from '@/hooks/useTheme';
 import { useHeaderVisibility } from '@/hooks/useHeaderVisibility';
 
 type MenuKey = "classes" | "notes" | "mcqs" | "results" | "blogs";
-const {classes: INITIAL_CLASSES, subjects: INITIAL_SUBJECTS} = studyNavigation;
+const {classes: INITIAL_CLASSES} = studyNavigation;
+const INITIAL_SUBJECTS=studentStudySubjects(studyNavigation.directory);
 
 const categoryItems: Array<{
   key: MenuKey;
@@ -114,9 +116,8 @@ export const Header: React.FC<{ scrollContainer?: React.RefObject<HTMLElement>; 
 
   const contentLink = (
     key: "notes" | "mcqs",
-    classSlug: string,
-    subjectSlug: string,
-  ) => `/classes/${classSlug}/${subjectSlug}/${key}/`;
+    subject:typeof INITIAL_SUBJECTS[number],
+  ) => key==="notes"?subject.notesHref:subject.mcqsHref;
 
   return (
     <header data-scroll-hidden={autoHide && hidden} onFocusCapture={reveal} className="site-header sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg-card)] shadow-nav">
@@ -228,11 +229,11 @@ export const Header: React.FC<{ scrollContainer?: React.RefObject<HTMLElement>; 
                                   />
                                 </Link>
                                 <div className="space-y-0.5">
-                                  {(subjectsByClass[classItem.slug] || []).map(
+                                  {(subjectsByClass[classItem.slug] || []).filter(subject=>(item.key!=='notes'&&item.key!=='mcqs')||(item.key==='notes'?subject.notes>0:subject.mcqs>0)).map(
                                     (subject) => (
                                       <Link
                                         key={subject.id}
-                                        href={`/classes/${classItem.slug}/${subject.slug}/`}
+                                        href={subject.href}
                                         onClick={closeMenus}
                                         className="block rounded px-1.5 py-1 text-[11px] text-slate-600 transition-colors hover:bg-white hover:text-navy-700"
                                       >
@@ -291,14 +292,13 @@ export const Header: React.FC<{ scrollContainer?: React.RefObject<HTMLElement>; 
                         ) : (
                           <div className="grid grid-cols-2 gap-2">
                             {INITIAL_CLASSES.flatMap((classItem) =>
-                              (subjectsByClass[classItem.slug] || []).map(
+                              (subjectsByClass[classItem.slug] || []).filter(subject=>(item.key!=='notes'&&item.key!=='mcqs')||(item.key==='notes'?subject.notes>0:subject.mcqs>0)).map(
                                 (subject) => (
                                   <Link
-                                    key={`${item.key}-${classItem.slug}-${subject.slug}`}
+                                    key={`${item.key}-${subject.id}`}
                                     href={contentLink(
                                       item.key as "notes" | "mcqs",
-                                      classItem.slug,
-                                      subject.slug,
+                                      subject,
                                     )}
                                     onClick={closeMenus}
                                     className="menu-resource-link"
@@ -424,14 +424,13 @@ export const Header: React.FC<{ scrollContainer?: React.RefObject<HTMLElement>; 
                       ))}
                     {(item.key === "notes" || item.key === "mcqs") &&
                       INITIAL_CLASSES.flatMap((classItem) =>
-                        (subjectsByClass[classItem.slug] || []).map(
+                        (subjectsByClass[classItem.slug] || []).filter(subject=>(item.key!=='notes'&&item.key!=='mcqs')||(item.key==='notes'?subject.notes>0:subject.mcqs>0)).map(
                           (subject) => (
                             <Link
-                              key={`${item.key}-${classItem.slug}-${subject.slug}`}
+                              key={`${item.key}-${subject.id}`}
                               href={contentLink(
                                 item.key as "notes" | "mcqs",
-                                classItem.slug,
-                                subject.slug,
+                                subject,
                               )}
                               onClick={closeMenus}
                               className="mobile-sub-link"
