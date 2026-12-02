@@ -41,6 +41,6 @@ try{for(const width of [360,1366])for(const dark of [false,true]){
 }
  const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:360,height:950}});const page=await plain.newPage();
  const topic=topics.find(t=>t.subjectSlug==='dit-ict');const response=await page.goto(base+topic.href,{waitUntil:'domcontentloaded',timeout:120000});assert.equal(response.status(),200);
- assert.equal(await page.locator('.topic-question-bank>li').count(),topic.questions.length);await page.locator('.topic-answer summary').first().click();assert.equal(await page.locator('.topic-answer').first().getAttribute('open'),'');
+ assert.equal(await page.locator('.topic-question-bank>li').count(),topic.questions.length);await page.locator('.topic-answer summary').first().focus();await page.locator('.topic-answer summary').first().press('Enter');assert.equal(await page.locator('.topic-answer').first().getAttribute('open'),'');
  const missing=await page.request.get(base+'/classes/dit-intermediate/dit-ict/mcqs/chapter-999/no-such-topic/',{timeout:120000});assert.equal(missing.status(),404);await plain.close();
  await fs.writeFile(folder+'/browser-checks.json',JSON.stringify({checks,topicPages:topics.length,bankWorksWithoutJavaScript:true,invalidTopicStatus:404},null,2)+'\n');console.log(JSON.stringify({scenarios:checks.length,topicPages:topics.length,bankWorksWithoutJavaScript:true,allPassed:true}));}finally{await browser.close();}
