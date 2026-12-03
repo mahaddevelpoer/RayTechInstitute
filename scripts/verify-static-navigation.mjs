@@ -20,7 +20,7 @@ try{
   await go(page,base+hub);await page.waitForFunction(()=>{const b=document.querySelector('.site-header button[aria-label^="Switch to"]');return b&&!b.disabled;});
   const decline=page.getByRole('button',{name:'Decline Optional',exact:true});if(await decline.isVisible())await decline.click();
   const toggle=page.getByRole('button',{name:`Switch to ${theme} theme`,exact:true});if(await toggle.count())await toggle.click();
-  const link=page.locator(`a[href="${notes}?chapter=5"]`).last();await link.scrollIntoViewIfNeeded();
+  const link=page.locator(`a[href="${baseline?notes+'?chapter=5':notes}"]`).last();await link.scrollIntoViewIfNeeded();
   const clicked=Date.now();await link.click();
   if(baseline){
    await page.waitForURL(u=>u.pathname.endsWith('/index.txt'));
@@ -28,18 +28,20 @@ try{
    await page.screenshot({path:dir+'/baseline-payload-document.png'});
    results.push({reproduced:true,url:page.url(),failedPayloadRequests:payloads});
   }else{
-   await page.waitForURL(u=>u.pathname===notes&&u.searchParams.get('chapter')==='5');
-   await page.locator('main select').waitFor();await page.waitForFunction(()=>document.querySelector('main select')?.value==='5');
-   assert.equal(await page.locator('main select').inputValue(),'5');
+   await page.waitForURL(u=>u.pathname===notes&&u.search==='');
+   const chapter=page.getByLabel('Chapter',{exact:true});await chapter.selectOption('5');
+   await page.waitForFunction(()=>document.querySelector('main select')?.value==='5');
+   assert.equal(await chapter.inputValue(),'5');
    assert.equal(await page.locator('main article.edu-card').count(),1);
    assert.match(await page.locator('main article.edu-card h2').innerText(),/Data Analytics/);
    assert.equal(payloads.length,0,'A page click must not wait for an RSC request');
-   const navigation=navigations.find(n=>n.at>=clicked&&n.url.includes('/notes/?chapter=5'));assert.ok(navigation,'Native document navigation did not start');
+   const navigation=navigations.find(n=>n.at>=clicked&&new URL(n.url).pathname===notes);assert.ok(navigation,'Native document navigation did not start');
    results.push({width,theme,chapter:5,failedPayloadRequests:payloads.length,documentNavigationStartedMs:navigation.at-clicked,url:page.url()});
    await page.screenshot({path:dir+`/${width}-${theme}-chapter5.png`});
    await page.goBack({waitUntil:'domcontentloaded'});await page.waitForURL(base+hub);
-   await page.locator(`a[href="${notes}?chapter=2"]`).last().click();await page.waitForURL(u=>u.pathname===notes&&u.searchParams.get('chapter')==='2');
-   await page.waitForFunction(()=>document.querySelector('main select')?.value==='2');assert.equal(await page.locator('main select').inputValue(),'2');
+   await page.locator(`a[href="${notes}"]`).last().click();await page.waitForURL(base+notes);
+   await page.getByLabel('Chapter',{exact:true}).selectOption('2');
+   await page.waitForFunction(()=>document.querySelector('main select')?.value==='2');assert.equal(await page.getByLabel('Chapter',{exact:true}).inputValue(),'2');
    await go(page,base+notes+'index.txt?chapter=5');
    assert.equal(new URL(page.url()).pathname,notes);assert.equal(new URL(page.url()).searchParams.get('chapter'),'5');
    await page.waitForFunction(()=>document.querySelector('select')?.value==='5');
@@ -49,7 +51,7 @@ try{
  }
  if(!baseline){
   const context=await browser.newContext({javaScriptEnabled:false}),page=await context.newPage();await go(page,base+hub);
-  await page.locator(`a[href="${notes}?chapter=5"]`).last().click();await page.waitForURL(u=>u.pathname===notes&&u.searchParams.get('chapter')==='5');
+  await page.locator(`a[href="${notes}"]`).last().click();await page.waitForURL(base+notes);
   assert.equal(await page.locator('h1').count(),1);results.push({javaScript:false,documentNavigation:true,url:page.url()});await context.close();
  }
  await fs.writeFile(dir+(baseline?'/baseline.json':'/checks.json'),JSON.stringify({base,mode:baseline?'baseline fault reproduction':'fixed navigation with unavailable page-data service',results},null,2)+'\n');console.log(JSON.stringify(results));
