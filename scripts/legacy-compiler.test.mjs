@@ -46,12 +46,14 @@ function mount() {
   function find(predicate) { const node = nodes().find(predicate); assert.ok(node, 'Expected UI control'); return node; }
   function render() {
     cursor = 0; tree = module.exports.PythonCompiler({ initialCode: 'print(1)' });
-    find(node => node.type === 'iframe').props.ref.current = { contentWindow: frameWindow };
+    const frame = nodes().find(node => node.type === 'iframe');
+    if(frame)frame.props.ref.current = { contentWindow: frameWindow };
     while (effects.length) effects.shift()();
   }
   render();
-  const sandbox = find(node => node.type === 'iframe'); sandbox.props.onLoad();
+  assert.equal(nodes().filter(node=>node.type==='iframe').length,0,'The closed launcher must not load an execution frame');
   find(node => node.props['aria-label'] === 'Open Python Compiler').props.onClick(); render();
+  const sandbox = find(node => node.type === 'iframe'); sandbox.props.onLoad(); render();
   return {
     sent, downloads, timers, render, find,
     run: () => find(node => node.props.title === 'Run Code (Ctrl + Enter)').props.onClick(),

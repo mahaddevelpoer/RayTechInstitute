@@ -81,10 +81,9 @@ for(const p of legacyPapers){
 }
 const studyBook=generated.notes.slice(0,9).map(n=>`# ${n.title}\n\n${n.content}`).join('\n\n');
 generated.documents.push({key:'complete-study-book',title:'Class 11 Computer Science: ALP 2027 Complete Study Book',content:scope+'\n\n'+studyBook,contentSha256:hash(scope+'\n\n'+studyBook),kind:'book'});
-const bank=[scope,'## Independent practice: 400 MCQs','Questions are grouped by chapter. Attempt them before consulting the separate explained key.'];
-for(const c of chapters){bank.push(`## Chapter ${c.number}: ${alp.chapters[c.number-1].title}`);questions.forEach((q,i)=>{if(q.chapterNumber===c.number)bank.push(showQuestion(q,i));});}
-bank.push('## Explained answer key',...questions.map((q,i)=>`${i+1}. **${'ABCD'[q.correctIndex]}.** ${q.explanation}`));
+const bank=[];
+for(const c of chapters){bank.push(`## Chapter ${c.number}: ${alp.chapters[c.number-1].title}`);questions.forEach((q,i)=>{if(q.chapterNumber===c.number)bank.push(showQuestion(q,i)+`\n\n**Correct answer: ${'ABCD'[q.correctIndex]}.**`);});}
 generated.documents.push({key:'400-mcq-bank',title:'Class 11 Computer Science: 400 ALP 2027 MCQs',content:bank.join('\n\n')+'\n',contentSha256:hash(bank.join('\n\n')+'\n'),kind:'mcq-bank',questionsSha256:hash(JSON.stringify(questions))});
 await fs.writeFile(root+'/generated.json',JSON.stringify(generated,null,2)+'\n');
-await fs.writeFile(root+'/study-map.json',JSON.stringify({examYear:2027,mcqs:questions.length,chapters:generated.notes.slice(0,9).map(n=>({number:n.chapterNumber,title:n.chapterTitle,noteId:n.id,pdf:n.pdfUrl})),downloads:[['Complete study book','complete-study-book'],['400 explained MCQs','400-mcq-bank'],['Solved 2027 model paper','model-paper-solutions']].map(([title,key])=>({title,url:pdfBase+key+'.pdf'}))},null,2)+'\n');
+await fs.writeFile(root+'/study-map.json',JSON.stringify({examYear:2027,mcqs:questions.length,chapters:generated.notes.slice(0,9).map(n=>({number:n.chapterNumber,title:n.chapterTitle,noteId:n.id,pdf:n.pdfUrl})),downloads:[['Complete study book','complete-study-book'],['400 MCQs with answers','400-mcq-bank'],['Solved 2027 model paper','model-paper-solutions']].map(([title,key])=>({title,url:pdfBase+key+'.pdf'}))},null,2)+'\n');
 console.log(JSON.stringify({chapters:generated.chapters.length,notes:generated.notes.length,mcqs:questions.length,withheld:excluded.length,legacyPapers:generated.papers.length,documents:generated.documents.length,productionWrites:0}));

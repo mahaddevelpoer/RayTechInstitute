@@ -30,6 +30,7 @@ export const PythonCompiler: React.FC<PythonCompilerProps> = ({
   const runTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [stdin, setStdin] = useState("");
   const [isMinimized, setIsMinimized] = useState(true);
+  const [hasOpened, setHasOpened] = useState(autoOpen);
   const [code, setCode] = useState(initialCode);
   const [output, setOutput] = useState<string>(
     'Console idle. Click "Run Code" to compile.',
@@ -57,6 +58,7 @@ export const PythonCompiler: React.FC<PythonCompilerProps> = ({
     if (initialCode) {
       setCode(initialCode);
       if (autoOpen) {
+        setHasOpened(true);
         setIsMinimized(false);
       }
     }
@@ -98,7 +100,7 @@ export const PythonCompiler: React.FC<PythonCompilerProps> = ({
       target?.postMessage({ type: "stop" }, "*");
       if (runTimer.current) clearTimeout(runTimer.current);
     };
-  }, [stopCode]);
+  }, [stopCode, hasOpened]);
   useEffect(() => {
     if (isMinimized && activeRun.current) stopCode();
   }, [isMinimized, stopCode]);
@@ -301,7 +303,7 @@ export const PythonCompiler: React.FC<PythonCompilerProps> = ({
   };
 
   // Keep the opaque sandbox mounted while minimizing so message identity remains stable.
-  const sandbox = <iframe key="python-sandbox" ref={frameRef} title="Isolated Python execution sandbox" sandbox="allow-scripts" src="/learning-wasm-frame.html" className="hidden" onLoad={() => { if (activeRun.current) stopCode("Python sandbox reloaded. Select Run Code to try again."); setIsEngineReady(true); setEngineStatus("Python sandbox ready"); }} />;
+  const sandbox = hasOpened ? <iframe key="python-sandbox" ref={frameRef} title="Isolated Python execution sandbox" sandbox="allow-scripts" src="/learning-wasm-frame.html" className="hidden" onLoad={() => { if (activeRun.current) stopCode("Python sandbox reloaded. Select Run Code to try again."); setIsEngineReady(true); setEngineStatus("Python sandbox ready"); }} /> : null;
 
   // Minimized Trigger Button
   if (isMinimized) {
@@ -309,6 +311,7 @@ export const PythonCompiler: React.FC<PythonCompilerProps> = ({
       <>{sandbox}<div className="fixed bottom-6 right-6 z-50">
         <button
           onClick={() => {
+            setHasOpened(true);
             setIsMinimized(false);
           }}
           className="flex items-center gap-2 px-4 py-2.5 bg-navy-600 hover:bg-navy-700 text-white font-bold text-xs rounded-lg shadow-lg border-2 border-white transition-all transform hover:scale-105"

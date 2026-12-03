@@ -718,3 +718,6 @@ html.dark { --learn-accent:#5eead4; --learn-accent-soft:#143b3a; }
 .class-direct-directory h3 a{display:inline-flex;align-items:center;min-height:48px;color:var(--link)}.topic-chapter h2{padding-bottom:.75rem;border-bottom:1px solid var(--border)}
 
 .academic-page .resource-book-choice{grid-template-columns:29px minmax(0,1fr)}
+
+.chapter-mcq-download{display:inline-flex;align-items:center;min-height:48px;line-height:1.6;color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:4px;margin:0 0 .75rem}
+.topic-chapter{content-visibility:auto;contain-intrinsic-size:auto 650px}

@@ -67,6 +67,7 @@ test('five DIT book destinations preserve every source question and separate Off
 });
 test('the actual topic route exports every topic with unique bounded metadata and rejects invalid routes',async()=>{
  const mocks={
+  '../../../../../../../../content/mcq-only/pdf-manifest.json':JSON.parse(await fs.readFile('content/mcq-only/pdf-manifest.json','utf8')),
   '@/data/staticCatalog':catalog,'@/data/academicResourceSnapshot':catalog,'@/utils/mcq-topics':helpers,
   '@/utils/seo':await loadTypescript('src/utils/seo.ts'),
   '@/utils/social-metadata':await loadTypescript('src/utils/social-metadata.ts'),
