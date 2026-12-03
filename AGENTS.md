@@ -2,7 +2,7 @@
 
 ## Permanent product interaction rules
 
-Read and follow `docs/product-rules.md` when changing student interactions. Mahad's MCQ rule (3 December 2026) applies to all current and future class practice banks/tests: selectable options, explicit OK confirmation, correct option green, wrong selected option red with the right option green. Use the shared `MCQAnswerChoices` component and preserve accessible text feedback in both themes. Do not reveal correctness before OK or auto-advance after confirmation.
+Read and follow `docs/product-rules.md` when changing student interactions. Mahad's MCQ rule (3 December 2026) applies to all current and future class practice banks/tests: selectable options, explicit OK confirmation, correct option green, wrong selected option red with the right option green. Use the shared `MCQAnswerChoices` component and preserve accessible text feedback in both themes. Show one interactive MCQ at a time with Previous/Next and temporary browser progress (24-hour inactivity expiry); restore selections and feedback on return. Do not reveal correctness before OK or auto-advance after confirmation.
 
 ## Publication requires explicit approval
 

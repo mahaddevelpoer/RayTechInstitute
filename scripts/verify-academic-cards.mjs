@@ -33,9 +33,9 @@ try{
   await page.locator(`a.subject-resource-item[href="${choice.notesHref}"]`).click();await page.waitForURL(base+choice.notesHref);await page.locator('.book-note-directory a').first().waitFor();assert.ok(await page.locator('.book-note-directory a').count());
   const note=page.locator('.book-note-directory a').first();const notePath=await note.getAttribute('href');assert.ok((await page.request.get(base+notePath,{timeout:120000})).ok());
   await page.goto(base+choice.mcqsHref,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('.topic-link-list a').count(),topics.length);
-  await page.locator(`.topic-link-list a[href="${topics[0].href}"]`).click();await page.getByRole('button',{name:/Start .*question test/}).click();await page.locator('.topic-test-options input').first().waitFor();assert.equal(await page.locator('.topic-test-options input').count(),4);
+  await page.locator(`.topic-link-list a[href="${topics[0].href}"]`).click();await page.getByRole('button',{name:'Clear saved progress',exact:true}).click();await page.getByRole('button',{name:/Start .*question test/}).click();await page.locator('.topic-test-options input').first().waitFor();assert.equal(await page.locator('.topic-test-options input').count(),4);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('.topic-question-bank').waitFor();assert.equal(new URL(page.url()).pathname,topics[0].href);assert.equal(await page.locator('h1').count(),1);
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('.topic-interactive[data-ready="true"][data-mode="test"]').waitFor();assert.equal(await page.locator('.topic-test-options input').count(),4);assert.equal(new URL(page.url()).pathname,topics[0].href);assert.equal(await page.locator('h1').count(),1);
  }
  assert.deepEqual(errors,[]);assert.equal(reads,0);console.log('[academic-navigation] Direct class/book/resource links, real topic URLs, refresh, four responsive/theme combinations and no public database reads passed.');
 }finally{await browser?.close();server?.kill();}

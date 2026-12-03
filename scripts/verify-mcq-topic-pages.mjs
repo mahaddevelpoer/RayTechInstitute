@@ -26,8 +26,8 @@ try{for(const width of [360,1366])for(const dark of [false,true]){
  await page.screenshot({path:`${folder}/topics-${width}-${dark?'dark':'light'}.png`});
  const topic=topics.find(t=>t.subjectSlug==='dit-ict'&&t.chapterNumber===7);
  await page.locator(`.topic-link-list a[href="${topic.href}"]`).click();await page.getByRole('button',{name:/Start .*question test/}).waitFor();
- assert.equal(new URL(page.url()).pathname,topic.href);await page.reload({waitUntil:'domcontentloaded'});await page.locator('.topic-question-bank>li').first().waitFor();await page.waitForFunction(()=>{const b=document.querySelector('.topic-primary');return b&&!b.disabled;});await page.locator('aside[aria-label="Cookie and Privacy Consent"]').waitFor({state:'hidden'});
- assert.equal(await page.locator('.topic-question-bank>li').count(),topic.questions.length);assert.equal(await page.locator('.book-answers,.study-chapter-card,.mcq-topic-picker').count(),0);
+ assert.equal(new URL(page.url()).pathname,topic.href);await page.reload({waitUntil:'domcontentloaded'});await page.locator('.topic-interactive[data-ready="true"]').waitFor();await page.locator('.topic-question-bank>li').first().waitFor();await page.locator('aside[aria-label="Cookie and Privacy Consent"]').waitFor({state:'hidden'});
+ assert.equal(await page.locator('.topic-question-bank>li').count(),1);assert.equal(await page.locator('.book-answers,.study-chapter-card,.mcq-topic-picker').count(),0);
  const first=page.locator('.topic-question-bank>li').first();const wrong=(topic.questions[0].correctIndex+1)%4;
  assert.equal(await first.getByRole('button',{name:'OK',exact:true}).isDisabled(),true);
  await first.getByRole('radio').nth(wrong).check();assert.equal(await first.locator('[data-answer-state]').count(),0);
@@ -37,19 +37,31 @@ try{for(const width of [360,1366])for(const dark of [false,true]){
  assert.equal(await first.locator('[data-answer-state="correct"]').evaluate(el=>getComputedStyle(el).backgroundColor),dark?'rgb(6, 47, 34)':'rgb(236, 253, 245)');
  assert.equal(await first.locator('[data-answer-state="incorrect"]').evaluate(el=>getComputedStyle(el).backgroundColor),dark?'rgb(69, 10, 10)':'rgb(254, 242, 242)');
  await first.scrollIntoViewIfNeeded();await page.screenshot({path:`${folder}/wrong-feedback-${width}-${dark?'dark':'light'}.png`});
- const second=page.locator('.topic-question-bank>li').nth(1);await second.getByRole('radio').nth(topic.questions[1].correctIndex).check();await second.getByRole('button',{name:'OK',exact:true}).click();assert.equal(await second.locator('[data-answer-state="correct"]').count(),1);assert.equal(await second.locator('[data-answer-state="incorrect"]').count(),0);
+ await page.getByRole('button',{name:'Next question',exact:true}).click();
+ const second=page.locator('.topic-question-bank>li');assert.equal(await second.count(),1);
+ await second.getByRole('radio').nth(topic.questions[1].correctIndex).check();
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('.topic-interactive[data-ready="true"]').waitFor();
+ assert.equal(await page.locator('.mcq-choice-options').getAttribute('data-question-id'),topic.questions[1].id);
+ assert.equal(await second.getByRole('radio').nth(topic.questions[1].correctIndex).isChecked(),true);
+ assert.equal(await second.locator('[data-answer-state]').count(),0,'Unconfirmed selections restore without revealing correctness');
+ await page.getByRole('button',{name:'Previous',exact:true}).click();
+ assert.equal(await first.getByRole('radio').nth(wrong).isChecked(),true);assert.equal(await first.locator('[data-answer-state="incorrect"]').count(),1);assert.equal(await first.locator('[data-answer-state="correct"]').count(),1);
+ await page.getByRole('button',{name:'Next question',exact:true}).click();
+ await second.getByRole('button',{name:'OK',exact:true}).click();assert.equal(await second.locator('[data-answer-state="correct"]').count(),1);assert.equal(await second.locator('[data-answer-state="incorrect"]').count(),0);
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('.topic-interactive[data-ready="true"]').waitFor();
+ assert.equal(await second.locator('[data-answer-state="correct"]').count(),1);assert.equal(await second.getByRole('radio').nth(topic.questions[1].correctIndex).isChecked(),true);
  await page.screenshot({path:`${folder}/bank-${width}-${dark?'dark':'light'}.png`});
- const result=await completeTopicAttempt(page,topic.questions);assert.equal(result.count,10);
+ const result=await completeTopicAttempt(page,topic.questions,{verifyRestore:true});assert.equal(result.count,10);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'test result overflow');
  await page.screenshot({path:`${folder}/result-${width}-${dark?'dark':'light'}.png`});
- const nextLink=page.getByRole('link',{name:/^Next topic:/});const nextHref=await nextLink.getAttribute('href');const nextTopic=topics.find(t=>t.href===nextHref);assert.ok(nextTopic);await nextLink.click();await page.waitForURL(base+nextHref);await page.locator('.topic-question-bank>li').first().waitFor();assert.equal(await page.locator('.topic-question-bank>li').count(),nextTopic.questions.length);assert.equal(await page.getByRole('heading',{name:/Your result:/}).count(),0);await page.goBack({waitUntil:'domcontentloaded'});await page.waitForURL(base+topic.href);
+ const nextLink=page.getByRole('link',{name:/^Next topic:/});const nextHref=await nextLink.getAttribute('href');const nextTopic=topics.find(t=>t.href===nextHref);assert.ok(nextTopic);await nextLink.click();await page.waitForURL(base+nextHref);await page.locator('.topic-question-bank>li').first().waitFor();assert.equal(await page.locator('.topic-question-bank>li').count(),1);assert.equal(await page.getByRole('heading',{name:/Your result:/}).count(),0);await page.goBack({waitUntil:'domcontentloaded'});await page.waitForURL(base+topic.href);
  await page.goBack({waitUntil:'domcontentloaded'});await page.locator('.topic-link-list a').first().waitFor();assert.equal(new URL(page.url()).pathname,'/classes/dit-intermediate/dit-ict/mcqs/');
  const small=topics.find(t=>t.subjectSlug==='dit-operating-systems'&&t.questions.length<10);await visit(small.href);assert.ok(await page.getByRole('button',{name:`Start ${small.questions.length}-question test`,exact:true}).count());
  const smallResult=await completeTopicAttempt(page,small.questions);assert.equal(smallResult.count,small.questions.length);
  assert.equal(sandboxLoads,0,'MCQ browsing must not preload the closed Python execution frame');
  if(width===360&&!dark){await page.getByRole('button',{name:'Open Python Compiler',exact:true}).click();const compiler=page.getByRole('dialog',{name:'RayTech Python compiler',exact:true});await compiler.getByLabel('Python Code Input',{exact:true}).fill('print(2 + 3)');await compiler.getByRole('button',{name:'Run Code',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[role="dialog"] pre')?.textContent?.trim()==='5',null,{timeout:90000});await page.getByRole('button',{name:'Minimize Python compiler',exact:true}).click();assert.equal(await page.locator('iframe[title="Isolated Python execution sandbox"]').count(),1);assert.equal(sandboxLoads,1);}
  assert.deepEqual(errors,[]);assert.equal(dbReads,0);
- checks.push({width,dark,topicUrl:topic.href,questionBank:true,directRefresh:true,browserBack:true,topicSwitchResetsAttempt:true,topicScore:result,smallerBank:smallResult,flatDirectories:true,overflow:false,pageErrors:errors,databaseReads:dbReads});
+ checks.push({width,dark,topicUrl:topic.href,questionBank:true,directRefresh:true,browserBack:true,topicStateIsolated:true,oneQuestionAtATime:true,previousRestoresSelectionAndFeedback:true,refreshRestoresUnconfirmedAndConfirmedAnswers:true,topicScore:result,smallerBank:smallResult,flatDirectories:true,overflow:false,pageErrors:errors,databaseReads:dbReads});
  await context.close();
 }
  const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:360,height:950}});const page=await plain.newPage();

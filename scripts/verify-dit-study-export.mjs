@@ -53,7 +53,7 @@ try{
    const pythonTopics=buildMcqTopics(snapshot.INITIAL_MCQS,snapshot.INITIAL_CHAPTERS).filter(t=>t.subjectSlug==='dit-python'&&t.chapterNumber===1);
    await navigate(page,base+'/classes/dit-intermediate/dit-python/mcqs/?chapter=1');
    if(await page.locator('#chapter-1 .topic-link-list a').count()!==4)throw Error('Python chapter 1 must expose its four direct topic pages');
-   await page.locator(`a[href="${pythonTopics[0].href}"]`).click();await page.getByRole('button',{name:/Start .*question test/}).click();
+   await page.locator(`a[href="${pythonTopics[0].href}"]`).click();await page.getByRole('button',{name:'Clear saved progress',exact:true}).click();await page.getByRole('button',{name:/Start .*question test/}).click();
    await page.locator('.topic-test-options input').first().waitFor();
    if(await page.locator('.topic-test-options input').count()!==4)throw Error('Python topic test did not start');
    if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Python topic quiz overflows on mobile');

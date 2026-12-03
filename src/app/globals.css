@@ -731,3 +731,5 @@ html.dark { --learn-accent:#5eead4; --learn-accent-soft:#143b3a; }
 .dark .mcq-choice-options label[data-answer-state=correct]{background:#062f22;color:#a7f3d0;border-color:#34d399;outline-color:#34d399}.dark .mcq-choice-options label[data-answer-state=incorrect]{background:#450a0a;color:#fecaca;border-color:#f87171;outline-color:#f87171}
 .mcq-confirm{min-width:80px;min-height:48px;margin:.25rem 0 .75rem}.mcq-answer-feedback{line-height:1.8;color:var(--text-sub);margin:.5rem 0 1rem}.mcq-answer-feedback p+p{margin-top:.5rem}.mcq-answer-feedback [role=status]{font-weight:700}.mcq-feedback-correct{color:#065f46}.mcq-feedback-incorrect{color:#991b1b}.dark .mcq-feedback-correct{color:#a7f3d0}.dark .mcq-feedback-incorrect{color:#fecaca}
 @media(max-width:700px){.mcq-bank-choices{grid-template-columns:1fr}}
+
+.topic-progress-storage{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:0 0 1rem;color:var(--text-sub);font-size:.9rem}.topic-progress-storage p{flex:1;min-width:min(220px,100%)}.topic-progress-storage button{min-height:48px}.topic-interactive .topic-question-bank{margin-top:0}

@@ -46,7 +46,7 @@ try{
     const chapterLinks=page.locator('#chapter-'+chapter+' .topic-link-list a');assert.ok(await chapterLinks.count());
     assert.ok(!/Supplementary|excluded in 2027|Graphical Representation|Object-Oriented|Advanced Python/.test(await chapterLinks.allTextContents().then(a=>a.join(' '))));
     const topic=topics.find(t=>t.chapterNumber===chapter);await page.locator(`a[href="${topic.href}"]`).click();
-    await page.getByRole('button',{name:/Start .*question test/}).click();await page.locator('.topic-test-options input').first().waitFor();assert.equal(await page.locator('.topic-test-options input').count(),4);
+    await page.getByRole('button',{name:'Clear saved progress',exact:true}).click();await page.getByRole('button',{name:/Start .*question test/}).click();await page.locator('.topic-test-options input').first().waitFor();assert.equal(await page.locator('.topic-test-options input').count(),4);
     await page.locator('.topic-test-options input').first().check();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'quiz overflow chapter '+chapter);
    }

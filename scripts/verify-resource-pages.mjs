@@ -47,7 +47,7 @@ try{
   const {INITIAL_CHAPTERS}=await loadTypescript('src/data/academicResourceSnapshot.ts');const {buildMcqTopics}=await loadTypescript('src/utils/mcq-topics.ts');
   const topics=buildMcqTopics(ditBank,INITIAL_CHAPTERS);assert.equal(topics.length,8);
   for(const topic of topics){
-   await page.goto(base+topic.href,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('.topic-question-bank>li').count(),10);
+   await page.goto(base+topic.href,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('.topic-question-bank>li').count(),1);
    assert.equal(await page.locator('.topic-question-bank .bilingual-line[lang="ur"]').first().evaluate(e=>getComputedStyle(e).direction),'rtl');
    assert.equal(await page.evaluate(async()=>{await document.fonts.load('18px "RayTech Urdu"');return document.fonts.check('18px "RayTech Urdu"');}),true);
    if(topic===topics[0])for(const [width,dark]of[[1366,false],[360,true]]){await page.setViewportSize({width,height:900});await ensureTheme(page,dark);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);await page.screenshot({path:`artifacts/resource-pages/dit-quiz-${width}.png`});}
