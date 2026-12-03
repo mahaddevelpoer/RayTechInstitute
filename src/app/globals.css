@@ -721,3 +721,13 @@ html.dark { --learn-accent:#5eead4; --learn-accent-soft:#143b3a; }
 
 .chapter-mcq-download{display:inline-flex;align-items:center;min-height:48px;line-height:1.6;color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:4px;margin:0 0 .75rem}
 .topic-chapter{content-visibility:auto;contain-intrinsic-size:auto 650px}
+
+/* Shared MCQ rule: feedback appears only after explicit OK confirmation. */
+.mcq-choice-options{display:grid;gap:.75rem;min-width:0;margin:1rem 0}.mcq-bank-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mcq-choice-options label{display:flex;align-items:flex-start;gap:.75rem;padding:1rem;border:1px solid var(--border);border-radius:6px;min-height:58px;background:var(--bg-card);color:var(--text-main);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.mcq-choice-options label[data-selected]{border-color:var(--primary);outline:1px solid var(--primary);background:var(--bg-soft)}
+.mcq-choice-options input{width:18px;height:18px;margin-top:.3rem;flex-shrink:0;accent-color:var(--primary)}.mcq-choice-copy{min-width:0;flex:1}.mcq-choice-label{display:block;font-size:.85rem;font-weight:700;margin-top:.35rem}
+.mcq-choice-options:disabled label{cursor:default}.mcq-choice-options label[data-answer-state=correct]{background:#ecfdf5;color:#065f46;border-color:#15803d;outline-color:#15803d}.mcq-choice-options label[data-answer-state=incorrect]{background:#fef2f2;color:#991b1b;border-color:#b91c1c;outline-color:#b91c1c}
+.dark .mcq-choice-options label[data-answer-state=correct]{background:#062f22;color:#a7f3d0;border-color:#34d399;outline-color:#34d399}.dark .mcq-choice-options label[data-answer-state=incorrect]{background:#450a0a;color:#fecaca;border-color:#f87171;outline-color:#f87171}
+.mcq-confirm{min-width:80px;min-height:48px;margin:.25rem 0 .75rem}.mcq-answer-feedback{line-height:1.8;color:var(--text-sub);margin:.5rem 0 1rem}.mcq-answer-feedback p+p{margin-top:.5rem}.mcq-answer-feedback [role=status]{font-weight:700}.mcq-feedback-correct{color:#065f46}.mcq-feedback-incorrect{color:#991b1b}.dark .mcq-feedback-correct{color:#a7f3d0}.dark .mcq-feedback-incorrect{color:#fecaca}
+@media(max-width:700px){.mcq-bank-choices{grid-template-columns:1fr}}

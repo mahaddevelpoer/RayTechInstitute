@@ -15,7 +15,14 @@ export async function completeTopicAttempt(page,questions){
   const next=page.getByRole('button',{name:index+1===count?'View result':'Next question',exact:true});
   assert.equal(await next.isDisabled(),true);
   if(index===0)await labels.nth((correct+1)%4).getByRole('radio').check();
-  await labels.nth(correct).getByRole('radio').check();await next.click();
+  await labels.nth(correct).getByRole('radio').check();
+  assert.equal(await field.locator('[data-answer-state]').count(),0,'Selection must not reveal the answer before OK');
+  assert.equal(await next.isDisabled(),true);
+  await page.getByRole('button',{name:'OK',exact:true}).click();
+  assert.equal(await field.locator('[data-answer-state="correct"]').count(),1);
+  assert.equal(await field.locator('[data-answer-state="incorrect"]').count(),0);
+  assert.equal(await field.locator('input:disabled').count(),4);
+  await next.click();
  }
  await page.getByRole('heading',{name:`Your result: ${count} / ${count}`,exact:true}).waitFor();
  assert.equal(await page.locator('.topic-question-bank>li').count(),count);

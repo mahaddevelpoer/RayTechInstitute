@@ -1,5 +1,9 @@
 # Project Rules: Mandatory Standards, Security Hardening & Agentic SEO
 
+## Permanent product interaction rules
+
+Read and follow `docs/product-rules.md` when changing student interactions. Mahad's MCQ rule (3 December 2026) applies to all current and future class practice banks/tests: selectable options, explicit OK confirmation, correct option green, wrong selected option red with the right option green. Use the shared `MCQAnswerChoices` component and preserve accessible text feedback in both themes. Do not reveal correctness before OK or auto-advance after confirmation.
+
 ## Publication requires explicit approval
 
 - Standing user approval, 3 November 2026: complete and verified editorial articles should be published as they become ready. This covers article records, their reviewed images and the static release needed to serve them. It does not authorize unrelated unfinished UI, schema, permissions or feature changes. Keep article releases isolated and verify live pages, images, listing and sitemap before calling them published.

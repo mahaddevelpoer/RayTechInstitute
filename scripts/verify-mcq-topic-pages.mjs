@@ -28,7 +28,16 @@ try{for(const width of [360,1366])for(const dark of [false,true]){
  await page.locator(`.topic-link-list a[href="${topic.href}"]`).click();await page.getByRole('button',{name:/Start .*question test/}).waitFor();
  assert.equal(new URL(page.url()).pathname,topic.href);await page.reload({waitUntil:'domcontentloaded'});await page.locator('.topic-question-bank>li').first().waitFor();await page.waitForFunction(()=>{const b=document.querySelector('.topic-primary');return b&&!b.disabled;});await page.locator('aside[aria-label="Cookie and Privacy Consent"]').waitFor({state:'hidden'});
  assert.equal(await page.locator('.topic-question-bank>li').count(),topic.questions.length);assert.equal(await page.locator('.book-answers,.study-chapter-card,.mcq-topic-picker').count(),0);
- await page.locator('.topic-answer summary').first().click();assert.ok((await page.locator('.topic-answer').first().innerText()).includes('Correct answer:'));
+ const first=page.locator('.topic-question-bank>li').first();const wrong=(topic.questions[0].correctIndex+1)%4;
+ assert.equal(await first.getByRole('button',{name:'OK',exact:true}).isDisabled(),true);
+ await first.getByRole('radio').nth(wrong).check();assert.equal(await first.locator('[data-answer-state]').count(),0);
+ await first.getByRole('button',{name:'OK',exact:true}).press('Enter');
+ await first.locator('[data-answer-state="incorrect"]').waitFor();assert.equal(await first.locator('[data-answer-state="correct"]').count(),1);
+ assert.equal(await first.getByRole('radio').nth(wrong).isDisabled(),true);
+ assert.equal(await first.locator('[data-answer-state="correct"]').evaluate(el=>getComputedStyle(el).backgroundColor),dark?'rgb(6, 47, 34)':'rgb(236, 253, 245)');
+ assert.equal(await first.locator('[data-answer-state="incorrect"]').evaluate(el=>getComputedStyle(el).backgroundColor),dark?'rgb(69, 10, 10)':'rgb(254, 242, 242)');
+ await first.scrollIntoViewIfNeeded();await page.screenshot({path:`${folder}/wrong-feedback-${width}-${dark?'dark':'light'}.png`});
+ const second=page.locator('.topic-question-bank>li').nth(1);await second.getByRole('radio').nth(topic.questions[1].correctIndex).check();await second.getByRole('button',{name:'OK',exact:true}).click();assert.equal(await second.locator('[data-answer-state="correct"]').count(),1);assert.equal(await second.locator('[data-answer-state="incorrect"]').count(),0);
  await page.screenshot({path:`${folder}/bank-${width}-${dark?'dark':'light'}.png`});
  const result=await completeTopicAttempt(page,topic.questions);assert.equal(result.count,10);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'test result overflow');
