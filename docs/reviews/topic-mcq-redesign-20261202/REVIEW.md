@@ -36,4 +36,3 @@ Lighthouse 13.6.0 on the static DIT ICT topic directory reports performance 67, 
 This release completes the topic/navigation redesign. The textbook-source gaps listed above remain separate outstanding editorial work. Live publication of this subsequent UI release awaits current approval under AGENTS.md.
 
 This navigation release was subsequently published with the MCQ-only batch on 3 December 2026. See ../mcq-only-20261203/REVIEW.md and its live receipts. Historical pending-approval fields above describe the earlier review state.
-
