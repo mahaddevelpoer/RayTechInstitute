@@ -14,7 +14,7 @@
   "class11PdfMcqs": 460,
   "class11ExerciseMcqs": 60,
   "ditMcqs": 2038,
-  "published": false,
+  "published": true,
   "lighthouse": {
     "scope": "Static DIT ICT MCQ directory, simulated mobile",
     "baselinePerformance": 67,
@@ -26,5 +26,8 @@
     "cls": 0.03372183488235278,
     "tbtMs": 620.6776,
     "fieldINP": "Not measured"
-  }
+  },
+  "deploymentRunId": 47031100759,
+  "liveTopicPagesVerified": 297,
+  "livePdfHashesVerified": 51
 }

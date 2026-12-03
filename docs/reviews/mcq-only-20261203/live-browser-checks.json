@@ -1,0 +1,120 @@
+{
+  "base": "https://raytechinstitute.com",
+  "checks": [
+    {
+      "width": 360,
+      "chapter": 1,
+      "topicUrl": "/classes/11th-class/computer-science/mcqs/chapter-1/1-1-software-development-mg9pe3/",
+      "quizOpened": true,
+      "nextQuestion": true,
+      "chapterPdf": true
+    },
+    {
+      "width": 360,
+      "chapter": 2,
+      "topicUrl": "/classes/11th-class/computer-science/mcqs/chapter-2/2-1-programming-and-the-python-environment-sxnnry/",
+      "quizOpened": true,
+      "nextQuestion": true,
+      "chapterPdf": true
+    },
+    {
+      "width": 360,
+      "chapter": 3,
+      "topicUrl": "/classes/11th-class/computer-science/mcqs/chapter-3/3-1-computational-problems-and-clear-specifications-1ay5n5r/",
+      "quizOpened": true,
+      "nextQuestion": true,
+      "chapterPdf": true
+    },
+    {
+      "width": 360,
+      "chapter": 4,
+      "topicUrl": "/classes/11th-class/computer-science/mcqs/chapter-4/4-1-1-lists-and-their-operations-e15txv/",
+      "quizOpened": true,
+      "nextQuestion": true,
+      "chapterPdf": true
+    },
+    {
+      "width": 360,
+      "chapter": 5,
+      "topicUrl": "/classes/11th-class/computer-science/mcqs/chapter-5/5-1-retained-revision-3oe9x0/",
+      "quizOpened": true,
+      "nextQuestion": true,
+      "chapterPdf": true
+    },
+    {
+      "width": 360,
+      "chapter": 6,
+      "topicUrl": "/classes/11th-class/computer-science/mcqs/chapter-6/6-1-emerging-technologies-in-context-y56r64/",
+      "quizOpened": true,
+      "nextQuestion": true,
+      "chapterPdf": true
+    },
+    {
+      "width": 360,
+      "chapter": 7,
+      "topicUrl": "/classes/11th-class/computer-science/mcqs/chapter-7/7-1-terms-of-use-responsibilities-and-personal-rights-1dkhedi/",
+      "quizOpened": true,
+      "nextQuestion": true,
+      "chapterPdf": true
+    },
+    {
+      "width": 360,
+      "chapter": 8,
+      "topicUrl": "/classes/11th-class/computer-science/mcqs/chapter-8/8-1-online-research-types-and-digital-literacy-k2m6u3/",
+      "quizOpened": true,
+      "nextQuestion": true,
+      "chapterPdf": true
+    },
+    {
+      "width": 360,
+      "chapter": 9,
+      "topicUrl": "/classes/11th-class/computer-science/mcqs/chapter-9/9-1-entrepreneurship-and-design-thinking-ny3pr5/",
+      "quizOpened": true,
+      "nextQuestion": true,
+      "chapterPdf": true
+    },
+    {
+      "width": 1366,
+      "chapter": 1,
+      "topicUrl": "/classes/11th-class/computer-science/mcqs/chapter-1/1-1-software-development-mg9pe3/",
+      "quizOpened": true,
+      "nextQuestion": true,
+      "chapterPdf": true
+    },
+    {
+      "width": 1366,
+      "chapter": 9,
+      "topicUrl": "/classes/11th-class/computer-science/mcqs/chapter-9/9-1-entrepreneurship-and-design-thinking-ny3pr5/",
+      "quizOpened": true,
+      "nextQuestion": true,
+      "chapterPdf": true
+    },
+    {
+      "book": "dit-ict",
+      "nativeDirectLink": true,
+      "pdf": true
+    },
+    {
+      "book": "ms-office",
+      "nativeDirectLink": true,
+      "pdf": true
+    },
+    {
+      "book": "computer-networks",
+      "nativeDirectLink": true,
+      "pdf": true
+    },
+    {
+      "book": "dit-operating-systems",
+      "nativeDirectLink": true,
+      "pdf": true
+    },
+    {
+      "book": "dit-python",
+      "nativeDirectLink": true,
+      "pdf": true
+    }
+  ],
+  "pageErrors": [],
+  "publicDatabaseReads": 0
+}

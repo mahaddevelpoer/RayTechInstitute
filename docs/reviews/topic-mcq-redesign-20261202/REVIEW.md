@@ -34,3 +34,6 @@ Visual review covered the production mobile question bank and dark desktop class
 Lighthouse 13.6.0 on the static DIT ICT topic directory reports performance 67, accessibility 100, best practices 96 and SEO 100. Simulated mobile LCP is 2.286 seconds and CLS 0.033, within the repository targets. Total Blocking Time is 2.425 seconds, so initial main-thread work remains a material performance issue. The report attributes about 1.0 second of CPU time to Google's required publisher widget, with additional document/layout and first-party client work. The best-practices deduction concerns a cookie issue in Google's service iframe. The official widget was retained as instructed. These are lab results for one directory; field INP is not measured, and search ranking or indexing is not established by a successful build. The full Lighthouse JSON remains in the topic-mcq-redesign-review workflow artifact.
 
 This release completes the topic/navigation redesign. The textbook-source gaps listed above remain separate outstanding editorial work. Live publication of this subsequent UI release awaits current approval under AGENTS.md.
+
+This navigation release was subsequently published with the MCQ-only batch on 3 December 2026. See ../mcq-only-20261203/REVIEW.md and its live receipts. Historical pending-approval fields above describe the earlier review state.
+

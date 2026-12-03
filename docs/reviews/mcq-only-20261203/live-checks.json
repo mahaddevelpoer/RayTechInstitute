@@ -1,0 +1,274 @@
+{
+  "checkedAt": "2026-12-03T03:57:15.300Z",
+  "revision": "7edf502ec58792817c29869f697225a7b0c2297d",
+  "published": true,
+  "downloads": [
+    {
+      "url": "/documents/class11/computer-2027/mcq-banks/computer-science-mcq-bank.pdf",
+      "bytes": 1042511,
+      "sha256": "798c764d019d228ef7f44e3112663dd52824d7244b5e24d24a040d5161232100"
+    },
+    {
+      "url": "/documents/class11/computer-2027/mcq-banks/class11-computer-chapter-1-mcqs.pdf",
+      "bytes": 212190,
+      "sha256": "b612b6ac7316b85a853017b188b41fbbebec3327ab2d2d5280b090f5d86d03e9"
+    },
+    {
+      "url": "/documents/class11/computer-2027/mcq-banks/class11-computer-chapter-2-mcqs.pdf",
+      "bytes": 217058,
+      "sha256": "b3641350b3a086a73e12881f3c377ed0dae27496c85424a0c10c5c27e52e2818"
+    },
+    {
+      "url": "/documents/class11/computer-2027/mcq-banks/class11-computer-chapter-3-mcqs.pdf",
+      "bytes": 234978,
+      "sha256": "c9ef6584130f83ede36be578ca8752bcc08e5b549c10755c16e975d05583198f"
+    },
+    {
+      "url": "/documents/class11/computer-2027/mcq-banks/class11-computer-chapter-4-mcqs.pdf",
+      "bytes": 131840,
+      "sha256": "673cf94ec67c67a371ccb0dd2ea6f33a7e32cc50d8bf585c0e532689c69d0d2c"
+    },
+    {
+      "url": "/documents/class11/computer-2027/mcq-banks/class11-computer-chapter-5-mcqs.pdf",
+      "bytes": 125694,
+      "sha256": "0673e426dfd3cca99713a6d9eac7608efecabd00c672632251a0d3151b28fd92"
+    },
+    {
+      "url": "/documents/class11/computer-2027/mcq-banks/class11-computer-chapter-6-mcqs.pdf",
+      "bytes": 134713,
+      "sha256": "55564137cd0b107e260763732119d919156f33b220541f2ade165aa6a5c13297"
+    },
+    {
+      "url": "/documents/class11/computer-2027/mcq-banks/class11-computer-chapter-7-mcqs.pdf",
+      "bytes": 131611,
+      "sha256": "e2dcb8bc1d019a2aa5347cb707e784ea04efa6ac065287c2e13979086c281883"
+    },
+    {
+      "url": "/documents/class11/computer-2027/mcq-banks/class11-computer-chapter-8-mcqs.pdf",
+      "bytes": 141257,
+      "sha256": "217db5d625b5407dee1a75938466f703df94b05ac1c30743224321bbdd8796bd"
+    },
+    {
+      "url": "/documents/class11/computer-2027/mcq-banks/class11-computer-chapter-9-mcqs.pdf",
+      "bytes": 139510,
+      "sha256": "ac4d3ca45bb163c597e8f9f470d2b1d8d9fdfddb08efd41f27771464a2cbad88"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-ict-mcq-bank.pdf",
+      "bytes": 1120425,
+      "sha256": "8c7537bab71c2391578a8ca46d4c8926e1b264572e5a25affa27a170bf8530da"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-ict-chapter-1-mcqs.pdf",
+      "bytes": 182725,
+      "sha256": "af515fcfbb1a4ca5ac2a2fa64bab7397a8b37a3a2c087077eb4a7d9a5182b703"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-ict-chapter-2-mcqs.pdf",
+      "bytes": 185733,
+      "sha256": "7287eb1af3f4db112c7b4bb5fc9545c44571fc775423167271da4b50780d39e2"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-ict-chapter-3-mcqs.pdf",
+      "bytes": 227421,
+      "sha256": "925d24428c9420875c1b7dbe18c0af65937dd9c997266bc51e18bb83d7aa5c41"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-ict-chapter-4-mcqs.pdf",
+      "bytes": 185592,
+      "sha256": "99c9259cc359ac5a8f1d0d5136b470f8134feff8642e9f824ca49dc2f34666fb"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-ict-chapter-5-mcqs.pdf",
+      "bytes": 186375,
+      "sha256": "7197003e1d7d381a745d347b91586432944edc82ed27c96ac6a77b39ca27bf29"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-ict-chapter-6-mcqs.pdf",
+      "bytes": 188589,
+      "sha256": "1b806d134e41871582282b7ce9fa5eb0bec4defd74183844872909432de35c83"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-ict-chapter-7-mcqs.pdf",
+      "bytes": 288738,
+      "sha256": "827bcd2c578a55f2dab18befce646133a9d82e5efdfc90db90a3d5898b410527"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/ms-office-mcq-bank.pdf",
+      "bytes": 1804214,
+      "sha256": "6d367ae289bd5ec45f257f20c8b6ac38b55720f3e06d142c136ef7bb67276a04"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/ms-office-chapter-1-mcqs.pdf",
+      "bytes": 298415,
+      "sha256": "b7a29ca5829adb34170f085a52ac15c1df5695da3c3326ba9200e7bdb89272a8"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/ms-office-chapter-2-mcqs.pdf",
+      "bytes": 403990,
+      "sha256": "75c4229724c9aeed49ea07bd0c2a5b96708690714eec0c2d734cdd70ac1bf35c"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/ms-office-chapter-3-mcqs.pdf",
+      "bytes": 552427,
+      "sha256": "ffc7d4e0aee9f9791a0ebabbf7cbcc714c18a75d146a46fdd4940dd0bb884674"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/ms-office-chapter-4-mcqs.pdf",
+      "bytes": 443222,
+      "sha256": "64b94f3bb54c6421d35e8dba149a3c5e08cdbb3099ccff015a51129ba2ef3de8"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/ms-office-chapter-5-mcqs.pdf",
+      "bytes": 432439,
+      "sha256": "2015b7c53e478af4110741baefc5170d77babdfcb3fdf59c3f86b4f09e33377c"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/computer-networks-mcq-bank.pdf",
+      "bytes": 2761440,
+      "sha256": "743bf216330acaf9a2a3a52553f24f95ece7e26d5ea3b7ae87da9cae9078fe04"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/computer-networks-chapter-1-mcqs.pdf",
+      "bytes": 372860,
+      "sha256": "8ecb7a60d474866ce090abd710b1b52d7d86bacdee8d6ac48de2b09655f09ff7"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/computer-networks-chapter-2-mcqs.pdf",
+      "bytes": 451694,
+      "sha256": "92b4159a5e579c926f150a18890a9bd8e99c2c4931df277cbe6bb01a3278144d"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/computer-networks-chapter-3-mcqs.pdf",
+      "bytes": 443262,
+      "sha256": "798bd8681354b3a2f441c5188c53e1a7354074081186b51626f3b9a1fe998ba2"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/computer-networks-chapter-4-mcqs.pdf",
+      "bytes": 484967,
+      "sha256": "549e95355f55b7b1adde89758d4a09ba19f264113186cf160fa7b0abb4c1b6aa"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/computer-networks-chapter-5-mcqs.pdf",
+      "bytes": 645122,
+      "sha256": "8087f4b7dd8dfa0c97cf7c5226e0d83f01436c42bc620d16bc770aa02ce6f24b"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/computer-networks-chapter-6-mcqs.pdf",
+      "bytes": 329726,
+      "sha256": "b3a5a1a981329cb20435efb540c1d745756d13e32204272a8ca791afc231a1e8"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/computer-networks-chapter-7-mcqs.pdf",
+      "bytes": 453036,
+      "sha256": "2b3e1a6e8932ed0ec6bb826cc4ee1f89a9b0b7d13322d630624ebee36e8362bb"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/computer-networks-chapter-8-mcqs.pdf",
+      "bytes": 121889,
+      "sha256": "fe00d8d44296ee46c55bf7b857fd5e2980f1070f0a66517d22257966416191c5"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-operating-systems-mcq-bank.pdf",
+      "bytes": 361030,
+      "sha256": "651acc9c88970947ef0fc3dca6ab61d171579729fee8b67754f0912b18c4251b"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-operating-systems-chapter-1-mcqs.pdf",
+      "bytes": 99889,
+      "sha256": "2a82596a2a23a2f48e3b11e878d13028f68ba5982eb392cb73bc93ce4ba0aadd"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-operating-systems-chapter-2-mcqs.pdf",
+      "bytes": 97538,
+      "sha256": "c429875d4ff55074e6698acd6b1b14ea08ec43627fe4337de76e8f4907bbb9fb"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-operating-systems-chapter-3-mcqs.pdf",
+      "bytes": 97602,
+      "sha256": "1a9cdc960c36285a01e93a46a73570708d5a0a83061746a5d457a485f6051d1e"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-operating-systems-chapter-4-mcqs.pdf",
+      "bytes": 125073,
+      "sha256": "fd0210fd206fcc89045def38bbc67946948de294036d509da02f922a09d1d10d"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-operating-systems-chapter-5-mcqs.pdf",
+      "bytes": 102021,
+      "sha256": "f0b4d8a11a1bc32f611447bc80347fe075e92b9363779eb3927451f40832d2a4"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-operating-systems-chapter-6-mcqs.pdf",
+      "bytes": 104615,
+      "sha256": "68d6d886413caf27ff2577366aad433441ade43612b8ca3c2b8cc755e054d06b"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-python-mcq-bank.pdf",
+      "bytes": 475406,
+      "sha256": "3bb15f8941679a207893cac38f17912539c241c5db36fb1e2690198e42489565"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-python-chapter-1-mcqs.pdf",
+      "bytes": 98403,
+      "sha256": "fb003befd5ef668e4bf20a53f1843ccf9414caa2fe6e7338435568f6141c0048"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-python-chapter-2-mcqs.pdf",
+      "bytes": 100030,
+      "sha256": "6c32fe154939f78adbfa133532a386aaba36525878681f5b3d31f3f76f77face"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-python-chapter-3-mcqs.pdf",
+      "bytes": 100600,
+      "sha256": "4511873688557dbdce6b398a45a48200de40ff323e9efe5cfebbaec0f294294d"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-python-chapter-4-mcqs.pdf",
+      "bytes": 95883,
+      "sha256": "4e190163b700ae4e55c28c27cab9eb0a6e4430833fe67264ae9ab7e93c50a33d"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-python-chapter-5-mcqs.pdf",
+      "bytes": 96443,
+      "sha256": "aad46a23035615988533a9ca32f6b445b1012365cf92878e5aea6db58da77ca6"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-python-chapter-6-mcqs.pdf",
+      "bytes": 97076,
+      "sha256": "e91a4f40b56973ffb336873b3ce0f6e030f46d6b2450fcc6e8ab7d30664c5173"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-python-chapter-7-mcqs.pdf",
+      "bytes": 96076,
+      "sha256": "ca63bd0a82e42e4683368c8235014b782b9d858fcd3bc09ebcac5f7a36863932"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-python-chapter-8-mcqs.pdf",
+      "bytes": 97070,
+      "sha256": "f0735ba4f005807d58c99a20de3da12c6d2bbd50b15da3845527eabd585c0fdd"
+    },
+    {
+      "url": "/documents/dit/mcq-banks/dit-python-chapter-9-mcqs.pdf",
+      "bytes": 113519,
+      "sha256": "69685e5eefbdf697b546b55326bf5c4f1d47d8de76f7ce86b95aa1ffc316a0da"
+    },
+    {
+      "url": "/documents/class11/computer-2027/400-mcq-bank.pdf",
+      "bytes": 1344529,
+      "sha256": "2232be84a8999a26644193d92469c1e58b04e45b705beadfbff83ddfdca7acbd"
+    }
+  ],
+  "indexes": [
+    "/classes/11th-class/computer-science/mcqs/",
+    "/classes/dit-intermediate/dit-ict/mcqs/",
+    "/classes/dit-intermediate/dit-computer-science/mcqs/books/ms-office/",
+    "/classes/dit-intermediate/dit-computer-science/mcqs/books/computer-networking/",
+    "/classes/dit-intermediate/dit-operating-systems/mcqs/",
+    "/classes/dit-intermediate/dit-python/mcqs/"
+  ],
+  "topicPages": 297,
+  "sitemap": true,
+  "allPdfHashes": true,
+  "fiveDitBooks": true
+}

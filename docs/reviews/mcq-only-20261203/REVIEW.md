@@ -38,3 +38,11 @@ The final export gate checks all bank/chapter PDF hashes and server-rendered top
 Artifact run 47029849370 passed every release gate for application revision 7edf502ec58792817c29869f697225a7b0c2297d. This includes all 50 new/updated bank and chapter PDF assets and server-rendered topic PDF links, the compatible legacy 400-question PDF, native page-data-independent navigation, the real lazy Python compiler execution, all topic quiz flows, existing DIT/Class 11 downloads, source exercises, archive exclusions and Google's official widget.
 
 The same static MCQ directory's simulated mobile Lighthouse performance score is now 83 versus the prior 67. LCP is 1.807 seconds, CLS 0.034 and TBT 0.621 seconds. Accessibility and SEO are 100; best practices 96 retains the official Google service-iframe cookie warning. This one-page lab comparison does not establish field INP or uniform device performance. The reviewed export is the source for the accepted publication step; live verification is recorded separately.
+
+## Published and verified
+
+Published on 3 December 2026 (Asia/Karachi client date). Deployment run 47031100759 successfully deployed the exact reviewed artifact from run 47029849370. The custom domain reports application revision 7edf502ec58792817c29869f697225a7b0c2297d.
+
+Live HTTP verification passed every one of the 51 PDF sizes/SHA-256 hashes, all six MCQ indexes and all 297 separate topic pages, self-canonicals, sitemap entries and chapter-download links. All five DIT book labels are present on the public class page. Live browser checks opened and advanced quizzes across all nine first-year Computer chapters on mobile, repeated chapters 1 and 9 on desktop, and followed each of the five DIT book MCQ quick links. No page errors or public database reads were observed. The matching receipts are stored alongside this review.
+
+The unavailable original Operating System/Python source pages remain an editorial gap, as confirmed by Mahad. Publication of these existing revision banks does not certify unavailable textbook wording or the previously pending short/long source answers.
