@@ -33,3 +33,8 @@ The available DIT source photos cover ICT chapters 1-7 and Python chapters 1-2, 
 6. node --test scripts/mcq-only-pdfs.test.mjs scripts/mcq-topic-pages.test.mjs scripts/dit-study.test.mjs scripts/class11-computer-2027.test.mjs scripts/legacy-compiler.test.mjs
 
 The final export gate checks all bank/chapter PDF hashes and server-rendered topic download links. The browser gate exercises real lazy compiler execution, topic switching, tests, native navigation, no-JavaScript disclosure and both themes/viewports. No live deployment is implied by an artifact-only build.
+## Successful release candidate
+
+Artifact run 47029849370 passed every release gate for application revision 7edf502ec58792817c29869f697225a7b0c2297d. This includes all 50 new/updated bank and chapter PDF assets and server-rendered topic PDF links, the compatible legacy 400-question PDF, native page-data-independent navigation, the real lazy Python compiler execution, all topic quiz flows, existing DIT/Class 11 downloads, source exercises, archive exclusions and Google's official widget.
+
+The same static MCQ directory's simulated mobile Lighthouse performance score is now 83 versus the prior 67. LCP is 1.807 seconds, CLS 0.034 and TBT 0.621 seconds. Accessibility and SEO are 100; best practices 96 retains the official Google service-iframe cookie warning. This one-page lab comparison does not establish field INP or uniform device performance. The reviewed export is the source for the accepted publication step; live verification is recorded separately.

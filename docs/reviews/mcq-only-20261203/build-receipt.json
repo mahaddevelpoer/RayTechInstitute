@@ -1,0 +1,30 @@
+{
+  "checkedOn": "2026-12-03",
+  "headSha": "7edf502ec58792817c29869f697225a7b0c2297d",
+  "artifactRunId": 47029849370,
+  "workflowUrl": "https://github.com/mahaddevelpoer/RayTechInstitute/actions/runs/47029849370",
+  "conclusion": "success",
+  "pdfs": 51,
+  "chapterPdfs": 44,
+  "combinedBanks": 6,
+  "legacyCompatibleBank": 1,
+  "renderedPages": 1369,
+  "interactiveTopics": 297,
+  "interactiveMcqs": 2663,
+  "class11PdfMcqs": 460,
+  "class11ExerciseMcqs": 60,
+  "ditMcqs": 2038,
+  "published": false,
+  "lighthouse": {
+    "scope": "Static DIT ICT MCQ directory, simulated mobile",
+    "baselinePerformance": 67,
+    "performance": 83,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "seo": 100,
+    "lcpMs": 1807.2896,
+    "cls": 0.03372183488235278,
+    "tbtMs": 620.6776,
+    "fieldINP": "Not measured"
+  }
+}

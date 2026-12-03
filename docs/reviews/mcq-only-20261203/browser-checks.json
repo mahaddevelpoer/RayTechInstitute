@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "width": 360,
+      "dark": false,
+      "topicUrl": "/classes/dit-intermediate/dit-ict/mcqs/chapter-7/7-1-networks-internet-access-and-addresses-rs63v6/",
+      "questionBank": true,
+      "directRefresh": true,
+      "browserBack": true,
+      "topicSwitchResetsAttempt": true,
+      "topicScore": {
+        "count": 10,
+        "uniqueQuestions": 10,
+        "score": 10
+      },
+      "smallerBank": {
+        "count": 4,
+        "uniqueQuestions": 4,
+        "score": 4
+      },
+      "flatDirectories": true,
+      "overflow": false,
+      "pageErrors": [],
+      "databaseReads": 0
+    },
+    {
+      "width": 360,
+      "dark": true,
+      "topicUrl": "/classes/dit-intermediate/dit-ict/mcqs/chapter-7/7-1-networks-internet-access-and-addresses-rs63v6/",
+      "questionBank": true,
+      "directRefresh": true,
+      "browserBack": true,
+      "topicSwitchResetsAttempt": true,
+      "topicScore": {
+        "count": 10,
+        "uniqueQuestions": 10,
+        "score": 10
+      },
+      "smallerBank": {
+        "count": 4,
+        "uniqueQuestions": 4,
+        "score": 4
+      },
+      "flatDirectories": true,
+      "overflow": false,
+      "pageErrors": [],
+      "databaseReads": 0
+    },
+    {
+      "width": 1366,
+      "dark": false,
+      "topicUrl": "/classes/dit-intermediate/dit-ict/mcqs/chapter-7/7-1-networks-internet-access-and-addresses-rs63v6/",
+      "questionBank": true,
+      "directRefresh": true,
+      "browserBack": true,
+      "topicSwitchResetsAttempt": true,
+      "topicScore": {
+        "count": 10,
+        "uniqueQuestions": 10,
+        "score": 10
+      },
+      "smallerBank": {
+        "count": 4,
+        "uniqueQuestions": 4,
+        "score": 4
+      },
+      "flatDirectories": true,
+      "overflow": false,
+      "pageErrors": [],
+      "databaseReads": 0
+    },
+    {
+      "width": 1366,
+      "dark": true,
+      "topicUrl": "/classes/dit-intermediate/dit-ict/mcqs/chapter-7/7-1-networks-internet-access-and-addresses-rs63v6/",
+      "questionBank": true,
+      "directRefresh": true,
+      "browserBack": true,
+      "topicSwitchResetsAttempt": true,
+      "topicScore": {
+        "count": 10,
+        "uniqueQuestions": 10,
+        "score": 10
+      },
+      "smallerBank": {
+        "count": 4,
+        "uniqueQuestions": 4,
+        "score": 4
+      },
+      "flatDirectories": true,
+      "overflow": false,
+      "pageErrors": [],
+      "databaseReads": 0
+    }
+  ],
+  "topicPages": 297,
+  "bankWorksWithoutJavaScript": true,
+  "invalidTopicStatus": 404
+}
