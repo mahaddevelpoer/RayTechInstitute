@@ -20,4 +20,8 @@ The single topic directory Lighthouse audit reports performance 98, accessibilit
 
 ## Publication
 
-Not deployed. Current-change publication approval is required by AGENTS.md.
+Published on 3 December 2026 after Mahad explicitly requested "kr do publish". Successful deployment run 47082929688 deployed the exact reviewed artifact from run 47078495387. The custom domain reports application revision 838adcea3260ae45165c3e9b2787e5c0abd0816d.
+
+Read-only live browser checks passed four topics: Class 11 Computer Science, bilingual DIT Networks, Class 11 Mathematics and DIT semester 2 Mathematics, across mobile light and desktop dark. Each verifies one question, wrong/right feedback, selected answers after refresh, Previous preserving the selected wrong answer and feedback, and leaving/returning to the topic preserving the current confirmed answer. The Computer Science scenario also verifies shuffled option order and selection after refresh, returning to a confirmed test question, and Clear saved progress. No page errors, horizontal overflow or public database reads were observed. Live English/mobile and Urdu/desktop screenshots were manually inspected.
+
+Reproduce with EXPECTED_REVISION=838adcea3260ae45165c3e9b2787e5c0abd0816d node scripts/verify-mcq-progress-live.mjs. Receipts and screenshots are in live/ and deployment-receipt.json.

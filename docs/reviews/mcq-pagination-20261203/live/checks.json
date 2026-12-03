@@ -1,0 +1,68 @@
+{
+  "revision": "838adcea3260ae45165c3e9b2787e5c0abd0816d",
+  "deployment": {
+    "schema": 1,
+    "builtAt": "2026-12-03T09:46:11.328Z",
+    "revision": "838adcea3260ae45165c3e9b2787e5c0abd0816d",
+    "siteOrigin": "https://raytechinstitute.com",
+    "indexablePages": 499,
+    "sitemapSha256": "e8e9bb0b3e220ceccdad244a56522a65f772e0a5875123cf8170f90cd0af2efa",
+    "learning": {
+      "courses": 2,
+      "languages": 5,
+      "topics": 24
+    },
+    "workflowUrl": "https://github.com/mahaddevelpoer/RayTechInstitute/actions/runs/47078495387"
+  },
+  "checks": [
+    {
+      "url": "/classes/11th-class/computer-science/mcqs/chapter-1/1-1-software-development-mg9pe3/",
+      "width": 360,
+      "dark": false,
+      "oneQuestion": true,
+      "previousPreservesFeedback": true,
+      "refreshPreservesAnswers": true,
+      "topicReturnPreservesAnswers": true,
+      "shuffledTestRestoreAndClear": true,
+      "pageErrors": [],
+      "databaseReads": 0
+    },
+    {
+      "url": "/classes/dit-intermediate/dit-computer-science/mcqs/computer-networking-chapter-1/communication-model-and-components-18qnorx/",
+      "width": 1366,
+      "dark": true,
+      "oneQuestion": true,
+      "previousPreservesFeedback": true,
+      "refreshPreservesAnswers": true,
+      "topicReturnPreservesAnswers": true,
+      "shuffledTestRestoreAndClear": false,
+      "pageErrors": [],
+      "databaseReads": 0
+    },
+    {
+      "url": "/classes/11th-class/mathematics/mcqs/chapter-1/complex-numbers-independent-practice-1kdl0ss/",
+      "width": 360,
+      "dark": false,
+      "oneQuestion": true,
+      "previousPreservesFeedback": true,
+      "refreshPreservesAnswers": true,
+      "topicReturnPreservesAnswers": true,
+      "shuffledTestRestoreAndClear": false,
+      "pageErrors": [],
+      "databaseReads": 0
+    },
+    {
+      "url": "/classes/dit-semester-2/dit-mathematics/mcqs/mathematics-i-chapter-1/complex-numbers-independent-practice-1kdl0ss/",
+      "width": 1366,
+      "dark": true,
+      "oneQuestion": true,
+      "previousPreservesFeedback": true,
+      "refreshPreservesAnswers": true,
+      "topicReturnPreservesAnswers": true,
+      "shuffledTestRestoreAndClear": false,
+      "pageErrors": [],
+      "databaseReads": 0
+    }
+  ],
+  "published": true
+}

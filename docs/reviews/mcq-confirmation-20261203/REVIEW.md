@@ -23,4 +23,4 @@ Application revision: 012adcd4edda78c3c1e8c0610e6ba0dfdf47c3cd. All 297 class to
 
 ## Publication
 
-Not deployed. This release requires current-change publication approval under AGENTS.md. No production data mutation is part of the implementation.
+This initial candidate was superseded by the published single-question practice release in ../mcq-pagination-20261203/REVIEW.md. That release includes this OK confirmation and feedback behavior, plus the subsequent Previous/Next and temporary-device-progress requirements. The initial artifact itself was not deployed.

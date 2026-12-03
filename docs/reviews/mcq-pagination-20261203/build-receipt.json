@@ -6,6 +6,7 @@
   "url": "https://github.com/mahaddevelpoer/RayTechInstitute/actions/runs/47078495387",
   "runId": 47078495387,
   "hostingTarget": "artifact",
-  "published": false,
-  "exportArtifact": "cloudflare-static-export"
+  "published": true,
+  "exportArtifact": "cloudflare-static-export",
+  "deploymentRunId": 47082929688
 }
