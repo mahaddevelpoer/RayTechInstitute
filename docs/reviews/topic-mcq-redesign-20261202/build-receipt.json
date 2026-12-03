@@ -1,0 +1,36 @@
+{
+  "checkedOn": "2026-12-03",
+  "clientTimeZone": "Asia/Karachi",
+  "headSha": "67d2b4378c2932146771caf535b31c84ba0ceae1",
+  "artifactRunId": 47020527837,
+  "workflowUrl": "https://github.com/mahaddevelpoer/RayTechInstitute/actions/runs/47020527837",
+  "conclusion": "success",
+  "published": false,
+  "topics": 297,
+  "interactiveQuestions": 2663,
+  "browserScenarios": 4,
+  "browserChecks": "browser-checks.json",
+  "lighthouse": {
+    "version": "13.6.0",
+    "scope": "Static preview, simulated mobile, DIT ICT topic directory",
+    "url": "http://127.0.0.1:4178/classes/dit-intermediate/dit-ict/mcqs/",
+    "performance": 67,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "seo": 100,
+    "lcpMs": 2285.9074,
+    "cls": 0.03313701346638747,
+    "tbtMs": 2425.273150000001,
+    "fieldINP": "Not measured",
+    "limitations": "The official Google publisher script and initial page/client work remain performance costs. The official widget was preserved. Lab scores do not establish real-user speed or search rankings."
+  },
+  "artifactNames": [
+    "cloudflare-static-export",
+    "topic-mcq-redesign-review",
+    "academic-cards",
+    "student-navigation-review",
+    "dit-study-review",
+    "class11-computer-review",
+    "resource-pages"
+  ]
+}
