@@ -16,7 +16,7 @@ export function SubjectDirectory({grade,subjects,jsonLd}:{grade:ClassItem;subjec
  return <div className="academic-page"><Header/><main id="main-content" className="page-main" tabIndex={-1}>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(jsonLd)}}/>
   <nav className="breadcrumb"><Link prefetch={false} href="/classes/">Classes</Link><span>/</span><span>{grade.title}</span></nav>
-  <header className="directory-intro"><h1>{grade.title}</h1><p>Choose your subject, or go straight to its notes, MCQs or papers.</p></header>
+  <div className="directory-intro"><h1>{grade.title}</h1><p>Choose your subject, or go straight to its notes, MCQs or papers.</p></div>
   {grade.slug==='dit-intermediate'&&<p className="directory-syllabus-link"><Link prefetch={false} href="/classes/dit-intermediate/syllabus/">Syllabus and printable study banks</Link></p>}
   <div className="subject-directory">{choices.map(choice=>{
    const numbers=studentSubjectChapters(choice,INITIAL_CHAPTERS);
