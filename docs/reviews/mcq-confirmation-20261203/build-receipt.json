@@ -1,0 +1,14 @@
+{
+  "conclusion": "success",
+  "headSha": "012adcd4edda78c3c1e8c0610e6ba0dfdf47c3cd",
+  "status": "completed",
+  "updatedAt": "2026-12-03T09:27:29Z",
+  "url": "https://github.com/mahaddevelpoer/RayTechInstitute/actions/runs/47074731968",
+  "runId": 47074731968,
+  "hostingTarget": "artifact",
+  "published": false,
+  "exportArtifact": {
+    "id": 15703867248,
+    "name": "cloudflare-static-export"
+  }
+}
