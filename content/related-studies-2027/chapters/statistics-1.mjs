@@ -1,5 +1,11 @@
 const e=(number,prompt,answer,pages=[13])=>({group:'Exercise 1',number,prompt,answer,pages});
 export default {
+ practiceTopics:[
+  {title:'Population, samples, ratios and proportions',questions:[1,2,3,4,5,6,7,8,9,11]},
+  {title:'Study design, variables and order statistics',questions:[10,12,13,14,15,16,17,18,19]},
+  {title:'Summation, products and factorials',questions:[20,21,22,23,24,25,26]},
+  {title:'Summaries, inference and data sources',questions:[27,28,29,30]},
+ ],
  subject:'statistics',number:1,title:'Introduction to Statistics',bookPages:[1,14],reviewedFor:['bise2027'],reviewedOn:'2026-12-04',
  syllabusLabel:'supplied Punjab Grade 11 Statistics textbook',
  syllabusSource:'The supplied ALP notification does not contain a Statistics deletion schedule. This chapter follows the supplied textbook edition; no claim of verified Annual Examination 2027 inclusion or deletion is made.',

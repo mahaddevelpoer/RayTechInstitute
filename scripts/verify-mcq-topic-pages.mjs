@@ -58,10 +58,30 @@ try{for(const width of [360,1366])for(const dark of [false,true]){
  await page.goBack({waitUntil:'domcontentloaded'});await page.locator('.topic-link-list a').first().waitFor();assert.equal(new URL(page.url()).pathname,'/classes/dit-intermediate/dit-ict/mcqs/');
  const small=topics.find(t=>t.subjectSlug==='dit-operating-systems'&&t.questions.length<10);await visit(small.href);assert.ok(await page.getByRole('button',{name:`Start ${small.questions.length}-question test`,exact:true}).count());
  const smallResult=await completeTopicAttempt(page,small.questions);assert.equal(smallResult.count,small.questions.length);
+ const newTopics=topics.filter(t=>t.classSlug==='11th-class'&&t.questions.some(q=>/^related-bise2027-(physics|mathematics|english)-ch3-practice-|^related-bise2027-statistics-ch1-practice-/.test(q.id)));
+ assert.equal(newTopics.length,15);const pictured=new Set();
+ for(const bank of newTopics){
+  await visit(bank.href);await page.locator('.topic-interactive[data-ready="true"]').waitFor();
+  const choices=page.locator('.mcq-choice-options');assert.equal(await page.locator('.topic-question-bank>li').count(),1);
+  const wrong=(bank.questions[0].correctIndex+1)%4;
+  await choices.getByRole('radio').nth(wrong).check();assert.equal(await choices.locator('[data-answer-state]').count(),0);
+  await page.getByRole('button',{name:'OK',exact:true}).click();
+  assert.equal(await choices.locator('[data-answer-state="incorrect"]').count(),1);assert.equal(await choices.locator('[data-answer-state="correct"]').count(),1);
+  await page.getByRole('button',{name:'Next question',exact:true}).click();
+  await choices.getByRole('radio').nth(bank.questions[1].correctIndex).check();
+  await page.getByRole('button',{name:'Previous question',exact:true}).click();
+  assert.equal(await choices.getByRole('radio').nth(wrong).isChecked(),true);assert.equal(await choices.locator('[data-answer-state="incorrect"]').count(),1);
+  await page.getByRole('button',{name:'Next question',exact:true}).click();await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('.topic-interactive[data-ready="true"]').waitFor();assert.equal(await choices.getAttribute('data-question-id'),bank.questions[1].id);
+  assert.equal(await choices.getByRole('radio').nth(bank.questions[1].correctIndex).isChecked(),true);
+  await page.getByRole('button',{name:'OK',exact:true}).click();assert.equal(await choices.locator('[data-answer-state="correct"]').count(),1);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,bank.href);
+  if(!pictured.has(bank.subjectSlug)){pictured.add(bank.subjectSlug);await page.screenshot({path:`${folder}/new-subtopic-${bank.subjectSlug}-${width}-${dark?'dark':'light'}.png`});}
+ }
  assert.equal(sandboxLoads,0,'MCQ browsing must not preload the closed Python execution frame');
  if(width===360&&!dark){await page.getByRole('button',{name:'Open Python Compiler',exact:true}).click();const compiler=page.getByRole('dialog',{name:'RayTech Python compiler',exact:true});await compiler.getByLabel('Python Code Input',{exact:true}).fill('print(2 + 3)');await compiler.getByRole('button',{name:'Run Code',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[role="dialog"] pre')?.textContent?.trim()==='5',null,{timeout:90000});await page.getByRole('button',{name:'Minimize Python compiler',exact:true}).click();assert.equal(await page.locator('iframe[title="Isolated Python execution sandbox"]').count(),1);assert.equal(sandboxLoads,1);}
  assert.deepEqual(errors,[]);assert.equal(dbReads,0);
- checks.push({width,dark,topicUrl:topic.href,questionBank:true,directRefresh:true,browserBack:true,topicStateIsolated:true,oneQuestionAtATime:true,previousRestoresSelectionAndFeedback:true,refreshRestoresUnconfirmedAndConfirmedAnswers:true,topicScore:result,smallerBank:smallResult,flatDirectories:true,overflow:false,pageErrors:errors,databaseReads:dbReads});
+ checks.push({width,dark,topicUrl:topic.href,questionBank:true,directRefresh:true,browserBack:true,topicStateIsolated:true,oneQuestionAtATime:true,previousRestoresSelectionAndFeedback:true,refreshRestoresUnconfirmedAndConfirmedAnswers:true,newSubtopicsVerified:newTopics.length,topicScore:result,smallerBank:smallResult,flatDirectories:true,overflow:false,pageErrors:errors,databaseReads:dbReads});
  await context.close();
 }
  const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:360,height:950}});const page=await plain.newPage();

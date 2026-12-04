@@ -1,5 +1,11 @@
 const e=(group,number,prompt,answer,pages)=>({group,number,prompt,answer,pages});
 export default {
+ practiceTopics:[
+  {title:'Angular quantities and unit conversion',questions:[1,2,3,4,5,6]},
+  {title:'Linear speed and centripetal acceleration',questions:[7,8,9,10,11,12,13,14,15,30]},
+  {title:'Moment of inertia, torque and angular momentum',questions:[16,17,18,19,20,21,22]},
+  {title:'Satellites, weightlessness and artificial gravity',questions:[23,24,25,26,27,28,29]},
+ ],
  subject:'physics',number:3,title:'Circular and Rotational Motion',bookPages:[48,68],reviewedFor:['bise2027'],reviewedOn:'2026-12-04',
  summary:'Circular motion changes velocity direction even when speed stays constant. Connect angular and linear quantities using radians, distinguish tangential from centripetal acceleration, and use torque, moment of inertia and angular momentum for rotation. Retained exercises also cover satellites, weightlessness and rotating-spacecraft artificial gravity.',
  scope:'Punjab BISE Grade 11, Annual Examination 2027. The supplied ALP PDF page 33 removes the applications-of-centripetal-force section, flywheel, gyroscope and Example 3.2, plus the listed exercise questions. Retained exercise questions that refer to forces are answered individually; this does not restore the deleted applications section. This selection is not certified for PBTE DIT.',

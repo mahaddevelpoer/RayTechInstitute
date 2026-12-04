@@ -1,0 +1,114 @@
+{
+  "subject": "physics",
+  "chapter": 4,
+  "title": "Work, Energy and Power",
+  "state": "source-map-reviewed; notes and solutions not yet authored",
+  "reviewedOn": "2026-12-04",
+  "bookPrintedPages": [
+    69,
+    86
+  ],
+  "pdfPageOffset": 3,
+  "alpPdfPages": [
+    33,
+    34
+  ],
+  "course": "Punjab BISE Annual Examination 2027; not PBTE DIT",
+  "deleted": {
+    "topics": [
+      "4.1 Work done by a constant force, printed pages 69-70",
+      "4.5 Energy (kinetic-energy section), printed pages 74-75"
+    ],
+    "examples": [
+      "4.3, pages 75-76",
+      "4.5, pages 82-83"
+    ],
+    "mcqs": [
+      "4.2",
+      "4.4",
+      "4.8",
+      "4.9"
+    ],
+    "short": [
+      "4.2",
+      "4.5",
+      "4.8",
+      "4.9"
+    ],
+    "crq": [
+      "4.2",
+      "4.3",
+      "4.5",
+      "4.7"
+    ],
+    "long": [
+      "4.1",
+      "4.2(i)"
+    ],
+    "numerical": [
+      "4.2",
+      "4.7",
+      "4.8",
+      "4.10"
+    ]
+  },
+  "retained": {
+    "mcqs": [
+      "4.1",
+      "4.3",
+      "4.5",
+      "4.6",
+      "4.7",
+      "4.10"
+    ],
+    "short": [
+      "4.1",
+      "4.3",
+      "4.4",
+      "4.6",
+      "4.7",
+      "4.10"
+    ],
+    "crq": [
+      "4.1",
+      "4.4",
+      "4.6"
+    ],
+    "long": [
+      "4.2(ii)",
+      "4.3",
+      "4.4",
+      "4.5",
+      "4.6"
+    ],
+    "numerical": [
+      "4.1",
+      "4.3",
+      "4.4",
+      "4.5",
+      "4.6",
+      "4.9"
+    ]
+  },
+  "sourceChecks": {
+    "printedExercisePages": [
+      83,
+      84,
+      85,
+      86
+    ],
+    "allQuestionGroupsVisuallyRead": true,
+    "writtenRetainedGroups": 20,
+    "textbookMcqsRetained": 6
+  },
+  "authoringCautions": [
+    "A descending elevator does not universally require positive drive work; distinguish auxiliary power, counterweights and regenerative braking.",
+    "For short 4.7 the printed speed is 1.2 sqrt(gH), so resistive work is -0.28 mgH.",
+    "For numerical 4.1 the firing rate is 6 bullets per minute, not per second.",
+    "For numerical 4.5 use the hypothetical textbook rate, not a claim about current electricity tariffs.",
+    "Numerical 4.9 asks for instantaneous accelerating power at the stated speed.",
+    "Normal force and tension are not automatically dissipative in every physical situation.",
+    "Do not restore deleted standalone kinetic-energy derivation merely because retained questions use the standard formula.",
+    "Use negative gravitational potential energy with zero at infinity; escape speed is an ideal model, not a launch-fuel calculation."
+  ]
+}

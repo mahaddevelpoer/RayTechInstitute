@@ -1,5 +1,5 @@
 {
-  "sourceRevision": "f99a35cbbee9c6a10c8c5d4727ad4d432b178c1c",
+  "sourceRevision": "1e16a4c",
   "artifactRun": null,
   "newGrade11Pdfs": [
     {
@@ -47,5 +47,6 @@
   "newWrittenExerciseGroups": 121,
   "newTextbookMcqExplanations": 25,
   "published": false,
-  "state": "Await final document-link-fix artifact; earlier artifacts superseded"
+  "state": "Awaiting final artifact including subtopic navigation; earlier export validates PDFs but is superseded",
+  "newSubtopicPages": 15
 }

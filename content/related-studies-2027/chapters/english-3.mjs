@@ -8,6 +8,11 @@ The closing comparisons develop the beauty of flight. Wings are associated with 
 
 However, the bird’s departure does not prove that it has deliberately rejected every form of human kindness. The poem records a sequence of actions and leaves motives open to interpretation. Its strength lies in holding different responses together: admiration, uneasiness, tenderness and respect. The threatening elements make the beauty less sentimental, while the graceful ending prevents predation from becoming the poem’s only meaning.`;
 export default {
+ practiceTopics:[
+  {title:'Bird poem: reading, summary and critique',questions:[1,2,3,4,9,10,11,12,13,22,23,29,30]},
+  {title:'Poetic form and figures of speech',questions:[5,6,7,8,14,15,16,17,18,19]},
+  {title:'Vocabulary and prepositional phrases',questions:[20,21,24,25,26,27,28]},
+ ],
  subject:'english',number:3,title:'A Bird Came Down the Walk',bookPages:[25,41],reviewedFor:['bise2027'],reviewedOn:'2026-12-04',
  summary:'Emily Dickinson’s poem follows a closely observed bird from feeding to graceful flight. Learn how imagery, simile, metaphor and contrast develop nature’s delicacy, danger and independence. Distinguish textual evidence from interpretation, practise the unit’s prepositions and phrases, and write an objective summary separately from a reasoned literary critique.',
  scope:'Punjab BISE Grade 11 English, Annual Examination 2027. Unit 3 remains in the supplied ALP selection; excluded Units 4, 7, 9 and 12 are not included here. Reading, vocabulary, grammar, oral activities and writing tasks stay in their original groups. Answers are original study models, not a printed official answer key. Ambiguous source MCQs are explained and are not imported into the scored practice bank.',

@@ -15,6 +15,19 @@ import physicsPaper from '../content/related-studies-2027/papers/multan-physics-
 import mathsPaper from '../content/related-studies-2027/papers/multan-mathematics-2026-g1.mjs';
 const root='content/related-studies-2027';
 const authored=[physics1,physics2,physics3,mathematics1,mathematics2,mathematics3,english1,english2,english3,statistics1];
+const practiceTopics=new Map();
+for(const chapter of authored){
+ const topics=new Map();
+ for(const group of chapter.practiceTopics||[]){
+  if(!group.title?.trim()||!group.questions.length)throw Error('Empty practice topic');
+  for(const question of group.questions){
+   if(!Number.isInteger(question)||question<1||question>chapter.practice.length||topics.has(question))throw Error('Invalid or repeated topic question: '+chapter.subject+' '+question);
+   topics.set(question,group.title.trim());
+  }
+ }
+ if(chapter.practiceTopics&&topics.size!==chapter.practice.length)throw Error('Incomplete practice-topic coverage: '+chapter.subject);
+ practiceTopics.set(chapter,topics);
+}
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const manifests=JSON.parse(await fs.readFile('docs/reviews/dit-related-studies-20261129/source-review.json','utf8'));
 const pdfManifest=JSON.parse(await fs.readFile(root+'/pdf-manifest.json','utf8').catch(()=>'{}'));
@@ -80,7 +93,9 @@ for(const chapter of authored)for(const placement of placements){
  for(const [index,[question,correct,wrong,explanation]] of independent.entries()){
   if(new Set([correct,...wrong]).size!==4)throw Error('Duplicate MCQ options: '+question);
   const correctIndex=createHash('sha256').update(prefix+':'+index).digest()[0]%4,options=[...wrong];options.splice(correctIndex,0,correct);
-  output.mcqs.push({id:`${prefix}-practice-${index+1}`,classSlug,subjectSlug,chapterNumber:chapter.number,topic:`${chapter.title}: independent practice`,createdAt:(chapter.reviewedOn||'2026-11-29')+'T00:00:00.000Z',question,options,correctIndex,explanation:explanation+` Source scope: ${course==='dit'?'PBTE DIT Mathematics-I':syllabusLabel}; supplied textbook chapter ${chapter.number}.`});
+  const sourceQuestion=chapter.practice.indexOf(independent[index])+1;
+  const topic=practiceTopics.get(chapter).get(sourceQuestion)||`${chapter.title}: independent practice`;
+  output.mcqs.push({id:`${prefix}-practice-${index+1}`,classSlug,subjectSlug,chapterNumber:chapter.number,topic,createdAt:(chapter.reviewedOn||'2026-11-29')+'T00:00:00.000Z',question,options,correctIndex,explanation:explanation+` Source scope: ${course==='dit'?'PBTE DIT Mathematics-I':syllabusLabel}; supplied textbook chapter ${chapter.number}.`});
  }
  output.coverage.push({subject:chapter.subject,course,chapter:chapter.number,title:chapter.title,exerciseQuestionGroups:rows.length,textbookMcqs:course==='bise2027'?chapter.exerciseMcqs.length:0,independentMcqs:independent.length,guideId,exerciseId});
 }

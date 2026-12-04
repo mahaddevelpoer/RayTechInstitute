@@ -1541,7 +1541,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Angular quantities and unit conversion",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "How many radians are in one complete revolution?",
       "options": [
@@ -1558,7 +1558,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Angular quantities and unit conversion",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "An arc of length 0.80 m lies on a circle of radius 0.40 m. Find its angle.",
       "options": [
@@ -1575,7 +1575,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Angular quantities and unit conversion",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Convert 90° to radians.",
       "options": [
@@ -1592,7 +1592,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Angular quantities and unit conversion",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A wheel turns 12 times in 3 s. What is its frequency?",
       "options": [
@@ -1609,7 +1609,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Angular quantities and unit conversion",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A wheel rotates at 5 Hz. What is its period?",
       "options": [
@@ -1626,7 +1626,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Angular quantities and unit conversion",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Convert 60 rev/min to angular speed.",
       "options": [
@@ -1643,7 +1643,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Linear speed and centripetal acceleration",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "At radius 0.50 m and angular speed 4 rad/s, what is linear speed?",
       "options": [
@@ -1660,7 +1660,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Linear speed and centripetal acceleration",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Two points on a rigid rotating wheel have radii r and 2r. Compare their speed magnitudes.",
       "options": [
@@ -1677,7 +1677,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Linear speed and centripetal acceleration",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which acceleration remains nonzero in uniform circular motion?",
       "options": [
@@ -1694,7 +1694,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Linear speed and centripetal acceleration",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A point at r = 0.50 m rotates at 4 rad/s. Find centripetal acceleration.",
       "options": [
@@ -1711,7 +1711,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Linear speed and centripetal acceleration",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "If α = 3 rad/s² at r = 0.50 m, find tangential acceleration.",
       "options": [
@@ -1728,7 +1728,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Linear speed and centripetal acceleration",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "In the relation a = rα, which acceleration is intended?",
       "options": [
@@ -1745,7 +1745,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Linear speed and centripetal acceleration",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "How does centripetal acceleration change when speed doubles at fixed radius?",
       "options": [
@@ -1762,7 +1762,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Linear speed and centripetal acceleration",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is average velocity over one complete circular revolution?",
       "options": [
@@ -1779,7 +1779,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Linear speed and centripetal acceleration",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is average acceleration over one complete uniform circular revolution?",
       "options": [
@@ -1796,7 +1796,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Moment of inertia, torque and angular momentum",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is the SI unit of moment of inertia?",
       "options": [
@@ -1813,7 +1813,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Moment of inertia, torque and angular momentum",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What happens to a point mass’s moment of inertia if its distance from the axis doubles?",
       "options": [
@@ -1830,7 +1830,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Moment of inertia, torque and angular momentum",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A force acts through the rotation axis. What is its torque about that axis?",
       "options": [
@@ -1847,7 +1847,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Moment of inertia, torque and angular momentum",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A fixed-axis body has I = 2 kg m² and net torque 6 N m. Find angular acceleration.",
       "options": [
@@ -1864,7 +1864,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Moment of inertia, torque and angular momentum",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which condition permits conservation of angular momentum about a chosen axis?",
       "options": [
@@ -1881,7 +1881,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Moment of inertia, torque and angular momentum",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "With negligible external torque, I decreases to half its initial value. What happens to ω?",
       "options": [
@@ -1898,7 +1898,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Moment of inertia, torque and angular momentum",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A body has I = 5 kg m² and ω = 2 rad/s. Find its axial angular momentum.",
       "options": [
@@ -1915,7 +1915,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Satellites, weightlessness and artificial gravity",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What provides the inward force for an ideal Earth satellite orbit?",
       "options": [
@@ -1932,7 +1932,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Satellites, weightlessness and artificial gravity",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What radius is used for an orbit at altitude h above a spherical Earth of radius R?",
       "options": [
@@ -1949,7 +1949,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Satellites, weightlessness and artificial gravity",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "In the ideal circular-orbit formula, how does orbital speed depend on spacecraft mass?",
       "options": [
@@ -1966,7 +1966,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Satellites, weightlessness and artificial gravity",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Why can an astronaut in an unpowered orbit feel weightless?",
       "options": [
@@ -1983,7 +1983,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Satellites, weightlessness and artificial gravity",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A rotating station has r = 20 m and ω = 0.50 rad/s. Find effective gravity.",
       "options": [
@@ -2000,7 +2000,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Satellites, weightlessness and artificial gravity",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "To produce effective acceleration g_eff at radius r, what frequency is required?",
       "options": [
@@ -2017,7 +2017,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Satellites, weightlessness and artificial gravity",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "For the same target effective gravity, what happens to ω when station radius increases fourfold?",
       "options": [
@@ -2034,7 +2034,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "physics",
       "chapterNumber": 3,
-      "topic": "Circular and Rotational Motion: independent practice",
+      "topic": "Linear speed and centripetal acceleration",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A wheel of diameter 0.60 m rolls at 30 m/s without slipping. Find ω.",
       "options": [
@@ -3751,7 +3751,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Quadratic forms, vertices and graphs",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which condition makes ax²+bx+c a quadratic function?",
       "options": [
@@ -3768,7 +3768,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Quadratic forms, vertices and graphs",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is the vertex of a(x−h)²+k?",
       "options": [
@@ -3785,7 +3785,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Quadratic forms, vertices and graphs",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "For a > 0 on all real inputs, what occurs at the vertex?",
       "options": [
@@ -3802,7 +3802,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Quadratic forms, vertices and graphs",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "For a < 0 on all real inputs, what occurs at the vertex?",
       "options": [
@@ -3819,7 +3819,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Quadratic forms, vertices and graphs",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is the symmetry axis of ax²+bx+c?",
       "options": [
@@ -3836,7 +3836,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Quadratic forms, vertices and graphs",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Find the minimum of x²+6x+13.",
       "options": [
@@ -3853,7 +3853,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Quadratic forms, vertices and graphs",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Find the range of (x−2)²−4 over R.",
       "options": [
@@ -3870,7 +3870,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Quadratic forms, vertices and graphs",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "How many real x-intercepts does −(x−1)²−7 have?",
       "options": [
@@ -3887,7 +3887,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Inverse functions and restricted domains",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Why does a full quadratic parabola generally lack an inverse function?",
       "options": [
@@ -3904,7 +3904,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Inverse functions and restricted domains",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "For f(x)=x² with x ≥ 0, choose the inverse.",
       "options": [
@@ -3921,7 +3921,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Inverse functions and restricted domains",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "For f(x)=x² with x ≤ 0, choose the inverse.",
       "options": [
@@ -3938,7 +3938,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Inverse functions and restricted domains",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is the inverse domain of f(x)=(x+3)²−5 on x < −3?",
       "options": [
@@ -3955,7 +3955,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Inverse functions and restricted domains",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "For f(x)=3x²−2x+6 on x ≥ 5, what is its smallest output?",
       "options": [
@@ -3972,7 +3972,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Inverse functions and restricted domains",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which is the inverse of 2(x−3)²+1 on x ≥ 3?",
       "options": [
@@ -3989,7 +3989,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Absolute-value equations and inequalities",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "If |F(x)| = d and d > 0, which cases must be considered?",
       "options": [
@@ -4006,7 +4006,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Absolute-value equations and inequalities",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "How many real solutions can |F(x)| = −2 have?",
       "options": [
@@ -4023,7 +4023,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Absolute-value equations and inequalities",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which condition is equivalent to |F| < 5?",
       "options": [
@@ -4040,7 +4040,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Absolute-value equations and inequalities",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which condition is equivalent to |F| > 4?",
       "options": [
@@ -4057,7 +4057,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Absolute-value equations and inequalities",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Solve |x²+1| = 5 over R.",
       "options": [
@@ -4074,7 +4074,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Absolute-value equations and inequalities",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Solve |x²−4| < 5.",
       "options": [
@@ -4091,7 +4091,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Absolute-value equations and inequalities",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Before solving |F(x)| ≤ x+2, what condition is necessary?",
       "options": [
@@ -4108,7 +4108,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Rational, radical and parameter equations",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What must be recorded before clearing denominators?",
       "options": [
@@ -4125,7 +4125,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Rational, radical and parameter equations",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What are the excluded inputs in 1/(x+1)+2/(x+2)=7/(x+5)?",
       "options": [
@@ -4142,7 +4142,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Rational, radical and parameter equations",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What does the reduction 2 = −2 tell you about an equation?",
       "options": [
@@ -4159,7 +4159,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Rational, radical and parameter equations",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Why must radical-equation candidates be checked after squaring?",
       "options": [
@@ -4176,7 +4176,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Rational, radical and parameter equations",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is the real domain condition for √(x−3)?",
       "options": [
@@ -4193,7 +4193,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Rational, radical and parameter equations",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Solve √(x+5)−√(x−3)=2.",
       "options": [
@@ -4210,7 +4210,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Rational, radical and parameter equations",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "In √A = 2x+2 with A ≥ 0, what extra sign condition is required?",
       "options": [
@@ -4227,7 +4227,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Rational, radical and parameter equations",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "When a parameter equation requires division by a+b, what should be checked first?",
       "options": [
@@ -4244,7 +4244,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "mathematics",
       "chapterNumber": 3,
-      "topic": "Theory of Quadratic Functions: independent practice",
+      "topic": "Inverse functions and restricted domains",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is the range of −3(x+4)²−5 restricted to x < −4?",
       "options": [
@@ -5026,7 +5026,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Bird poem: reading, summary and critique",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Who wrote A Bird Came Down the Walk?",
       "options": [
@@ -5043,7 +5043,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Bird poem: reading, summary and critique",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What does the speaker initially do?",
       "options": [
@@ -5060,7 +5060,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Bird poem: reading, summary and critique",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What does the opening feeding scene show?",
       "options": [
@@ -5077,7 +5077,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Bird poem: reading, summary and critique",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is dew in the poem?",
       "options": [
@@ -5094,7 +5094,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Poetic form and figures of speech",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "How many lines form a quatrain?",
       "options": [
@@ -5111,7 +5111,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Poetic form and figures of speech",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is the clearest device in the eyes/beads comparison using like?",
       "options": [
@@ -5128,7 +5128,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Poetic form and figures of speech",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which sense does velvet especially suggest?",
       "options": [
@@ -5145,7 +5145,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Poetic form and figures of speech",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Why is velvet not automatically personification?",
       "options": [
@@ -5162,7 +5162,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Bird poem: reading, summary and critique",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What human social label is applied to the worm?",
       "options": [
@@ -5179,7 +5179,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Bird poem: reading, summary and critique",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What supports the smoothness of flight?",
       "options": [
@@ -5196,7 +5196,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Bird poem: reading, summary and critique",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What does plashless mean?",
       "options": [
@@ -5213,7 +5213,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Bird poem: reading, summary and critique",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which claim is an interpretation of motive or symbolism?",
       "options": [
@@ -5230,7 +5230,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Bird poem: reading, summary and critique",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which account best reflects the contrast in the poem?",
       "options": [
@@ -5247,7 +5247,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Poetic form and figures of speech",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is a caesura?",
       "options": [
@@ -5264,7 +5264,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Poetic form and figures of speech",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is enjambment?",
       "options": [
@@ -5281,7 +5281,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Poetic form and figures of speech",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which original phrase clearly demonstrates alliteration?",
       "options": [
@@ -5298,7 +5298,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Poetic form and figures of speech",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is an oxymoron?",
       "options": [
@@ -5315,7 +5315,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Poetic form and figures of speech",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which phrase is an oxymoron?",
       "options": [
@@ -5332,7 +5332,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Poetic form and figures of speech",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is a euphemism?",
       "options": [
@@ -5349,7 +5349,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Vocabulary and prepositional phrases",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is denotation?",
       "options": [
@@ -5366,7 +5366,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Vocabulary and prepositional phrases",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Why can glance have different connotations?",
       "options": [
@@ -5383,7 +5383,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Bird poem: reading, summary and critique",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which describes a glance?",
       "options": [
@@ -5400,7 +5400,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Bird poem: reading, summary and critique",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What does hopped sidewise mean here?",
       "options": [
@@ -5417,7 +5417,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Vocabulary and prepositional phrases",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Using the book’s category, which is a compound preposition?",
       "options": [
@@ -5434,7 +5434,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Vocabulary and prepositional phrases",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What forms in the jar as a prepositional phrase?",
       "options": [
@@ -5451,7 +5451,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Vocabulary and prepositional phrases",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "In cookies in the jar, what does the phrase modify?",
       "options": [
@@ -5468,7 +5468,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Vocabulary and prepositional phrases",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "How does with confidence function in she spoke with confidence?",
       "options": [
@@ -5485,7 +5485,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Vocabulary and prepositional phrases",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which phrases are adverbial in they drove through the city at night?",
       "options": [
@@ -5502,7 +5502,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Bird poem: reading, summary and critique",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What should an objective summary avoid?",
       "options": [
@@ -5519,7 +5519,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "english",
       "chapterNumber": 3,
-      "topic": "A Bird Came Down the Walk: independent practice",
+      "topic": "Bird poem: reading, summary and critique",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What makes a literary critique convincing?",
       "options": [
@@ -5536,7 +5536,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Population, samples, ratios and proportions",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A survey observes 200 pupils to study all pupils in a school. What is the population?",
       "options": [
@@ -5553,7 +5553,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Population, samples, ratios and proportions",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which term describes the 200 selected pupils actually observed?",
       "options": [
@@ -5570,7 +5570,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Population, samples, ratios and proportions",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A numerical characteristic of the whole specified population is a:",
       "options": [
@@ -5587,7 +5587,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Population, samples, ratios and proportions",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "The average height calculated from a selected sample is a:",
       "options": [
@@ -5604,7 +5604,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Population, samples, ratios and proportions",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Why might two samples from the same population give different proportions?",
       "options": [
@@ -5621,7 +5621,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Population, samples, ratios and proportions",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A group has 12 boys and 18 girls. What is the boys-to-girls ratio in simplest form?",
       "options": [
@@ -5638,7 +5638,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Population, samples, ratios and proportions",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A group contains 12 boys out of 30 pupils. What proportion are boys?",
       "options": [
@@ -5655,7 +5655,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Population, samples, ratios and proportions",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A proportion of 0.35 corresponds to what percentage?",
       "options": [
@@ -5672,7 +5672,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Population, samples, ratios and proportions",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which interval contains a part-to-whole proportion for non-negative counts and a positive total?",
       "options": [
@@ -5689,7 +5689,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Study design, variables and order statistics",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which study assigns different fertiliser treatments to plots?",
       "options": [
@@ -5706,7 +5706,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Population, samples, ratios and proportions",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is a sampling frame used for?",
       "options": [
@@ -5723,7 +5723,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Study design, variables and order statistics",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which variable is categorical?",
       "options": [
@@ -5740,7 +5740,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Study design, variables and order statistics",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which variable is an ordinary discrete count?",
       "options": [
@@ -5757,7 +5757,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Study design, variables and order statistics",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Which underlying quantity is continuous?",
       "options": [
@@ -5774,7 +5774,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Study design, variables and order statistics",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Low, medium and high satisfaction are normally what type of data?",
       "options": [
@@ -5791,7 +5791,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Study design, variables and order statistics",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A school codes crop categories as 1, 2 and 3. The crop variable remains:",
       "options": [
@@ -5808,7 +5808,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Study design, variables and order statistics",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Arrange 8, 3, 8 and 5 in ascending order.",
       "options": [
@@ -5825,7 +5825,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Study design, variables and order statistics",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "For ordered observations 3, 5, 8 and 8, what is the minimum order statistic?",
       "options": [
@@ -5842,7 +5842,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Study design, variables and order statistics",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "In Y_i = μ + ε_i, what is ε_i?",
       "options": [
@@ -5859,7 +5859,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Summation, products and factorials",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Expand the sum of Y_i from i = 2 to 4.",
       "options": [
@@ -5876,7 +5876,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Summation, products and factorials",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "How many terms are in a sum indexed from i = 3 to 15 inclusive?",
       "options": [
@@ -5893,7 +5893,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Summation, products and factorials",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Expand the product of Y_i from i = 1 to 3.",
       "options": [
@@ -5910,7 +5910,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Summation, products and factorials",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "For Y₁ = 2, Y₂ = 3 and Y₃ = 5, what is the sum of squares?",
       "options": [
@@ -5927,7 +5927,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Summation, products and factorials",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "For Y₁ = 2, Y₂ = 3 and Y₃ = 5, what is their product?",
       "options": [
@@ -5944,7 +5944,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Summation, products and factorials",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is 4 factorial?",
       "options": [
@@ -5961,7 +5961,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Summation, products and factorials",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "What is the defined value of 0 factorial?",
       "options": [
@@ -5978,7 +5978,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Summaries, inference and data sources",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Reporting the average of the students actually surveyed is an example of:",
       "options": [
@@ -5995,7 +5995,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Summaries, inference and data sources",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "Estimating a population proportion from a sample uses:",
       "options": [
@@ -6012,7 +6012,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Summaries, inference and data sources",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A researcher collects measurements first-hand for the current study. These are:",
       "options": [
@@ -6029,7 +6029,7 @@
       "classSlug": "11th-class",
       "subjectSlug": "statistics",
       "chapterNumber": 1,
-      "topic": "Introduction to Statistics: independent practice",
+      "topic": "Summaries, inference and data sources",
       "createdAt": "2026-12-04T00:00:00.000Z",
       "question": "A student reuses a government dataset collected earlier by another organisation. For this student it is:",
       "options": [

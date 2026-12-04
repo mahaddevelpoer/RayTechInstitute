@@ -1,5 +1,11 @@
 const e=(group,number,prompt,answer,pages)=>({group,number,prompt,answer,pages});
 export default {
+ practiceTopics:[
+  {title:'Quadratic forms, vertices and graphs',questions:[1,2,3,4,5,6,7,8]},
+  {title:'Inverse functions and restricted domains',questions:[9,10,11,12,13,14,30]},
+  {title:'Absolute-value equations and inequalities',questions:[15,16,17,18,19,20,21]},
+  {title:'Rational, radical and parameter equations',questions:[22,23,24,25,26,27,28,29]},
+ ],
  subject:'mathematics',number:3,title:'Theory of Quadratic Functions',bookPages:[34,43],reviewedFor:['bise2027'],reviewedOn:'2026-12-04',
  summary:'A quadratic function has a parabolic graph whose vertex determines its maximum or minimum value. Complete the square, restrict the domain before finding an inverse, solve absolute-value equations by cases, and check rational and radical equations for excluded or extraneous roots. This guide follows the Punjab ALP 2027 selection.',
  scope:'Punjab BISE Grade 11, Annual Examination 2027, supplied ALP PDF page 24. Section 3.5 on real-world problems and Examples 9-10 are excluded. Exercise 3.2 questions 2-7 are excluded, while question 1 and all its ten subparts remain. Exercise 3.1 remains. No PBTE DIT selection is implied by this BISE resource.',
