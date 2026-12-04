@@ -1,0 +1,110 @@
+{
+  "topics": [
+    {
+      "subject": "english",
+      "chapter": 3,
+      "title": "Bird poem: reading, summary and critique",
+      "path": "/classes/11th-class/english/mcqs/chapter-3/bird-poem-reading-summary-and-critique-1q49m1i/",
+      "questions": 13
+    },
+    {
+      "subject": "english",
+      "chapter": 3,
+      "title": "Poetic form and figures of speech",
+      "path": "/classes/11th-class/english/mcqs/chapter-3/poetic-form-and-figures-of-speech-7lybp0/",
+      "questions": 10
+    },
+    {
+      "subject": "english",
+      "chapter": 3,
+      "title": "Vocabulary and prepositional phrases",
+      "path": "/classes/11th-class/english/mcqs/chapter-3/vocabulary-and-prepositional-phrases-1e9xcih/",
+      "questions": 7
+    },
+    {
+      "subject": "mathematics",
+      "chapter": 3,
+      "title": "Absolute-value equations and inequalities",
+      "path": "/classes/11th-class/mathematics/mcqs/chapter-3/absolute-value-equations-and-inequalities-gelmnx/",
+      "questions": 7
+    },
+    {
+      "subject": "mathematics",
+      "chapter": 3,
+      "title": "Inverse functions and restricted domains",
+      "path": "/classes/11th-class/mathematics/mcqs/chapter-3/inverse-functions-and-restricted-domains-dcgtyx/",
+      "questions": 7
+    },
+    {
+      "subject": "mathematics",
+      "chapter": 3,
+      "title": "Quadratic forms, vertices and graphs",
+      "path": "/classes/11th-class/mathematics/mcqs/chapter-3/quadratic-forms-vertices-and-graphs-wq0tm9/",
+      "questions": 8
+    },
+    {
+      "subject": "mathematics",
+      "chapter": 3,
+      "title": "Rational, radical and parameter equations",
+      "path": "/classes/11th-class/mathematics/mcqs/chapter-3/rational-radical-and-parameter-equations-y3zbd2/",
+      "questions": 8
+    },
+    {
+      "subject": "physics",
+      "chapter": 3,
+      "title": "Angular quantities and unit conversion",
+      "path": "/classes/11th-class/physics/mcqs/chapter-3/angular-quantities-and-unit-conversion-610hqd/",
+      "questions": 6
+    },
+    {
+      "subject": "physics",
+      "chapter": 3,
+      "title": "Linear speed and centripetal acceleration",
+      "path": "/classes/11th-class/physics/mcqs/chapter-3/linear-speed-and-centripetal-acceleration-1ff3k85/",
+      "questions": 10
+    },
+    {
+      "subject": "physics",
+      "chapter": 3,
+      "title": "Moment of inertia, torque and angular momentum",
+      "path": "/classes/11th-class/physics/mcqs/chapter-3/moment-of-inertia-torque-and-angular-momentum-o2d0fh/",
+      "questions": 7
+    },
+    {
+      "subject": "physics",
+      "chapter": 3,
+      "title": "Satellites, weightlessness and artificial gravity",
+      "path": "/classes/11th-class/physics/mcqs/chapter-3/satellites-weightlessness-and-artificial-gravity-ktbsii/",
+      "questions": 7
+    },
+    {
+      "subject": "statistics",
+      "chapter": 1,
+      "title": "Population, samples, ratios and proportions",
+      "path": "/classes/11th-class/statistics/mcqs/chapter-1/population-samples-ratios-and-proportions-1qgzyp3/",
+      "questions": 10
+    },
+    {
+      "subject": "statistics",
+      "chapter": 1,
+      "title": "Study design, variables and order statistics",
+      "path": "/classes/11th-class/statistics/mcqs/chapter-1/study-design-variables-and-order-statistics-1po3jc7/",
+      "questions": 9
+    },
+    {
+      "subject": "statistics",
+      "chapter": 1,
+      "title": "Summaries, inference and data sources",
+      "path": "/classes/11th-class/statistics/mcqs/chapter-1/summaries-inference-and-data-sources-1kjnko7/",
+      "questions": 4
+    },
+    {
+      "subject": "statistics",
+      "chapter": 1,
+      "title": "Summation, products and factorials",
+      "path": "/classes/11th-class/statistics/mcqs/chapter-1/summation-products-and-factorials-zyhuhb/",
+      "questions": 7
+    }
+  ],
+  "totalQuestions": 120
+}

@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "1e16a4c",
-  "artifactRun": null,
+  "sourceRevision": "5bb97d53addf19425bed069485dc5086107e5489",
+  "artifactRun": 47337996881,
   "newGrade11Pdfs": [
     {
       "id": "related-bise2027-physics-ch3-notes",
@@ -47,6 +47,6 @@
   "newWrittenExerciseGroups": 121,
   "newTextbookMcqExplanations": 25,
   "published": false,
-  "state": "Awaiting final artifact including subtopic navigation; earlier export validates PDFs but is superseded",
+  "state": "Verified artifact ready; waiting for current user publish approval",
   "newSubtopicPages": 15
 }

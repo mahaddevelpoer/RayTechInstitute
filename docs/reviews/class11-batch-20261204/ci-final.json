@@ -1,0 +1,67 @@
+{
+  "conclusion": "success",
+  "databaseId": 47337996881,
+  "headSha": "5bb97d53addf19425bed069485dc5086107e5489",
+  "status": "completed",
+  "url": "https://github.com/mahaddevelpoer/RayTechInstitute/actions/runs/47337996881",
+  "mode": "artifact",
+  "productionPublished": false,
+  "artifacts": [
+    {
+      "name": "preferred-source-review",
+      "bytes": 610489
+    },
+    {
+      "name": "educational-cleanup-review",
+      "bytes": 839691
+    },
+    {
+      "name": "learning-presentation",
+      "bytes": 413259
+    },
+    {
+      "name": "academic-cards",
+      "bytes": 325735
+    },
+    {
+      "name": "resource-pages",
+      "bytes": 1113972
+    },
+    {
+      "name": "topic-mcq-redesign-review",
+      "bytes": 3542270
+    },
+    {
+      "name": "class11-computer-review",
+      "bytes": 902183
+    },
+    {
+      "name": "article-unlisting-review",
+      "bytes": 189995
+    },
+    {
+      "name": "student-navigation-review",
+      "bytes": 899157
+    },
+    {
+      "name": "dit-study-review",
+      "bytes": 871128
+    },
+    {
+      "name": "release-manifest",
+      "bytes": 24434293
+    },
+    {
+      "name": "related-studies-review",
+      "bytes": 2578837
+    },
+    {
+      "name": "cloudflare-static-export",
+      "bytes": 374254727
+    },
+    {
+      "name": "static-navigation-review",
+      "bytes": 426900
+    }
+  ]
+}

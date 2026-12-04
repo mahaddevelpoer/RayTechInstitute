@@ -28,11 +28,13 @@ All 62 new Grade 11 PDF pages were rendered and visually reviewed. Older resourc
 
 ## Publication state
 
-The first two artifact-only builds passed their existing checks, but a subsequent direct HTML audit found that relative hosted PDF paths were rejected by the shared document-link helper. That hid the visible download controls. Neither earlier export is approved for publication.
+Final application revision: 5bb97d53addf19425bed069485dc5086107e5489. [Artifact-only build 47337996881 passed](https://github.com/mahaddevelpoer/RayTechInstitute/actions/runs/47337996881). The verified cloudflare-static-export artifact is available. No production publication has been performed for this batch. Deployment must use this exact export after current user approval.
 
-The helper now accepts only safe local PDF paths under /documents/, produces an absolute RayTech download URL and retains a local iframe preview. Other relative paths, traversal, active URLs and insecure schemes remain rejected. Twelve document/resource regression tests passed. Browser checks now explicitly require a visible Open PDF anchor for every new chapter page. A new export gate checks all 26 related-study documents for visible links, one H1, canonical URLs, indexing and exact reviewed PDF hashes.
+The shared document helper now accepts safe local PDF paths under /documents/, produces an absolute RayTech download URL and preserves the local preview. Twelve document/resource regression tests passed. All 26 related-study document exports have a visible download anchor, one H1, a self canonical, indexable metadata and exact reviewed PDF bytes.
 
-Publish only the final successful export containing the document-link fix, after current user approval.
+All 15 new subtopics passed actual exported-page interaction checks at mobile/desktop sizes in both themes: 60 scenarios, no page errors and no database reads. The independent local component check also passed 60 scenarios. [Exported topic checks](export-topic-checks.json), [PDF/link checks](export-checks.json), [CI receipt](ci-final.json), [subtopic inventory](subtopics.json).
+
+[Mobile feedback previews](topic-preview-mobile.png) and [desktop dark feedback preview](topic-preview-desktop-dark.png) were visually inspected. Earlier incomplete candidates are superseded.
 
 ## Subtopic navigation
 

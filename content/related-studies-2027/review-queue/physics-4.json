@@ -110,5 +110,47 @@
     "Normal force and tension are not automatically dissipative in every physical situation.",
     "Do not restore deleted standalone kinetic-energy derivation merely because retained questions use the standard formula.",
     "Use negative gravitational potential energy with zero at infinity; escape speed is an ideal model, not a launch-fuel calculation."
-  ]
+  ],
+  "independentNumericalReview": {
+    "short 4.4": {
+      "value": 49.0,
+      "unit": "kW"
+    },
+    "numerical 4.1": {
+      "value": 980.0,
+      "unit": "W"
+    },
+    "numerical 4.3": {
+      "value": -4.9774875e+33,
+      "unit": "J"
+    },
+    "numerical 4.4": {
+      "value": 26.0,
+      "unit": "N"
+    },
+    "numerical 4.5 energy": {
+      "value": 18.0,
+      "unit": "kWh"
+    },
+    "numerical 4.5 bill": {
+      "value": 405.0,
+      "unit": "PKR at the hypothetical book tariff"
+    },
+    "numerical 4.6 upward": {
+      "value": -98.0,
+      "unit": "J"
+    },
+    "numerical 4.6 downward": {
+      "value": 98.0,
+      "unit": "J"
+    },
+    "numerical 4.9": {
+      "value": 26.666666666666664,
+      "unit": "kW at the stated instantaneous speed"
+    },
+    "long 4.6 ideal surface escape": {
+      "value": 11.2,
+      "unit": "km/s"
+    }
+  }
 }
