@@ -69,7 +69,7 @@ try{for(const width of [360,1366])for(const dark of [false,true]){
   assert.equal(await choices.locator('[data-answer-state="incorrect"]').count(),1);assert.equal(await choices.locator('[data-answer-state="correct"]').count(),1);
   await page.getByRole('button',{name:'Next question',exact:true}).click();
   await choices.getByRole('radio').nth(bank.questions[1].correctIndex).check();
-  await page.getByRole('button',{name:'Previous question',exact:true}).click();
+  await page.getByRole('button',{name:'Previous',exact:true}).click();
   assert.equal(await choices.getByRole('radio').nth(wrong).isChecked(),true);assert.equal(await choices.locator('[data-answer-state="incorrect"]').count(),1);
   await page.getByRole('button',{name:'Next question',exact:true}).click();await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('.topic-interactive[data-ready="true"]').waitFor();assert.equal(await choices.getAttribute('data-question-id'),bank.questions[1].id);
