@@ -3,14 +3,17 @@ import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import physics1 from '../content/related-studies-2027/chapters/physics-1.mjs';
 import physics2 from '../content/related-studies-2027/chapters/physics-2.mjs';
+import physics3 from '../content/related-studies-2027/chapters/physics-3.mjs';
 import mathematics1 from '../content/related-studies-2027/chapters/mathematics-1.mjs';
 import mathematics2 from '../content/related-studies-2027/chapters/mathematics-2.mjs';
+import mathematics3 from '../content/related-studies-2027/chapters/mathematics-3.mjs';
 import english1 from '../content/related-studies-2027/chapters/english-1.mjs';
 import english2 from '../content/related-studies-2027/chapters/english-2.mjs';
+import english3 from '../content/related-studies-2027/chapters/english-3.mjs';
 import physicsPaper from '../content/related-studies-2027/papers/multan-physics-2026-g1.mjs';
 import mathsPaper from '../content/related-studies-2027/papers/multan-mathematics-2026-g1.mjs';
 const root='content/related-studies-2027';
-const authored=[physics1,physics2,mathematics1,mathematics2,english1,english2];
+const authored=[physics1,physics2,physics3,mathematics1,mathematics2,mathematics3,english1,english2,english3];
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const manifests=JSON.parse(await fs.readFile('docs/reviews/dit-related-studies-20261129/source-review.json','utf8'));
 const pdfManifest=JSON.parse(await fs.readFile(root+'/pdf-manifest.json','utf8').catch(()=>'{}'));
@@ -55,14 +58,14 @@ for(const chapter of authored)for(const placement of placements){
   ['exercises',exerciseId,`${placement.label} ${subjectTitle==='Mathematics'&&course==='dit'?'':subjectTitle+' '}Ch ${chapter.number}: Solved Textbook Exercises`.replace(/\s+/g,' ').trim(),exerciseContent,`Work through ${chapter.title} using separately numbered textbook exercise solutions. Follow the ${course==='dit'?'PBTE DIT':'Punjab BISE ALP 2027'} selection, read each method and check numerical results. Exercise answers and source issues are kept separate from independent multiple-choice practice.`]
  ]){
   const key=id,pdf='/documents/related-studies-2027/'+key+'.pdf';
-  output.notes.push({id,classSlug,subjectSlug,chapterNumber:chapter.number,chapterTitle:chapter.title,title,description,resourceKind:kind,pdfUrl:pdf,downloadCount:0,lastUpdated:'2026-11-29',content,...(pdfManifest[key]?{fileSize:(pdfManifest[key].bytes/1024).toFixed(0)+' KB'}:{})});
-  output.documents.push({key,title,content:description+'\n\n'+content,contentSha256:hash(description+'\n\n'+content),kind,course,subject:chapter.subject,sourceSha256});
+  output.notes.push({id,classSlug,subjectSlug,chapterNumber:chapter.number,chapterTitle:chapter.title,title,description,resourceKind:kind,pdfUrl:pdf,downloadCount:0,lastUpdated:chapter.reviewedOn||'2026-11-29',content,...(pdfManifest[key]?{fileSize:(pdfManifest[key].bytes/1024).toFixed(0)+' KB'}:{})});
+  output.documents.push({key,title,content:description+'\n\n'+content,contentSha256:hash(description+'\n\n'+content),reviewedOn:chapter.reviewedOn||'2026-11-29',kind,course,subject:chapter.subject,sourceSha256});
   output.noteSeo[id]=`${course==='dit'?'DIT Maths-I':'11th '+(chapter.subject==='physics'?'Physics':chapter.subject==='english'?'English':'Maths')} Ch ${chapter.number} ${kind==='exercises'?'Solved Exercises':'Notes and Examples'}`;
  }
  for(const [index,[question,correct,wrong,explanation]] of independent.entries()){
   if(new Set([correct,...wrong]).size!==4)throw Error('Duplicate MCQ options: '+question);
   const correctIndex=createHash('sha256').update(prefix+':'+index).digest()[0]%4,options=[...wrong];options.splice(correctIndex,0,correct);
-  output.mcqs.push({id:`${prefix}-practice-${index+1}`,classSlug,subjectSlug,chapterNumber:chapter.number,topic:`${chapter.title}: independent practice`,createdAt:'2026-11-29T00:00:00.000Z',question,options,correctIndex,explanation:explanation+` Source scope: ${course==='dit'?'PBTE DIT Mathematics-I':'Punjab BISE ALP 2027'}; supplied textbook chapter ${chapter.number}.`});
+  output.mcqs.push({id:`${prefix}-practice-${index+1}`,classSlug,subjectSlug,chapterNumber:chapter.number,topic:`${chapter.title}: independent practice`,createdAt:(chapter.reviewedOn||'2026-11-29')+'T00:00:00.000Z',question,options,correctIndex,explanation:explanation+` Source scope: ${course==='dit'?'PBTE DIT Mathematics-I':'Punjab BISE ALP 2027'}; supplied textbook chapter ${chapter.number}.`});
  }
  output.coverage.push({subject:chapter.subject,course,chapter:chapter.number,title:chapter.title,exerciseQuestionGroups:rows.length,textbookMcqs:course==='bise2027'?chapter.exerciseMcqs.length:0,independentMcqs:independent.length,guideId,exerciseId});
 }

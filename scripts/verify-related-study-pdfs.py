@@ -1,13 +1,19 @@
 """Render every authored PDF page for local visual review; no production writes."""
 import json
+import argparse
 import shutil
 import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw
 from pypdf import PdfReader
 
+parser = argparse.ArgumentParser()
+parser.add_argument('--only', default='')
+parser.add_argument('--output-dir', default='artifacts/related-studies-authoring-20261129/pdf-qa')
+args = parser.parse_args()
+selected = set(args.only.split(',')) if args.only else set()
 root = Path('public/documents/related-studies-2027')
-qa = Path('artifacts/related-studies-authoring-20261129/pdf-qa')
+qa = Path(args.output_dir)
 qa.mkdir(parents=True, exist_ok=True)
 poppler = shutil.which('pdftoppm')
 if not poppler:
@@ -15,7 +21,10 @@ if not poppler:
 manifest = json.loads(Path('content/related-studies-2027/pdf-manifest.json').read_text(encoding='utf-8'))
 report = []
 all_pages = []
+assert selected.issubset(manifest), selected - set(manifest)
 for key in manifest:
+    if selected and key not in selected:
+        continue
     source = root / (key + '.pdf')
     reader = PdfReader(source)
     link_count = 0
@@ -31,6 +40,9 @@ for key in manifest:
                 link_count += 1
     assert link_count, f'No clickable source links: {key}'
     prefix = qa / key
+    for prior in qa.glob(key+'-*.png'):
+        if prior.is_file():
+            prior.unlink()
     subprocess.run([poppler, '-scale-to', '720', '-png', str(source), str(prefix)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     images = sorted(qa.glob(key + '-*.png'))
     assert len(images) == len(reader.pages), key

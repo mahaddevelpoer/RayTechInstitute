@@ -1,0 +1,32 @@
+{
+  "passed": 27,
+  "checks": [
+    "3.1 Q1(1) square identity",
+    "3.1 Q1(2) square identity",
+    "3.1 Q1(3) square identity",
+    "3.1 Q1(4) square identity",
+    "3.1 Q1(5) square identity",
+    "3.1 Q1(6) square identity",
+    "3.1 Q3(1) inverse composition and branch",
+    "3.1 Q3(2) inverse composition and branch",
+    "3.1 Q3(3) inverse composition and branch",
+    "3.1 Q3(4) inverse composition and branch",
+    "3.1 Q3(5) inverse composition and branch",
+    "3.1 Q3(6) inverse composition and branch",
+    "3.1 Q4 inequality 5",
+    "3.1 Q4 inequality 6",
+    "3.1 Q4 inequality 7",
+    "3.1 Q4 inequality 8",
+    "3.2 rational identity 1",
+    "3.2 rational identity 2",
+    "3.2 rational identity 3",
+    "3.2 rational identity 4",
+    "3.2 radical 6 original-equation substitution",
+    "3.2 radical 7 original-equation substitution",
+    "3.2 radical 8 original-equation substitution",
+    "3.2 radical 9 original-equation substitution",
+    "3.2 radical 10 original-equation substitution",
+    "3.2 Q1(ix) extraneous negative candidate rejected",
+    "3.2 parameter equation: generic, equal and opposite cases"
+  ]
+}

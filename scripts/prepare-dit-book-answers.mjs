@@ -125,10 +125,11 @@ for(const key of keys){
   }
  }
  const noteId=bank.book==='ict'?`dit-ict-chapter-${bank.chapter}-${ictSlugs[bank.chapter-1]}`:`dit-complete-python-${bank.chapter}-study-guide`;
- const item={key,noteId,book:bank.book,chapter:bank.chapter,title:bank.title,language:bank.language,reviewedOn:'2026-12-01',shortAnswersReviewedOn:bank.reviewedOn,mcqsReviewedOn:'2026-12-01',
+ const item={key,noteId,book:bank.book,chapter:bank.chapter,title:bank.title,language:bank.language,reviewedOn:longBank?.reviewedOn??'2026-12-01',shortAnswersReviewedOn:bank.reviewedOn,mcqsReviewedOn:'2026-12-01',
   bankSha256:hash((await fs.readFile(`${dir}/${key}.mjs`,'utf8')).replace(/\r\n/g,'\n')),sourcePdfSha256:doc.sha256,
   mcqSourceSha256:hash((await fs.readFile(`${dir}/mcqs/${key}.mjs`,'utf8')).replace(/\r\n/g,'\n')),
   ...(longBank?{longSourceSha256:hash((await fs.readFile(longPath,'utf8')).replace(/\r\n/g,'\n'))}:{}),
+  ...(longBank?.examinationStartsNewPage===false?{examinationStartsNewPage:false}:{}),
   sourceUrl,pdfUrl,ready,pending:rows.length-ready,missingPages:bank.missingPages??[],rows,mcqs,missingMcqNumbers,longAnswers,examination,
   content:lines.join('\n\n')};
  chapters.push(item);

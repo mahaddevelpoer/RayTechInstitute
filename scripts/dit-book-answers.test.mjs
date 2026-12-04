@@ -39,8 +39,8 @@ test('404 printed MCQs retain source keys, declared gaps and review flags withou
  }
 });
 
-test('fifty-two ICT long-answer mappings retain source passages and disclose partial coverage',async()=>{
- assert.equal(banks.reduce((n,b)=>n+b.longAnswers.length,0),52);
+test('fifty-four ICT and Python long-answer mappings retain source passages and disclose partial coverage',async()=>{
+ assert.equal(banks.reduce((n,b)=>n+b.longAnswers.length,0),54);
  for(const bank of banks){
   if(bank.longAnswers.length)assert.equal(bank.longSourceSha256,hash((await fs.readFile(`content/dit/book-answers/long/${bank.key}.mjs`,'utf8')).replace(/\r\n/g,'\n')));
   for(const a of bank.longAnswers){
@@ -140,4 +140,17 @@ test('catalog gives all nine existing guides source answers first and preserves 
  const source=catalog.INITIAL_NOTES.find(n=>n.id==='dit-ict-chapter-1-textbook-pages');
  assert.equal(withDitBookAnswers(source),source);
  for(const note of [{id:'x',classSlug:'11th-class',subjectSlug:'dit-ict',chapterNumber:1},{id:'y',classSlug:'dit-intermediate',subjectSlug:'dit-os',chapterNumber:1},{id:'z',classSlug:'dit-intermediate',subjectSlug:'dit-python',chapterNumber:3}])assert.equal(withDitBookAnswers(note),note);
+});
+
+
+test('both visible Python examination questions have complete readable passage mappings while missing Chapter 1 stays unresolved',()=>{
+ const first=banks.find(b=>b.key==='python-1'),second=banks.find(b=>b.key==='python-2');
+ assert.deepEqual(first.missingPages,[35,36,37,38,39]);assert.equal(first.examination.length,0);assert.equal(first.longAnswers.length,0);
+ assert.deepEqual(second.examination.map(q=>q.number),[1,2]);assert.deepEqual(second.longAnswers.map(q=>q.number),[1,2]);
+ assert.ok(second.longAnswers.every(a=>a.coverage==='mapped-source'));assert.equal(second.reviewedOn,'2026-12-04');
+ const verify=second.longAnswers[1].sections.find(s=>s.id==='verify');assert.deepEqual(verify.references.map(r=>r.printedPage),[41,42]);
+ assert.ok(second.longAnswers[0].sections.some(s=>s.id==='short:3'&&s.notes.some(n=>n.includes('CPython'))));
+ assert.ok(second.longAnswers[1].notes.some(n=>n.includes('browser compiler')));
+ assert.equal(second.longAnswers.flatMap(a=>a.sections.flatMap(s=>s.references)).some(r=>r.printedPage===46),false);
+ assert.ok(!second.content.includes('Full answer passage remains under source review.'));
 });

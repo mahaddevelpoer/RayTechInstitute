@@ -4,7 +4,7 @@ Mahad requires answers from every supplied book to retain the book's exact wordi
 
 ## Current reviewed batch
 
-English short answers were visually transcribed from the supplied teacher photographs. The nine `.mjs` banks contain 255 complete answers and 19 explicitly unresolved entries. The 1 December additions contain 404 printed English MCQs and 52 mapped long-answer records for ICT Chapters 1-7. Chapter 2 Q7 is explicitly partial because its printed paragraph does not explain the requested internal/external drive-bay difference. Printed question numbers and source pages are retained. Python Chapter 1 has additional unknown coverage because pages 35-39 were not supplied.
+English short answers were visually transcribed from the supplied teacher photographs. The nine `.mjs` banks contain 255 complete answers and 19 explicitly unresolved entries. The 1 December additions contain 404 printed English MCQs and 54 mapped long-answer records: 52 for ICT Chapters 1-7 and two for Python Chapter 2. Chapter 2 Q7 is explicitly partial because its printed paragraph does not explain the requested internal/external drive-bay difference. Printed question numbers and source pages are retained. Python Chapter 1 has additional unknown coverage because pages 35-39 were not supplied.
 
 Only whitespace and line wrapping are normalised. Printed grammar and spelling are not silently corrected. Editorial clarification stays outside the quotation. The English text is transcribed; Urdu has not been proofread as typed text and remains available in the source photographs.
 
@@ -41,7 +41,7 @@ Mahad's list and the supplied teacher voice message identify five separate books
 | Computer Networks | No matching teacher book supplied here | Awaiting exact source |
 | MS Office | No matching teacher book supplied here | Awaiting exact source |
 | ICT | Chapters 1-7 | English short answers and printed MCQs transcribed with explicit gaps; Chapters 1-7 long questions have mapped excerpts, including two partial answers; full body transcription remains pending |
-| Python | Chapters 1-2 | English short answers and printed MCQs transcribed with explicit gaps; remaining chapters and long answers pending |
+| Python | Chapters 1-2 | English short answers and printed MCQs transcribed with explicit gaps; both visible Chapter 2 examination questions have mapped long excerpts; Chapter 1 exercise pages 35-39 and remaining chapters are missing |
 | Operating System | No matching teacher book supplied here | Awaiting exact source |
 
 The private chat and voice transcript are not publication assets. No private message or audio is included in the public PDFs or content banks.
@@ -64,7 +64,7 @@ Chapter 2 source notes disclose its three-step English machine cycle versus four
 
 ## Remaining work across books
 
-The 255 short answers, 404 MCQs and 52 mapped long-answer records do not certify all chapter body notes or the rest of the course. Other printed examination questions have related short-answer pointers, not invented complete solutions. The existing RayTech MCQs and explanatory practice remain explicitly labelled original material, separate from quotations.
+The 255 short answers, 404 MCQs and 54 mapped long-answer records do not certify all chapter body notes or the rest of the course. Other printed examination questions have related short-answer pointers, not invented complete solutions. The existing RayTech MCQs and explanatory practice remain explicitly labelled original material, separate from quotations.
 
 All supplied Grade 11 books (Computer Science, Physics, Mathematics, English, Urdu, Islamiat, Economics, Civics and Statistics) still need their own answer-by-answer wording review against the relevant supplied edition and ALP exclusions. Existing worked solutions must not be called printed textbook answers without locating the printed passage or key. The absence of a printed solution must be established from the source rather than assumed.
 
@@ -97,3 +97,9 @@ Local preparation does not publish these changes. Follow the repository's curren
 Chapter 6 maps five application-software questions. Q3 remains partial because page 115 hides line endings in the create/edit/save procedure. Readable sentence and phrase selections are labelled individually. A flat page 115 photo is required to finish this answer.
 
 Chapter 7 maps ten long questions, with wired, Wi-Fi and mobile connection steps, IP/packet/router passages, WWW and URL definitions, five website types with examples, four commerce types, malware and cybercrime safeguards. Its obscured printed short answers remain pending. Editorial qualifications are outside quotations. Along with Chapter 2 Q7, there are two partial long answers; this is not a claim that all five semester books are complete.
+
+## Python Chapter 2 additions, 4 December 2026
+
+Both printed examination questions visible on page 77 now have mapped English textbook excerpts. Q1 uses the Python introduction, interpreted-language short answer, first-program explanation, applications and learning-path summary. Q2 uses the local setup, installation/PATH, a version-check paragraph spanning pages 41-42, IDLE/files, first program and printed IDE/editor definitions. Eight new body paragraphs were visually transcribed from pages 40-43; reused short quotations retain their earlier source records. The technical qualifications remain outside quotations. These are compiled book passages, not an official solved-paper marking scheme or a current installer-interface guarantee.
+
+Python Chapter 1 still has no supplied examination-question page: pages 35-39 are missing. No questions or answer continuations have been invented. Chapter 2 page 46 is not used to reconstruct obscured steps. Full body-note review remains separate from this completed two-question mapping.

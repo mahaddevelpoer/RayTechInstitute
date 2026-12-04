@@ -1,0 +1,47 @@
+{
+  "documents": [
+    {
+      "document": "related-bise2027-physics-ch3-notes",
+      "pages": 4,
+      "allPagesRendered": true,
+      "textExtraction": true,
+      "publicHttpsLinks": 5
+    },
+    {
+      "document": "related-bise2027-physics-ch3-exercises",
+      "pages": 9,
+      "allPagesRendered": true,
+      "textExtraction": true,
+      "publicHttpsLinks": 5
+    },
+    {
+      "document": "related-bise2027-mathematics-ch3-notes",
+      "pages": 4,
+      "allPagesRendered": true,
+      "textExtraction": true,
+      "publicHttpsLinks": 5
+    },
+    {
+      "document": "related-bise2027-mathematics-ch3-exercises",
+      "pages": 8,
+      "allPagesRendered": true,
+      "textExtraction": true,
+      "publicHttpsLinks": 6
+    },
+    {
+      "document": "related-bise2027-english-ch3-notes",
+      "pages": 5,
+      "allPagesRendered": true,
+      "textExtraction": true,
+      "publicHttpsLinks": 7
+    },
+    {
+      "document": "related-bise2027-english-ch3-exercises",
+      "pages": 19,
+      "allPagesRendered": true,
+      "textExtraction": true,
+      "publicHttpsLinks": 7
+    }
+  ],
+  "totalPages": 49
+}
