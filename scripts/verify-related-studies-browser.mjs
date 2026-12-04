@@ -31,6 +31,16 @@ try{for(const width of [360,1366])for(const theme of ['light','dark']){
  const response=await page.request.get(base+note.pdfUrl);assert.equal(response.status(),200);assert.ok((await response.body()).subarray(0,5).toString()==='%PDF-');
  if((width===360&&theme==='light')||(width===1366&&theme==='dark'))await page.screenshot({path:dir+'/'+note.id+'-'+width+'-'+theme+'.png'});
 }
-assert.deepEqual(errors,[]);checks.push({width,theme,separateExerciseFilter:true,numberedAnswers:true,mathTables:true,diagrams:true,pdfDownload:true,paperIdentity:true,paperSourceCaveats:true,englishExercises:true,courseSpecificFunctionGraphs:true,urduDirection:true,noOverflow:true});await page.close();
+for(const note of data.notes.filter(n=>n.classSlug==='11th-class'&&n.subjectSlug==='statistics')){
+ await page.goto(base+'/classes/11th-class/statistics/notes/'+note.id+'/');await page.getByRole('heading',{level:1}).waitFor();
+ assert.equal(await page.locator('h1').count(),1);const text=await page.locator('.markdown-article').innerText();
+ assert.ok(text.includes('does not contain a Statistics deletion schedule'));
+ assert.ok(text.includes(note.resourceKind==='exercises'?'printed key F conflicts':'Sampling variability'));
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+ const response=await page.request.get(base+note.pdfUrl);assert.equal(response.status(),200);
+ assert.ok((await response.body()).subarray(0,5).toString()==='%PDF-');
+ if(width===360&&theme==='light')await page.screenshot({path:dir+'/'+note.id+'-mobile.png'});
+}
+assert.deepEqual(errors,[]);checks.push({width,theme,separateExerciseFilter:true,numberedAnswers:true,mathTables:true,diagrams:true,pdfDownload:true,paperIdentity:true,paperSourceCaveats:true,englishExercises:true,statisticsExercises:true,courseSpecificFunctionGraphs:true,urduDirection:true,noOverflow:true});await page.close();
 }}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 await fs.writeFile(dir+'/checks.json',JSON.stringify({checkedAt:new Date().toISOString(),scope:'Local component browser checks, not a production deployment',checks},null,2)+'\n');console.log(JSON.stringify(checks));

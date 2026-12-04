@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-12-04T12:13:23.536Z",
+  "scope": "Local component browser checks, not a production deployment",
+  "checks": [
+    {
+      "width": 360,
+      "theme": "light",
+      "separateExerciseFilter": true,
+      "numberedAnswers": true,
+      "mathTables": true,
+      "diagrams": true,
+      "pdfDownload": true,
+      "paperIdentity": true,
+      "paperSourceCaveats": true,
+      "englishExercises": true,
+      "statisticsExercises": true,
+      "courseSpecificFunctionGraphs": true,
+      "urduDirection": true,
+      "noOverflow": true
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "separateExerciseFilter": true,
+      "numberedAnswers": true,
+      "mathTables": true,
+      "diagrams": true,
+      "pdfDownload": true,
+      "paperIdentity": true,
+      "paperSourceCaveats": true,
+      "englishExercises": true,
+      "statisticsExercises": true,
+      "courseSpecificFunctionGraphs": true,
+      "urduDirection": true,
+      "noOverflow": true
+    },
+    {
+      "width": 1366,
+      "theme": "light",
+      "separateExerciseFilter": true,
+      "numberedAnswers": true,
+      "mathTables": true,
+      "diagrams": true,
+      "pdfDownload": true,
+      "paperIdentity": true,
+      "paperSourceCaveats": true,
+      "englishExercises": true,
+      "statisticsExercises": true,
+      "courseSpecificFunctionGraphs": true,
+      "urduDirection": true,
+      "noOverflow": true
+    },
+    {
+      "width": 1366,
+      "theme": "dark",
+      "separateExerciseFilter": true,
+      "numberedAnswers": true,
+      "mathTables": true,
+      "diagrams": true,
+      "pdfDownload": true,
+      "paperIdentity": true,
+      "paperSourceCaveats": true,
+      "englishExercises": true,
+      "statisticsExercises": true,
+      "courseSpecificFunctionGraphs": true,
+      "urduDirection": true,
+      "noOverflow": true
+    }
+  ]
+}

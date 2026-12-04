@@ -43,6 +43,14 @@
       "title": "English",
       "iconName": "BookOpen",
       "description": "Punjab Grade 11 chapter notes, separately numbered textbook exercises and independent practice. Coverage is shown per chapter."
+    },
+    {
+      "id": "subj-11-stat",
+      "classSlug": "11th-class",
+      "slug": "statistics",
+      "title": "Statistics",
+      "iconName": "Calculator",
+      "description": "Punjab Grade 11 chapter notes, separately numbered textbook exercises and independent practice. Coverage is shown per chapter."
     }
   ],
   "chapters": [
@@ -134,6 +142,14 @@
       "subjectSlug": "english",
       "chapterNumber": 3,
       "title": "A Bird Came Down the Walk",
+      "isActive": true
+    },
+    {
+      "id": "chapter-related-bise2027-statistics-ch1",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "title": "Introduction to Statistics",
       "isActive": true
     }
   ],
@@ -467,6 +483,36 @@
       "lastUpdated": "2026-12-04",
       "content": "## How to use these exercise solutions\n\nAttempt each textbook question before reading its solution. Exercise and question numbers are preserved, while prompts are concise study adaptations. Short answers, constructed responses, long answers and numericals are separate from the independent MCQ bank. The original textbook remains the reference for exact wording.\n\n## Choose your study section\n\n[Chapter notes](/classes/11th-class/english/notes/related-bise2027-english-ch3-notes/) | [Solved textbook exercises](/classes/11th-class/english/notes/related-bise2027-english-ch3-exercises/) | [Independent MCQ practice](/classes/11th-class/english/mcqs/?chapter=3) | [Past papers](/classes/11th-class/english/past-papers/)\n\n## Syllabus selection\n\nPunjab BISE Grade 11 English, Annual Examination 2027. Unit 3 remains in the supplied ALP selection; excluded Units 4, 7, 9 and 12 are not included here. Reading, vocabulary, grammar, oral activities and writing tasks stay in their original groups. Answers are original study models, not a printed official answer key. Ambiguous source MCQs are explained and are not imported into the scored practice bank.\n\n## Excluded material\n\n- **units:** Units 4, 7, 9 and 12 are outside this ALP revision selection.\n\n## Pre-reading\n\n### Pre-reading question 1\n\nGive an initial response to the title.\n\nIt suggests a bird moving along a path and creates curiosity about a small outdoor event. A quiet garden is a possible initial image, not a setting proved by the title alone.\n\n**Source:** textbook printed page 25.\n\n### Pre-reading question 2\n\nDiscuss the title’s straightforward and deeper possibilities.\n\nLiterally a bird arrives on a walk. Close attention to that event may also invite ideas about nature, observation or freedom. Confirm those possibilities from the poem rather than assuming them from the title.\n\n**Source:** textbook printed page 25.\n\n### Pre-reading question 3\n\nDiscuss the tone suggested by the title.\n\nThe plain wording sounds conversational and observational rather than ceremonial. It prepares the reader for a familiar event whose details may complicate the quiet first impression.\n\n**Source:** textbook printed page 25.\n\n### Pre-reading question 4\n\nConnect the simple title with complex themes.\n\nAn everyday event can suggest several responses. Feeding shows survival and violence; movement can suggest beauty and independence. The simple title allows those contrasts to emerge through observation.\n\n**Source:** textbook printed page 25.\n\n### Pre-reading question 5\n\nConnect the title with broader themes.\n\nA bird’s arrival can begin an encounter between a human observer and a wild creature. It may invite respect for natural independence or attention to extraordinary detail in ordinary life.\n\n**Source:** textbook printed page 25.\n\n## While-reading\n\n### While-reading question 1\n\nTrace the bird’s actions.\n\nIt bites a worm, eats it raw, drinks dew, moves for a beetle, looks around and eventually opens its feathers and flies away. Do not add a nest or chicks that the poem does not describe.\n\n**Source:** textbook printed page 26.\n\n### While-reading question 2\n\nDescribe the human interaction.\n\nThe speaker first observes without the bird knowing, then offers a crumb. The next narrated action is departure. The poem does not report the bird’s private reasoning or say it eats the crumb.\n\n**Source:** textbook printed page 26.\n\n### While-reading question 3\n\nDescribe rhyme across the five stanzas.\n\nThe five quatrains have an ABCB tendency, with second/fourth lines related by rhyme or slant rhyme. Saw/raw and grass/pass are clear pairs. Crumb/home and seam/swim are imperfect; the supplied around/head is not a perfect rhyme.\n\n**Source:** textbook printed page 26.\n\n### While-reading question 4\n\nExplain how rhyme and rhythm affect the poem.\n\nRecurring stanza shapes and related endings give continuity. Pauses and imperfect rhymes prevent a mechanical pattern. The extended closing comparisons make departure seem more fluid than the abrupt opening feeding action.\n\n**Source:** textbook printed page 26.\n\n## Reading and Critical Thinking A\n\n### Reading and Critical Thinking A question 1\n\nIdentify personifying language.\n\nCalling the worm a fellow gives it a human social label and encourages attention to its vulnerability. Letting the beetle pass can sound like human courtesy. Neither detail proves that the animals have human motives.\n\n**Source:** textbook printed page 29.\n\n### Reading and Critical Thinking A question 2\n\nExplain the final rowing comparison.\n\nWings are associated with oars moving through water. The comparison makes flight smooth and coordinated. The suggestion of movement without a seam emphasises an almost undisturbed passage through air.\n\n**Source:** textbook printed page 29.\n\n### Reading and Critical Thinking A question 3\n\nExplain a simile.\n\nThe frightened-beads comparison gives the eyes a small, rounded brightness and an impression of watchfulness. Like makes the comparison explicit. I thought qualifies the emotional reading as the speaker’s impression.\n\n**Source:** textbook printed page 29.\n\n### Reading and Critical Thinking A question 4\n\nExplain visual imagery.\n\nFeeding, drinking, sideways movement and unfolding feathers create visible actions. Rapid eyes add watchfulness and the final movement adds grace. Specific details achieve more than a general statement that the bird is beautiful.\n\n**Source:** textbook printed page 29.\n\n### Reading and Critical Thinking A question 5\n\nExplain the velvet description.\n\nVelvet evokes soft, smooth texture. The head is imagined through touch even though the speaker does not touch it. This metaphor and tactile image add tenderness beside the harsher feeding scene.\n\n**Source:** textbook printed page 29.\n\n### Reading and Critical Thinking A question 6\n\nTrace the changing mood.\n\nThe opening is observational but includes feeding violence. Rapid eyes suggest caution; the head and final flight images add delicacy and wonder. The poem is not uniformly calm or uniformly threatening.\n\n**Source:** textbook printed page 29.\n\n### Reading and Critical Thinking A question 7\n\nDiscuss humans and nature.\n\nThe speaker can observe and offer food but cannot command the bird to stay. Departure supports natural autonomy and continuing distance. It does not justify a universal claim that birds always reject humans.\n\n**Source:** textbook printed page 29.\n\n### Reading and Critical Thinking A question 8\n\nExplain departure as independence.\n\nThe bird does not remain after the offered crumb. Its self-directed flight can symbolise freedom from the observer’s intentions. The private motive is unstated, so distinguish symbolism from a literal account of its thoughts.\n\n**Source:** textbook printed page 29.\n\n### Reading and Critical Thinking A question 9\n\nCompare beauty with brutality.\n\nThe worm’s destruction shows harsh survival. Dew, the soft-looking head and smooth flight create beauty. Both belong to the same scene, resisting an account of nature as only gentle or only hostile.\n\n**Source:** textbook printed page 29.\n\n### Reading and Critical Thinking A question 10\n\nExplain the bird not knowing it is watched.\n\nIt lets the speaker observe ordinary behaviour before an explicit approach. The quiet opening offers an intimate view. The crumb changes observation towards interaction, making the departure more significant.\n\n**Source:** textbook printed page 29.\n\n## Reading and Critical Thinking C\n\n### Reading and Critical Thinking C question 1\n\nIdentify cause and effect in the beetle episode.\n\nCause: a beetle needs to pass. Effect: the bird moves sideways towards the wall and leaves room. Apparent courtesy is the poem’s human colouring, not proof of the bird’s intentions.\n\n**Source:** textbook printed page 30.\n\n### Reading and Critical Thinking C question 2\n\nIdentify cause and effect around the crumb.\n\nThe speaker offers food to make contact. The next narrated event is unfolding feathers and flight. Sequence supports a connection but does not prove the crumb alone caused departure.\n\n**Source:** textbook printed page 30.\n\n## Reading and Critical Thinking D\n\n### Reading and Critical Thinking D question 1\n\nClassify the eyes/beads statement.\n\nAs a report of the poem’s wording, it is a text-supported fact. As a claim about the animal’s real emotions, it is a figurative interpretation qualified by I thought. State the level: the comparison is not a measurement of fear.\n\n**Source:** textbook printed page 30.\n\n### Reading and Critical Thinking D question 2\n\nClassify flight as graceful and beautiful.\n\nOpinion or interpretation. These evaluative words can be supported by the rowing and butterfly imagery, but readers may express the aesthetic judgment differently.\n\n**Source:** textbook printed page 30.\n\n## Reading and Critical Thinking E\n\n### Reading and Critical Thinking E question 1\n\nClassify the statement about cautious movement.\n\nIt is an evidence-based inference about this bird, not a universal generalisation. Rapid eyes and departure can support caution. The nearby cautious phrase can also attach to the speaker’s action, so do not overstate grammatical certainty.\n\n**Source:** textbook printed page 30.\n\n### Reading and Critical Thinking E question 2\n\nClassify the raw feeding statement.\n\nIt is evidence-based information explicitly narrated in the opening. It concerns a particular action. The two items need not be forced into one generalisation and one supported statement merely to use both labels.\n\n**Source:** textbook printed page 30.\n\n## Reading and Critical Thinking F\n\n### Reading and Critical Thinking F question 1\n\nSupport the raw feeding statement.\n\nThe first stanza describes biting the worm into halves and eating it raw. Ate the fellow, raw directly supports the statement without adding a motive.\n\n**Source:** textbook printed page 30.\n\n### Reading and Critical Thinking F question 2\n\nSupport the appearance of frightened eyes.\n\nThe third stanza compares the eyes to frightened Beads. Include I thought when distinguishing observation from certainty about an animal’s emotions.\n\n**Source:** textbook printed page 30.\n\n## Reading and Critical Thinking G\n\n### Reading and Critical Thinking G question 1\n\nSupport the cautious-bird inference.\n\nQuick eyes, the frightened comparison and departure after an approach can support caution. The poem does not explicitly state that the bird recognises the observer as a threat.\n\n**Source:** textbook printed page 30.\n\n### Reading and Critical Thinking G question 2\n\nSupport natural independence.\n\nThe bird departs instead of remaining after food is offered. Its self-directed flight supports freedom as an interpretation, not as a directly narrated decision inside its mind.\n\n**Source:** textbook printed page 30.\n\n## Reading and Critical Thinking H\n\n### Reading and Critical Thinking H question 1\n\nExplain the caution evidence.\n\nRapid scanning suggests attention to the surroundings; the frightened comparison adds vulnerability. Departure is consistent with keeping distance. Other motives remain possible.\n\n**Source:** textbook printed page 30.\n\n### Reading and Critical Thinking H question 2\n\nExplain the freedom evidence.\n\nThe observer’s offer does not control the bird. Graceful departure gives it autonomy in the encounter. This supports the theme without inventing a statement of the bird’s philosophy.\n\n**Source:** textbook printed page 30.\n\n## Vocabulary and Grammar A\n\n### Vocabulary and Grammar A question 1\n\nGive denotative and connotative meanings for all six words.\n\nConnotations vary with context; these fit the poem rather than fixing a permanent emotional value.\n\n| Word | Literal meaning | Possible association here |\n| --- | --- | --- |\n| Velvet | Soft-surfaced fabric | Delicacy, tenderness |\n| Cautious | Careful about danger | Watchfulness, vulnerability |\n| Glance | Brief look | Quick attention, curiosity |\n| Stirred | Moved slightly | Life, alertness |\n| Oars | Rowing implements | Smooth, directed movement |\n| Plashless | Without splashing | Quietness, grace |\n\n**Source:** textbook printed page 31.\n\n## Vocabulary and Grammar B\n\n### Vocabulary and Grammar B question 1\n\nDiscuss positive and negative connotations of the three words.\n\nGive a context; these words have no fixed moral value.\n\n| Word | Positive context | Negative context |\n| --- | --- | --- |\n| Glance | A welcoming glance suggests friendliness | A furtive glance can suggest suspicion |\n| Glide | The bird glided gracefully | A shadow gliding closer can seem threatening |\n| Feathers | Bright feathers can suggest beauty | Scattered feathers may suggest a struggle |\n\nIn the last example, the scene supplies the negative association, not the noun alone.\n\n**Source:** textbook printed page 31.\n\n## Vocabulary and Grammar C\n\n### Vocabulary and Grammar C question 1\n\nDistinguish glance and stare.\n\nA glance is brief; a stare is prolonged and fixed. A glance may suggest quick attention, while a stare may suggest concentration, surprise or intrusion. Context determines the emotional value.\n\n**Source:** textbook printed page 32.\n\n### Vocabulary and Grammar C question 2\n\nDistinguish glide and slide.\n\nGlide suggests smooth, continuous movement with little apparent effort. Slide means moving over a surface, deliberately or through lost grip. A glide can foreground grace while a slide on ice foregrounds slipperiness.\n\n**Source:** textbook printed page 32.\n\n### Vocabulary and Grammar C question 3\n\nDistinguish cautious and paranoid in ordinary word choice.\n\nCautious usually suggests reasonable care about risk. Paranoid has a stronger, generally negative association of excessive suspicion. They are not interchangeable merely because both can relate to fear.\n\n**Source:** textbook printed page 32.\n\n## Vocabulary and Grammar D\n\n### Vocabulary and Grammar D question 1\n\nInfer the underlined Velvet.\n\nContext: a description of the bird’s head. Meaning: soft and smooth like the fabric, not literally made of cloth. Head identifies the comparison as a description of appearance or texture.\n\n**Source:** textbook printed page 33.\n\n### Vocabulary and Grammar D question 2\n\nInfer the underlined hopped sidewise.\n\nContext: movement towards the wall to leave space for a beetle. Meaning: moved sideways in small hops, not flew away. The following purpose clause explains the movement.\n\n**Source:** textbook printed page 33.\n\n### Vocabulary and Grammar D question Discussion 1\n\nExplain how context selects meaning.\n\nThe head description requires texture or appearance; the beetle episode requires direction and movement. Nearby nouns, verbs and purpose clauses help select meanings, especially when a word is metaphorical.\n\n**Source:** textbook printed page 33.\n\n### Vocabulary and Grammar D question Discussion 2\n\nExplain why sentence function matters.\n\nVelvet modifies Head; hopped is an action and sidewise describes its direction. Identifying these relationships prevents confusing a material with a metaphor or an action with its direction.\n\n**Source:** textbook printed page 33.\n\n## Vocabulary and Grammar G\n\n### Vocabulary and Grammar G question 1\n\nIdentify the phrase in the cookies sentence.\n\nIn the jar is adjectival: it modifies cookies and identifies which cookies are meant.\n\n**Source:** textbook printed page 38.\n\n### Vocabulary and Grammar G question 2\n\nIdentify phrases in the presentation sentence.\n\nWith confidence and during the presentation are both adverbial. They describe how and when she spoke. Both are relevant prepositional phrases.\n\n**Source:** textbook printed page 38.\n\n### Vocabulary and Grammar G question 3\n\nIdentify phrases in the driving sentence.\n\nThrough the city and at night are adverbial, giving route/place and time for drove.\n\n**Source:** textbook printed page 38.\n\n### Vocabulary and Grammar G question 4\n\nClassify behind the fence in the dog sentence.\n\nAdjectival: it identifies the dog. Loudly is an adverb, not itself a prepositional phrase.\n\n**Source:** textbook printed page 38.\n\n### Vocabulary and Grammar G question 5\n\nClassify before sunrise in the train sentence.\n\nAdverbial: it gives the time of leaving. To catch the train is an infinitive phrase of purpose, not the requested prepositional phrase.\n\n**Source:** textbook printed page 38.\n\n### Vocabulary and Grammar G question 6\n\nClassify by the window in the flowers sentence.\n\nAdjectival: it identifies the flowers. Indicating place does not automatically make a phrase adverbial; its function here is to modify a noun.\n\n**Source:** textbook printed page 38.\n\n## Vocabulary and Grammar H\n\n### Vocabulary and Grammar H question 1\n\nUse during the meeting in an original sentence.\n\nWe discussed the library timetable during the meeting. The phrase gives the time of discussion.\n\n**Source:** textbook printed page 39.\n\n### Vocabulary and Grammar H question 2\n\nUse beside the couch.\n\nThe reading lamp stands beside the couch. The phrase locates the lamp.\n\n**Source:** textbook printed page 39.\n\n### Vocabulary and Grammar H question 3\n\nUse without a doubt.\n\nWithout a doubt, regular reading improves my vocabulary. The phrase expresses confidence in the statement.\n\n**Source:** textbook printed page 39.\n\n### Vocabulary and Grammar H question 4\n\nUse before the concert.\n\nThe musicians checked their instruments before the concert. The phrase gives the time of the action.\n\n**Source:** textbook printed page 39.\n\n### Vocabulary and Grammar H question 5\n\nUse near the river.\n\nOur school planted trees near the river. The phrase gives the location of planting.\n\n**Source:** textbook printed page 39.\n\n### Vocabulary and Grammar H question 6\n\nUse over the hill.\n\nThe hikers followed a narrow path over the hill. The phrase gives the route.\n\n**Source:** textbook printed page 39.\n\n## Oral Communication\n\n### Oral Communication question A\n\nPrepare a stanza discussion, presentation and whole-class response.\n\nEach group should name a detail, explain its effect and compare its interpretation with another group.\n\n1. Stanza 1: feeding introduces survival and physical violence.\n2. Stanza 2: dew and the beetle episode add delicacy and apparent courtesy.\n3. Stanza 3: rapid eyes suggest watchfulness; velvet adds softness. The observer qualifies an impression.\n4. Stanza 4: the crumb changes observation towards contact; unfolding feathers begins departure.\n5. Stanza 5: rowing and butterfly comparisons make flight fluid and almost silent.\n\nA closing statement can argue that the poem holds harshness and tenderness together while leaving the wild creature independent. During discussion, ask which interpretation a particular detail supports; do not decide solely by popularity.\n\n**Source:** textbook printed page 39.\n\n### Oral Communication question B\n\nPrepare a brief story and role-play around observation and writing.\n\nThese imagined classroom scenes are not historical conversations or quotations from Dickinson.\n\n**Story:** A student waits beside a garden path. A bird feeds and looks around. As the student approaches, it leaves. The student first records the actions, then separates observation from guesses about fear or freedom. This models close attention without claiming to reconstruct the poem’s historical origin.\n\n**Scene 1, observing:** Reader: What did you see? Observer: A bird feeding and turning its head. Reader: What do you infer? Observer: It may be alert, but one movement does not reveal its thoughts.\n\n**Scene 2, discussing imagery:** Reader: Why compare eyes to beads? Imagined poet-character: The image suggests small brightness and watchfulness. Reader: Is the emotion certain? Character: It remains the observer’s impression.\n\n**Scene 3, writing:** Writer: My sentence only says a bird flew. Partner: What distinguished the movement? Writer: It seemed smooth and quiet. Partner: Choose a comparison that lets readers imagine those qualities.\n\nUse the museum biography for factual life details. Do not present these fictional exchanges as something the poet actually said.\n\n**Source:** textbook printed page 39.\n\n## Writing Skills\n\n### Writing Skills question A\n\nWrite an objective summary of actions, imagery and changing tone.\n\nIn Emily Dickinson’s poem, a speaker quietly watches a bird feeding and moving along a walk. The bird eats a worm, drinks dew and moves aside for a beetle. Its quick eyes suggest alertness, while the description of its head introduces softness. The speaker offers a crumb, but the bird spreads its feathers and flies away. Images of rowing and butterflies make its departure seem smooth and almost silent. The poem moves from ordinary feeding and the violence of survival towards caution and graceful movement. Through close observation, it presents both the delicacy and independence of a wild creature and the distance between human attention and the natural world.\n\n**Source:** textbook printed page 40.\n\n### Writing Skills question B\n\nCritique the view that nature is both beautiful and threatening.\n\nDickinson presents nature as both beautiful and potentially threatening, but she does not reduce it to either quality. The opening feeding scene establishes the bird as a living creature with its own needs. Its attack on the worm is direct and physical. From the worm’s perspective, the scene is destructive; from the bird’s perspective, it is ordinary survival. Calling the worm a fellow also encourages the reader to notice the smaller creature rather than treating it as an insignificant object.\n\nThe later imagery introduces a different response. Dew and the movement past the beetle give the scene a small, delicate scale. The comparison of the bird’s eyes to frightened beads suggests both visual brightness and watchfulness. The speaker’s qualification that this is an impression reminds us that an observer cannot know an animal’s thoughts with certainty. The description of the head through the texture of velvet further softens the image without cancelling the earlier violence.\n\nThe closing comparisons develop the beauty of flight. Wings are associated with rowing, yet the movement seems gentler than oars passing through water. The butterfly image extends the sense of lightness and quiet. These effects support an interpretation of the bird as independent and difficult for a human observer to possess or control.\n\nHowever, the bird’s departure does not prove that it has deliberately rejected every form of human kindness. The poem records a sequence of actions and leaves motives open to interpretation. Its strength lies in holding different responses together: admiration, uneasiness, tenderness and respect. The threatening elements make the beauty less sentimental, while the graceful ending prevents predation from becoming the poem’s only meaning.\n\n**Source:** textbook printed pages 40, 41.\n\n## Textbook exercise MCQs\n\nThese are separate from the independent practice bank. Source ambiguities are explained rather than silently assigned an unsupported key.\n\n### Textbook MCQ Reading B1\n\nIdentify the first feeding action.\n\n**Answer / source note:** b: biting an angleworm in half. The opening directly narrates this action.\n\n**Source:** textbook printed page 30.\n\n### Textbook MCQ Reading B2\n\nIdentify the eye comparison.\n\n**Answer / source note:** c: frightened beads. The eyes/beads simile is qualified by the speaker’s impression.\n\n**Source:** textbook printed page 30.\n\n### Textbook MCQ Reading B3\n\nState the action after the offered crumb.\n\n**Answer / source note:** b: flying away. Departure follows the offer; the poem does not say the crumb is eaten.\n\n**Source:** textbook printed page 30.\n\n### Textbook MCQ Reading B4\n\nChoose the flight comparison.\n\n**Answer / source note:** c: oars dividing the ocean. The rowing image makes the movement fluid.\n\n**Source:** textbook printed page 30.\n\n### Textbook MCQ Reading B5\n\nSelect the most suitable overall tone.\n\n**Answer / source note:** c: calm and reflective, with qualifications. This is the best broad option, but feeding and frightened eyes also create harsher or cautious moments.\n\n**Source:** textbook printed page 30.\n\n### Textbook MCQ Grammar E1\n\nIdentify figurative language among the choices.\n\n**Answer / source note:** Review required: multiple defensible options. Option c contains the rowing comparison and d the velvet metaphor. The question needs a narrower criterion for a single correct choice.\n\n**Source:** textbook printed page 35.\n\n### Textbook MCQ Grammar E2\n\nClassify the velvet description.\n\n**Answer / source note:** d: metaphor. The fabric’s texture is applied without like or as. It is tactile imagery too, not automatically a uniquely human quality.\n\n**Source:** textbook printed page 35.\n\n### Textbook MCQ Grammar E3\n\nClassify the direct worm-killing description.\n\n**Answer / source note:** Review required: no suitable listed option. It is direct feeding action and visual imagery. The oxymoron, simile, euphemism and hyperbole choices supply no supported answer; the earlier discussion itself says it is not euphemism.\n\n**Source:** textbook printed page 35.\n\n### Textbook MCQ Grammar E4\n\nIdentify an oxymoron among the choices.\n\n**Answer / source note:** Review required: no clear oxymoron supplied. The eyes/beads and grass/comb options are comparisons, not contradictory pairs. The grass/comb line is not part of this poem. No scoring letter is invented.\n\n**Source:** textbook printed page 35.\n\n### Textbook MCQ Grammar E5\n\nClassify the eyes comparison using like.\n\n**Answer / source note:** d: simile. Like explicitly connects the eyes with frightened beads.\n\n**Source:** textbook printed page 35.\n\n### Textbook MCQ Grammar E6\n\nClassify the worm-feeding imagery.\n\n**Answer / source note:** a: visual imagery. Readers can picture the action.\n\n**Source:** textbook printed page 35.\n\n### Textbook MCQ Grammar E7\n\nChoose the intended device in the butterfly comparison.\n\n**Answer / source note:** b: simile. The comparison using as is the intended choice and contributes to the extended flight image.\n\n**Source:** textbook printed page 35.\n\n### Textbook MCQ Grammar E8\n\nClassify the hopping imagery.\n\n**Answer / source note:** d: visual imagery. The words describe visible direction and movement.\n\n**Source:** textbook printed page 35.\n\n### Textbook MCQ Grammar F1\n\nChoose a compound preposition under this unit’s convention.\n\n**Answer / source note:** c: into. The book groups into with single-word compound prepositions.\n\n**Source:** textbook printed page 36.\n\n### Textbook MCQ Grammar F2\n\nChoose the sentence using the listed category.\n\n**Answer / source note:** c: the child jumped onto the bed. Onto expresses movement to a surface in the unit’s category.\n\n**Source:** textbook printed page 36.\n\n### Textbook MCQ Grammar F3\n\nExplain within in a deadline.\n\n**Answer / source note:** d: inside a time limit. Within two days means no later than the end of that period.\n\n**Source:** textbook printed page 36.\n\n### Textbook MCQ Grammar F4\n\nIdentify the sentence with two compound prepositions.\n\n**Answer / source note:** a: into the house and beside her brother. The relevant prepositions are into and beside.\n\n**Source:** textbook printed page 36.\n\n### Textbook MCQ Grammar F5\n\nChoose the word not classified as compound here.\n\n**Answer / source note:** c: during. The book lists without, beside and into in its category. Terminology differs among grammars.\n\n**Source:** textbook printed page 36.\n\n## Sources and syllabus\n\n[Supplied English textbook](https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20English%20New%20Syllabus%20Punjab%20Board%20Full%20Book%20PDF.pdf), printed pages 25-41. User-supplied PECTAA ALP notification dated 6 November 2026, Annual Examination 2027; PDF page 12. Original RayTech study answers; these are not official board marking schemes.\n\n**Source correction:** the Unit 3 title page prints Emily Dickenson and 1836, while its background page uses Emily Dickinson and 1830. These notes use the correct spelling and birth year, 1830. [Emily Dickinson Museum: childhood and birth record](https://www.emilydickinsonmuseum.org/emily-dickinson/biography/emily-dickinson-her-childhood-and-youth-1830-1855/).\n",
       "fileSize": "235 KB"
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-notes",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "chapterTitle": "Introduction to Statistics",
+      "title": "11th Class Statistics Ch 1: Introduction to Statistics Notes",
+      "description": "Statistics helps us collect, organise and interpret data when outcomes vary. Learn how a sample differs from a population, how to classify variables, and how summation and product notation work. Separate descriptive summaries from population inferences, then practise every Chapter 1 exercise group with explanations of source-key errors.",
+      "resourceKind": "notes",
+      "pdfUrl": "/documents/related-studies-2027/related-bise2027-statistics-ch1-notes.pdf",
+      "downloadCount": 0,
+      "lastUpdated": "2026-12-04",
+      "content": "## Choose your study section\n\n[Chapter notes](/classes/11th-class/statistics/notes/related-bise2027-statistics-ch1-notes/) | [Solved textbook exercises](/classes/11th-class/statistics/notes/related-bise2027-statistics-ch1-exercises/) | [Independent MCQ practice](/classes/11th-class/statistics/mcqs/?chapter=1) | [Past papers](/classes/11th-class/statistics/past-papers/)\n\n## Syllabus selection\n\nBook-edition coverage: supplied Punjab Grade 11 Statistics textbook, Chapter 1, printed pages 1-14. Its answer key is on printed page 250. No Statistics deletion schedule appears in the supplied ALP notification, so no topics or exercise questions have been removed on that basis. These are original study explanations, not a board marking scheme or certification of the 2027 examination selection.\n\n## Quick summary\n\nStatistics helps us collect, organise and interpret data when outcomes vary. A population is the full group of interest; a sample is the part studied. Measurements and categories become data. Descriptive statistics summarises those observations, while inferential statistics uses a suitable model and sample to draw qualified conclusions about the population.\n\n## What does statistics mean?\n\nAs a subject, statistics studies how to design investigations, collect data, organise and summarise observations, analyse patterns and draw conclusions under uncertainty. A single number without context seldom answers a statistical question. We need to know what was measured, which people or objects were included and how the observations were obtained.\n\nThe textbook discusses four uses of the word: the scientific discipline; collections of numerical facts such as admission statistics; an informal or symbolic use concerning an individual counted in a larger record; and the plural of statistic, a quantity calculated from sample observations. These are uses of a word, not four stages of an investigation. Data can also be categorical, so do not interpret the historical emphasis on numerical facts as excluding categories.\n\n## Population, sample, parameter and statistic\n\nSuppose a college has many students and we survey 500 of them. Among the respondents, 300 are female and 200 are male. The college's entire student body is the population, and the 500 selected students form the sample. The sample female proportion is 300/500 = 0.60, or 60%. This does not automatically prove that exactly 60% of all college students are female.\n\n| Term | Meaning | College example |\n| --- | --- | --- |\n| Population | Entire group to which the question refers | All students in the college |\n| Sample | Selected subset observed for the study | The 500 surveyed students |\n| Parameter | Numerical characteristic of the population | Female proportion among all college students |\n| Statistic | Numerical quantity calculated from the sample | Sample female proportion, 0.60 |\n| Sampling variability | Results can differ between samples | Another 500 students may give a different proportion |\n\nA parameter is fixed for a specified population at a specified time, though it may be unknown. A statistic varies across possible samples; once one particular sample is observed, its calculated value is a number. A large sample is not automatically representative. Who was included and how they were selected matter.\n\n**Easy idea:** population poora group hai, sample us group ka woh hissa hai jis se hum data lete hain. Sample ka result poori population par lagane se pehle selection aur uncertainty dekhni hoti hai.\n\n## Ratio, proportion and percentage\n\nA ratio compares two quantities. In the example, the male-to-female ratio is 200:300 = 2:3. A proportion compares a part with its total: 200/500 = 0.40 for males. For non-negative counts and a positive total, a proportion lies from 0 to 1 inclusive. Multiply by 100 for a percentage: 0.40 becomes 40%. A general ratio need not be at most 1: the female-to-male ratio is 300/200 = 1.5.\n\n## Experiments and sample surveys\n\nIn an experiment, investigators allocate treatments to experimental units, for example different fertiliser amounts to plots. The allocation method matters: a biased assignment can give misleading comparisons. In a sample survey, the investigator selects units and records responses without assigning experimental treatments. A sampling frame is the list or operational record used to select those units.\n\nRandom allocation of treatments and random selection of units answer different design questions. Neither should be assumed simply because the word sample appears. The textbook introduces statistical models as mathematical descriptions of a process and its variation. A model is an assumption-based representation, not a guarantee that the real world follows it exactly.\n\n## Constants, variables and types of data\n\nA constant has one fixed value in the context being considered. A variable can take different values across individuals or observations. Repetition of a value does not turn a variable into a constant: several students can have the same height while other heights remain possible.\n\n| Type | What is recorded? | Example | Common trap |\n| --- | --- | --- | --- |\n| Quantitative, discrete | Counts or separated numerical values | Number of students in a class | A count cannot take a fractional person |\n| Quantitative, continuous | Measurements on a continuum | Height, mass, temperature | Rounding a reading does not change the underlying quantity into a count |\n| Qualitative, nominal | Unordered categories | Crop type, soap brand | Numeric category codes do not make this quantitative |\n| Qualitative, ordinal | Ordered categories | Low, medium or high satisfaction | Category order does not guarantee equal numerical gaps |\n\nThe book calls qualitative variables categorical. It also distinguishes quantities set in advance, such as a chosen fertiliser dose, from random outcomes whose values are not known exactly before observation. A random variable is not a human mistake; it represents uncertain numerical outcomes.\n\n## Order statistics and a simple observation model\n\nArrange observations from smallest to largest to obtain order statistics. For 8, 3, 8 and 5, the ordered observations are 3, 5, 8, 8. The first order statistic is the minimum and the fourth is the maximum. Repeated values are retained. Descending order lists them from largest to smallest instead.\n\nThe chapter's additive model is Y_i = μ + ε_i, so ε_i = Y_i − μ. Here Y_i is observation i, μ is a common population mean in the simple model, and ε_i is a random deviation. Under the zero-mean error assumption, E(ε_i) = 0. This does not force every finite observed set of errors about the population mean to sum to exactly zero.\n\nFor example, observations 9 and 12 around a population mean of 10 have deviations −1 and 2, which sum to 1. In contrast, deviations from their own sample mean 10.5 are −1.5 and 1.5 and do sum to zero. Keep this distinction when answering the book's simplified fill-in-the-blank statement about random errors.\n\n## Summation, product and factorial notation\n\nThe capital Greek letter Σ means add. In Σ from i = 2 to 5 of Y_i, start at index 2 and finish at index 5: Y₂ + Y₃ + Y₄ + Y₅. There are 5 − 2 + 1 = 4 terms. The index is a label; it is not an extra factor multiplied by the term.\n\nThe product symbol Π means multiply: Π from i = 1 to 3 of Y_i = Y₁Y₂Y₃. If the term is squared, square each term before multiplying: Π from i = 1 to 3 of Y_i² = Y₁²Y₂²Y₃². A constant added inside each summand is repeated at every index.\n\n**Worked example:** for Y₁ = 2, Y₂ = 3 and Y₃ = 5, the sum is 10, the product is 30, the sum of squares is 4 + 9 + 25 = 38, and the square of the sum is 100. Therefore ΣY_i² and (ΣY_i)² are different expressions.\n\nFor a positive integer n, n! means 1 × 2 × ... × n. Thus 4! = 24, 1! = 1 and 0! is defined as 1. Do not confuse the product symbol Π with the constant π used in circle formulas.\n\n## Descriptive and inferential statistics\n\nDescriptive statistics organises, summarises and presents the data actually observed, using tables, graphs and numerical summaries. Inferential statistics goes further, using sample information and assumptions to estimate or assess a population characteristic. Describing a sample average is descriptive; estimating a population average from that sample is inferential.\n\nThe main stages of a statistical problem are:\n\n1. Define the population and the question clearly.\n2. Plan the experiment or sampling procedure.\n3. Collect, check, organise and analyse the observations.\n4. Select a suitable model and make appropriately qualified population statements.\n\nInferences have uncertainty. An association in observational data alone does not establish a cause-and-effect relationship. Statistical software can calculate results quickly, but a poor design or unsuitable model still produces an unreliable conclusion.\n\n## Why is statistics useful?\n\nIn social science it supports comparisons and study of relationships. In economics it helps analyse data and plan forecasts. In plant science it supports experimental design, crop comparisons and assessment of variation. In physical science it helps compare measurements and investigate models. In medical research it supports study design and analysis of treatment evidence. These are applications of statistical reasoning, not promises that a forecast or treatment conclusion will always be correct.\n\n## Primary and secondary data\n\nPrimary data are collected first-hand for the current investigation. Secondary data were collected earlier by someone else or for another purpose and are reused. The same dataset can be primary to its original collector and secondary to a later researcher.\n\nThe supplied edition describes primary data as newly collected and untreated, and secondary data as already collected and processed. For clear understanding, distinguish origin from formatting: first-hand observations do not stop being primary to their collector when sorted, and an old raw dataset can be secondary to a new user. Primary/secondary and grouped/ungrouped are different classifications.\n\n| Collection method | Benefit | Limitation to check |\n| --- | --- | --- |\n| Personal investigation | Direct observation and control over collection | Time and scale |\n| Trained investigators | Many respondents can be contacted | Training, consistency and cost |\n| Posted or online questionnaire | Convenient collection across locations | Non-response and misunderstanding |\n| Local representatives | Quick local estimates | Inconsistent definitions and rough estimates |\n| Telephone contact | Rapid follow-up | Coverage, response bias and accuracy of replies |\n| Internet collection | Efficient electronic forms | Access gaps, duplicates, privacy and selection bias |\n\nSecondary sources include government statistical publications, local-government records, financial institutions, teaching and research organisations, journals, newspapers and online databases. Check the original collector, date, definitions, coverage and method. Being online does not by itself make a dataset reliable.\n\n## Revision checklist\n\n- Identify the target population before naming its sample.\n- Match parameter with population and statistic with sample.\n- Distinguish a general ratio from a part-to-whole proportion.\n- Classify measured quantities, counts and categories separately.\n- Expand every Σ or Π using its own limits.\n- Explain assumptions before generalising sample results.\n- Use the Chapter 1 exercise explanations when a printed answer key conflicts with the definitions.\n\n\n## Sources and syllabus\n\n[Supplied Statistics textbook](https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Statistics%20Punjab%20Board%20Full%20Book%20PDF.pdf), printed pages 1-14. The supplied ALP notification does not contain a Statistics deletion schedule. This chapter follows the supplied textbook edition; no claim of verified Annual Examination 2027 inclusion or deletion is made. Original RayTech study answers; these are not official board marking schemes.",
+      "fileSize": "131 KB"
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-exercises",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "chapterTitle": "Introduction to Statistics",
+      "title": "11th Class Statistics Ch 1: Solved Textbook Exercises",
+      "description": "Work through Introduction to Statistics using separately numbered textbook exercise solutions. Follow the supplied Punjab Grade 11 Statistics textbook selection, read each method and check numerical results. Exercise answers and source issues are kept separate from independent multiple-choice practice.",
+      "resourceKind": "exercises",
+      "pdfUrl": "/documents/related-studies-2027/related-bise2027-statistics-ch1-exercises.pdf",
+      "downloadCount": 0,
+      "lastUpdated": "2026-12-04",
+      "content": "## How to use these exercise solutions\n\nAttempt each textbook question before reading its solution. Exercise and question numbers are preserved, while prompts are concise study adaptations. Short answers, constructed responses, long answers and numericals are separate from the independent MCQ bank. The original textbook remains the reference for exact wording.\n\n## Choose your study section\n\n[Chapter notes](/classes/11th-class/statistics/notes/related-bise2027-statistics-ch1-notes/) | [Solved textbook exercises](/classes/11th-class/statistics/notes/related-bise2027-statistics-ch1-exercises/) | [Independent MCQ practice](/classes/11th-class/statistics/mcqs/?chapter=1) | [Past papers](/classes/11th-class/statistics/past-papers/)\n\n## Syllabus selection\n\nBook-edition coverage: supplied Punjab Grade 11 Statistics textbook, Chapter 1, printed pages 1-14. Its answer key is on printed page 250. No Statistics deletion schedule appears in the supplied ALP notification, so no topics or exercise questions have been removed on that basis. These are original study explanations, not a board marking scheme or certification of the 2027 examination selection.\n\n## Exercise 1\n\n### Exercise 1 question 1.1\n\nExplain the subject and the different uses of the word statistics.\n\nStatistics is the study of designing investigations and learning from variable data under uncertainty. It includes collection, organisation, summaries, analysis and interpretation. In this chapter the word has four uses: a scientific discipline; numerical facts or records; an informal symbolic use about a person counted in a wider record; and the plural of a statistic calculated from a sample. Give a small example for each, such as the discipline taught in class, college admission figures, an accident record and sample averages.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.2(i)\n\nDistinguish population and sample.\n\nA population is the entire group about which the question is asked. A sample is the selected part observed. If a college surveys 500 students, all college students form the population and those 500 form the sample. Specify the group and study period. A sample supports useful generalisation only when its selection and limitations are considered.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.2(ii)\n\nDistinguish parameter and statistic.\n\nA parameter describes a population, for example the proportion among all college students. A statistic is calculated from sample observations, such as 300/500 = 0.60. The population parameter is fixed for the defined population but may be unknown; a statistic can vary from one possible sample to another.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.3\n\nDistinguish qualitative and quantitative variables.\n\nA qualitative variable records categories, such as crop type or soap brand. A quantitative variable records meaningful numerical amounts, such as height or number of students. Quantitative variables may be continuous measurements or discrete counts. A numeric label for a category is still a label, so coding crops as 1, 2 and 3 does not make crop type a measured quantity.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(i)(a-d)\n\nWrite the four displayed sums using Σ notation.\n\n| Part | Summation form | Index check |\n| --- | --- | --- |\n| (a) | Σ from i = 3 to 15 of Y_i | 13 terms, starting with Y₃ |\n| (b) | Σ from i = 1 to 4 of Y_i² | Square each of four terms |\n| (c) | Σ from i = 1 to 3 of (Y_i − μ)² | Three squared deviations |\n| (d) | Σ from i = 20 to 30 of bY_i, or bΣ from i = 20 to 30 of Y_i | Eleven terms; b is constant |\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(a)\n\nExpand the sum of Y_i from i = 1 to 5.\n\nY₁ + Y₂ + Y₃ + Y₄ + Y₅. Both endpoints are included.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(b)\n\nExpand the sum of (Y_i − μ) from i = 5 to 8.\n\n(Y₅ − μ) + (Y₆ − μ) + (Y₇ − μ) + (Y₈ − μ) = Y₅ + Y₆ + Y₇ + Y₈ − 4μ. The subtraction of μ occurs four times.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(c)\n\nExpand the sum of Y_i² from i = 1 to 3.\n\nY₁² + Y₂² + Y₃². This is a sum of squares, not (Y₁ + Y₂ + Y₃)².\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(d)\n\nExpand the sum of (Y_i − 9) from i = 2 to 4.\n\n(Y₂ − 9) + (Y₃ − 9) + (Y₄ − 9) = Y₂ + Y₃ + Y₄ − 27. There are three indexed terms.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(e)\n\nExpand the product of Y_i from i = 1 to 3.\n\nY₁ × Y₂ × Y₃. The printed product symbol means multiply, rather than add.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(f)\n\nExpand the product of (aY_i)² from i = 3 to 6.\n\n(aY₃)²(aY₄)²(aY₅)²(aY₆)² = a⁸Y₃²Y₄²Y₅²Y₆². Four squared factors contribute a² each, giving a⁸.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(g)\n\nExpand the product of (X_i − Y_i) from i = 2 to 4.\n\n(X₂ − Y₂)(X₃ − Y₃)(X₄ − Y₄). Keep the difference paired at the same index; it is not the difference between two separate products.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.5(i-vi)\n\nClassify the six variables in the exercise.\n\n| Part | Variable | Classification |\n| --- | --- | --- |\n| (i) | Sex category recorded for an insect | Categorical, nominal |\n| (ii) | Plant weight | Quantitative, continuous |\n| (iii) | Major crop type in Pakistan | Categorical, nominal |\n| (iv) | Satisfaction level | Categorical, ordinal when levels are ordered |\n| (v) | Teaching standard rated poor, average or good | Categorical, ordinal under this rating interpretation |\n| (vi) | Fahrenheit temperature | Quantitative, continuous |\n\nFor (v), the question names a broad concept rather than a measurement scale. The stated answer assumes categories; a separately defined numerical score would require its own classification.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.6\n\nExplain the main aspects of a statistical problem.\n\nFirst define the target population and the question, such as estimating a college-wide proportion. Next plan how to obtain observations, using a suitable sampling procedure or experimental design. Then collect, check, organise and analyse the data. Finally use a model appropriate to the design and data to draw qualified statements about the population. Explain assumptions and uncertainty; a convenient sample alone does not justify a precise claim about everyone.\n\n**Source:** textbook printed pages 9, 10, 13.\n\n### Exercise 1 question 1.7\n\nDistinguish descriptive and inferential statistics.\n\nDescriptive statistics organises and summarises the observations available, for example reporting that 300 of 500 sampled students belong to a recorded category. Inferential statistics uses sample results and a suitable model to estimate or assess population characteristics. The sample proportion 0.60 is a descriptive result; using it to estimate the unknown college-wide proportion is an inference with uncertainty.\n\n**Source:** textbook printed pages 9, 13.\n\n### Exercise 1 question 1.8\n\nDistinguish primary and secondary data and describe their sources.\n\nPrimary data are collected first-hand for the study, through personal observation, trained investigators, questionnaires, local contacts, telephone interviews or internet forms. Secondary data are reused from existing government publications, local-government records, financial institutions, research organisations, journals, newspapers or online databases. Choose sources according to relevance, definitions, date and collection quality. The textbook links primary data with raw observations and secondary data with processing; origin and processing are distinct, so sorting does not turn a researcher's own primary data into secondary data. A telephone or web response is not automatically accurate.\n\n**Source:** textbook printed pages 11, 12, 13.\n\n### Exercise 1 question 1.9(i-x)\n\nComplete all ten blanks and explain the random-error qualification.\n\n| Part | Answer | Explanation |\n| --- | --- | --- |\n| (i) | Population | The sample is used to learn about the target population |\n| (ii) | Less | The complete sentence is less than or equal to one |\n| (iii) | Parameter | Calculated for the population |\n| (iv) | Statistic | Calculated from the sample |\n| (v) | Constant | Fixed in the stated context |\n| (vi) | Zero, as the printed key states | A simplified statement requiring the qualification below |\n| (vii) | Random | Its outcome is uncertain before observation |\n| (viii) | Quantitative | Numerical measurement or count |\n| (ix) | Inferential statistics | Population conclusions based on sample information |\n| (x) | Primary data | First-hand collection for the study |\n\n**Important distinction for (vi):** printed page 250 supplies zero. Zero-mean random errors have expected sum zero, but an observed finite set about a population mean need not sum to exactly zero. Deviations from the same dataset's arithmetic mean do sum to zero. For observations 9 and 12 about population mean 10 the sum is 1, while deviations about sample mean 10.5 sum to zero.\n\n**Source:** textbook printed pages 14, 250.\n\n### Exercise 1 question 1.10(i-x)\n\nAssess all ten True/False statements and compare with the printed key.\n\n| Part | Reasoned answer | Reason and source-key note |\n| --- | --- | --- |\n| (i) | True | A numerical population characteristic is a parameter; printed key T agrees |\n| (ii) | False | Statistical reasoning concerns collections and variation, not an isolated fact; printed key T conflicts with this chapter context |\n| (iii) | True, for comparable statistical facts | Related records can be placed in relation for meaningful comparison; printed key F is inconsistent with the intended statement |\n| (iv) | False | Primary/secondary describes origin, while grouped/ungrouped describes organisation; printed key F agrees |\n| (v) | True | A collection of observations is data; printed key F conflicts with the definition |\n| (vi) | True if repeated observations are meant | Different individuals can share the same observed value; a quantity with only one possible value in context is a constant. Printed key T agrees with the repetition reading |\n| (vii) | True for the chapter's isolated-value or counting interpretation | An ordinary bounded count has finitely many possible values; printed key F conflicts with that intended definition. Advanced probability uses a broader countable-support definition, so do not generalise the finite claim to every discrete distribution |\n| (viii) | True | Heights are quantitative continuous measurements; printed key F conflicts with the chapter's own height example |\n| (ix) | True in this textbook | The introduction explains four uses of the word; printed key T agrees |\n| (x) | True in the intended subset sense | A sample is a selected part of the population; printed key T agrees. Smallness alone does not ensure representativeness |\n\nThese explanations preserve the printed numbering and identify discrepancies instead of silently treating every printed letter as correct. Parts (iii), (vi) and (vii) require the stated interpretation; they are not used as ambiguous scored quiz questions.\n\n**Source:** textbook printed pages 2, 7, 8, 14, 250.\n\n## Sources and syllabus\n\n[Supplied Statistics textbook](https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Statistics%20Punjab%20Board%20Full%20Book%20PDF.pdf), printed pages 1-14. The supplied ALP notification does not contain a Statistics deletion schedule. This chapter follows the supplied textbook edition; no claim of verified Annual Examination 2027 inclusion or deletion is made. Original RayTech study answers; these are not official board marking schemes.\n",
+      "fileSize": "155 KB"
     }
   ],
   "mcqs": [
@@ -5484,6 +5530,516 @@
       ],
       "correctIndex": 2,
       "explanation": "Explain how details support a claim and consider reasonable qualifications. Source scope: Punjab BISE ALP 2027; supplied textbook chapter 3."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-1",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "A survey observes 200 pupils to study all pupils in a school. What is the population?",
+      "options": [
+        "Only the 200 observed pupils",
+        "All pupils in that school",
+        "Only pupils who answered yes",
+        "The survey questionnaire"
+      ],
+      "correctIndex": 1,
+      "explanation": "The population is the full group about which the study asks a question. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-2",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "Which term describes the 200 selected pupils actually observed?",
+      "options": [
+        "Parameter",
+        "Population mean",
+        "Treatment",
+        "Sample"
+      ],
+      "correctIndex": 3,
+      "explanation": "A sample is the selected subset from the target population. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-3",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "A numerical characteristic of the whole specified population is a:",
+      "options": [
+        "Parameter",
+        "Sample",
+        "Statistic",
+        "Questionnaire"
+      ],
+      "correctIndex": 0,
+      "explanation": "A parameter describes the population, while a statistic is computed from a sample. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-4",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "The average height calculated from a selected sample is a:",
+      "options": [
+        "Population",
+        "Statistic",
+        "Sampling frame",
+        "Constant of nature"
+      ],
+      "correctIndex": 1,
+      "explanation": "The calculation uses sample observations, so it is a statistic. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-5",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "Why might two samples from the same population give different proportions?",
+      "options": [
+        "Every parameter must change",
+        "Sampling variability",
+        "Every sample is a census",
+        "Proportions cannot be compared"
+      ],
+      "correctIndex": 1,
+      "explanation": "Different selected units can give different sample results even with the same population. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-6",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "A group has 12 boys and 18 girls. What is the boys-to-girls ratio in simplest form?",
+      "options": [
+        "3:2",
+        "2:5",
+        "2:3",
+        "5:2"
+      ],
+      "correctIndex": 2,
+      "explanation": "The comparison is 12:18; divide both entries by six. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-7",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "A group contains 12 boys out of 30 pupils. What proportion are boys?",
+      "options": [
+        "0.4",
+        "0.6",
+        "2.5",
+        "40"
+      ],
+      "correctIndex": 0,
+      "explanation": "Part divided by total gives 12/30 = 0.4; forty is the percentage number instead. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-8",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "A proportion of 0.35 corresponds to what percentage?",
+      "options": [
+        "0.35%",
+        "3.5%",
+        "35%",
+        "350%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Multiply a proportion by 100 to express its percentage. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-9",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "Which interval contains a part-to-whole proportion for non-negative counts and a positive total?",
+      "options": [
+        "Only numbers greater than 1",
+        "Only negative values",
+        "0 to 1 inclusive",
+        "Only the value 100"
+      ],
+      "correctIndex": 2,
+      "explanation": "The part cannot be negative or exceed the total, so the proportion lies between zero and one. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-10",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "Which study assigns different fertiliser treatments to plots?",
+      "options": [
+        "A sample survey without treatments",
+        "A published census table",
+        "An order statistic",
+        "An experiment"
+      ],
+      "correctIndex": 3,
+      "explanation": "Treatment allocation is a distinguishing feature of an experiment. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-11",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "What is a sampling frame used for?",
+      "options": [
+        "Multiplying observations",
+        "Defining factorials",
+        "Guaranteeing a response from everyone",
+        "Selecting units from a defined list or record"
+      ],
+      "correctIndex": 3,
+      "explanation": "A frame provides the operational list or record from which study units are selected. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-12",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "Which variable is categorical?",
+      "options": [
+        "Plant mass in grams",
+        "Height in centimetres",
+        "Type of crop",
+        "Number of leaves"
+      ],
+      "correctIndex": 2,
+      "explanation": "Crop type records a category rather than a numerical amount. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-13",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "Which variable is an ordinary discrete count?",
+      "options": [
+        "Number of pupils in a classroom",
+        "A pupil's height",
+        "Air temperature",
+        "Mass of a grain"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pupils are counted in separated whole-number values. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-14",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "Which underlying quantity is continuous?",
+      "options": [
+        "Plant height",
+        "Number of books",
+        "Number of pupils",
+        "Number of survey replies"
+      ],
+      "correctIndex": 0,
+      "explanation": "Height is a measurement that can vary continuously, even if readings are rounded. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-15",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "Low, medium and high satisfaction are normally what type of data?",
+      "options": [
+        "Continuous measurements in metres",
+        "A count of people",
+        "Ordered categories",
+        "Unordered physical constants"
+      ],
+      "correctIndex": 2,
+      "explanation": "The labels have an order but do not establish equal numerical distances. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-16",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "A school codes crop categories as 1, 2 and 3. The crop variable remains:",
+      "options": [
+        "A continuous height",
+        "A population mean",
+        "Categorical",
+        "A measured mass"
+      ],
+      "correctIndex": 2,
+      "explanation": "Numeric labels identify categories; they do not create quantitative measurements. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-17",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "Arrange 8, 3, 8 and 5 in ascending order.",
+      "options": [
+        "8, 8, 5, 3",
+        "3, 8, 5, 8",
+        "3, 5, 8",
+        "3, 5, 8, 8"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ascending order runs from smallest to largest and keeps repeated observations. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-18",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "For ordered observations 3, 5, 8 and 8, what is the minimum order statistic?",
+      "options": [
+        "5",
+        "8",
+        "24",
+        "3"
+      ],
+      "correctIndex": 3,
+      "explanation": "The first value in ascending order is the minimum. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-19",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "In Y_i = μ + ε_i, what is ε_i?",
+      "options": [
+        "Y_i + μ",
+        "μ − Y_i²",
+        "Y_i − μ",
+        "Y_iμ"
+      ],
+      "correctIndex": 2,
+      "explanation": "Subtract the common mean from both sides to obtain the deviation. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-20",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "Expand the sum of Y_i from i = 2 to 4.",
+      "options": [
+        "Y₁ + Y₂ + Y₃ + Y₄",
+        "Y₂ + Y₃ + Y₄",
+        "Y₂Y₃Y₄",
+        "Y₂ + Y₄"
+      ],
+      "correctIndex": 1,
+      "explanation": "The summation includes each integer index from two through four. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-21",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "How many terms are in a sum indexed from i = 3 to 15 inclusive?",
+      "options": [
+        "12",
+        "13",
+        "15",
+        "18"
+      ],
+      "correctIndex": 1,
+      "explanation": "Count both endpoints: 15 − 3 + 1 = 13. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-22",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "Expand the product of Y_i from i = 1 to 3.",
+      "options": [
+        "Y₁ + Y₂ + Y₃",
+        "3Y₁",
+        "Y₁Y₃",
+        "Y₁Y₂Y₃"
+      ],
+      "correctIndex": 3,
+      "explanation": "The product symbol instructs multiplication of all indexed factors. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-23",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "For Y₁ = 2, Y₂ = 3 and Y₃ = 5, what is the sum of squares?",
+      "options": [
+        "38",
+        "100",
+        "30",
+        "10"
+      ],
+      "correctIndex": 0,
+      "explanation": "Square before adding: 4 + 9 + 25 = 38. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-24",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "For Y₁ = 2, Y₂ = 3 and Y₃ = 5, what is their product?",
+      "options": [
+        "10",
+        "38",
+        "30",
+        "100"
+      ],
+      "correctIndex": 2,
+      "explanation": "Multiply the observations: 2 × 3 × 5 = 30. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-25",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "What is 4 factorial?",
+      "options": [
+        "24",
+        "4",
+        "16",
+        "0"
+      ],
+      "correctIndex": 0,
+      "explanation": "The factorial is 4 × 3 × 2 × 1 = 24. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-26",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "What is the defined value of 0 factorial?",
+      "options": [
+        "1",
+        "0",
+        "Undefined",
+        "10"
+      ],
+      "correctIndex": 0,
+      "explanation": "The standard factorial convention sets 0! equal to one. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-27",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "Reporting the average of the students actually surveyed is an example of:",
+      "options": [
+        "A guaranteed population conclusion",
+        "Treatment allocation",
+        "A sampling frame",
+        "Descriptive statistics"
+      ],
+      "correctIndex": 3,
+      "explanation": "It summarises the observations available without itself making a population inference. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-28",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "Estimating a population proportion from a sample uses:",
+      "options": [
+        "Only alphabetical sorting",
+        "Factorial notation",
+        "Inferential statistics",
+        "A product expansion"
+      ],
+      "correctIndex": 2,
+      "explanation": "Inference uses sample information and assumptions to say something about a population. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-29",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "A researcher collects measurements first-hand for the current study. These are:",
+      "options": [
+        "Primary data",
+        "Automatically secondary data",
+        "Only grouped data",
+        "Always error-free data"
+      ],
+      "correctIndex": 0,
+      "explanation": "Primary describes first-hand origin, not a guarantee of accuracy or a particular table format. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-practice-30",
+      "classSlug": "11th-class",
+      "subjectSlug": "statistics",
+      "chapterNumber": 1,
+      "topic": "Introduction to Statistics: independent practice",
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "question": "A student reuses a government dataset collected earlier by another organisation. For this student it is:",
+      "options": [
+        "A newly assigned treatment",
+        "A primary personal measurement",
+        "A mathematical constant",
+        "Secondary data"
+      ],
+      "correctIndex": 3,
+      "explanation": "The student is reusing existing observations rather than collecting them first-hand. Source scope: supplied Punjab Grade 11 Statistics textbook; supplied textbook chapter 1."
     }
   ],
   "papers": [
@@ -5758,6 +6314,28 @@
       "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
     },
     {
+      "key": "related-bise2027-statistics-ch1-notes",
+      "title": "11th Class Statistics Ch 1: Introduction to Statistics Notes",
+      "content": "Statistics helps us collect, organise and interpret data when outcomes vary. Learn how a sample differs from a population, how to classify variables, and how summation and product notation work. Separate descriptive summaries from population inferences, then practise every Chapter 1 exercise group with explanations of source-key errors.\n\n## Choose your study section\n\n[Chapter notes](/classes/11th-class/statistics/notes/related-bise2027-statistics-ch1-notes/) | [Solved textbook exercises](/classes/11th-class/statistics/notes/related-bise2027-statistics-ch1-exercises/) | [Independent MCQ practice](/classes/11th-class/statistics/mcqs/?chapter=1) | [Past papers](/classes/11th-class/statistics/past-papers/)\n\n## Syllabus selection\n\nBook-edition coverage: supplied Punjab Grade 11 Statistics textbook, Chapter 1, printed pages 1-14. Its answer key is on printed page 250. No Statistics deletion schedule appears in the supplied ALP notification, so no topics or exercise questions have been removed on that basis. These are original study explanations, not a board marking scheme or certification of the 2027 examination selection.\n\n## Quick summary\n\nStatistics helps us collect, organise and interpret data when outcomes vary. A population is the full group of interest; a sample is the part studied. Measurements and categories become data. Descriptive statistics summarises those observations, while inferential statistics uses a suitable model and sample to draw qualified conclusions about the population.\n\n## What does statistics mean?\n\nAs a subject, statistics studies how to design investigations, collect data, organise and summarise observations, analyse patterns and draw conclusions under uncertainty. A single number without context seldom answers a statistical question. We need to know what was measured, which people or objects were included and how the observations were obtained.\n\nThe textbook discusses four uses of the word: the scientific discipline; collections of numerical facts such as admission statistics; an informal or symbolic use concerning an individual counted in a larger record; and the plural of statistic, a quantity calculated from sample observations. These are uses of a word, not four stages of an investigation. Data can also be categorical, so do not interpret the historical emphasis on numerical facts as excluding categories.\n\n## Population, sample, parameter and statistic\n\nSuppose a college has many students and we survey 500 of them. Among the respondents, 300 are female and 200 are male. The college's entire student body is the population, and the 500 selected students form the sample. The sample female proportion is 300/500 = 0.60, or 60%. This does not automatically prove that exactly 60% of all college students are female.\n\n| Term | Meaning | College example |\n| --- | --- | --- |\n| Population | Entire group to which the question refers | All students in the college |\n| Sample | Selected subset observed for the study | The 500 surveyed students |\n| Parameter | Numerical characteristic of the population | Female proportion among all college students |\n| Statistic | Numerical quantity calculated from the sample | Sample female proportion, 0.60 |\n| Sampling variability | Results can differ between samples | Another 500 students may give a different proportion |\n\nA parameter is fixed for a specified population at a specified time, though it may be unknown. A statistic varies across possible samples; once one particular sample is observed, its calculated value is a number. A large sample is not automatically representative. Who was included and how they were selected matter.\n\n**Easy idea:** population poora group hai, sample us group ka woh hissa hai jis se hum data lete hain. Sample ka result poori population par lagane se pehle selection aur uncertainty dekhni hoti hai.\n\n## Ratio, proportion and percentage\n\nA ratio compares two quantities. In the example, the male-to-female ratio is 200:300 = 2:3. A proportion compares a part with its total: 200/500 = 0.40 for males. For non-negative counts and a positive total, a proportion lies from 0 to 1 inclusive. Multiply by 100 for a percentage: 0.40 becomes 40%. A general ratio need not be at most 1: the female-to-male ratio is 300/200 = 1.5.\n\n## Experiments and sample surveys\n\nIn an experiment, investigators allocate treatments to experimental units, for example different fertiliser amounts to plots. The allocation method matters: a biased assignment can give misleading comparisons. In a sample survey, the investigator selects units and records responses without assigning experimental treatments. A sampling frame is the list or operational record used to select those units.\n\nRandom allocation of treatments and random selection of units answer different design questions. Neither should be assumed simply because the word sample appears. The textbook introduces statistical models as mathematical descriptions of a process and its variation. A model is an assumption-based representation, not a guarantee that the real world follows it exactly.\n\n## Constants, variables and types of data\n\nA constant has one fixed value in the context being considered. A variable can take different values across individuals or observations. Repetition of a value does not turn a variable into a constant: several students can have the same height while other heights remain possible.\n\n| Type | What is recorded? | Example | Common trap |\n| --- | --- | --- | --- |\n| Quantitative, discrete | Counts or separated numerical values | Number of students in a class | A count cannot take a fractional person |\n| Quantitative, continuous | Measurements on a continuum | Height, mass, temperature | Rounding a reading does not change the underlying quantity into a count |\n| Qualitative, nominal | Unordered categories | Crop type, soap brand | Numeric category codes do not make this quantitative |\n| Qualitative, ordinal | Ordered categories | Low, medium or high satisfaction | Category order does not guarantee equal numerical gaps |\n\nThe book calls qualitative variables categorical. It also distinguishes quantities set in advance, such as a chosen fertiliser dose, from random outcomes whose values are not known exactly before observation. A random variable is not a human mistake; it represents uncertain numerical outcomes.\n\n## Order statistics and a simple observation model\n\nArrange observations from smallest to largest to obtain order statistics. For 8, 3, 8 and 5, the ordered observations are 3, 5, 8, 8. The first order statistic is the minimum and the fourth is the maximum. Repeated values are retained. Descending order lists them from largest to smallest instead.\n\nThe chapter's additive model is Y_i = μ + ε_i, so ε_i = Y_i − μ. Here Y_i is observation i, μ is a common population mean in the simple model, and ε_i is a random deviation. Under the zero-mean error assumption, E(ε_i) = 0. This does not force every finite observed set of errors about the population mean to sum to exactly zero.\n\nFor example, observations 9 and 12 around a population mean of 10 have deviations −1 and 2, which sum to 1. In contrast, deviations from their own sample mean 10.5 are −1.5 and 1.5 and do sum to zero. Keep this distinction when answering the book's simplified fill-in-the-blank statement about random errors.\n\n## Summation, product and factorial notation\n\nThe capital Greek letter Σ means add. In Σ from i = 2 to 5 of Y_i, start at index 2 and finish at index 5: Y₂ + Y₃ + Y₄ + Y₅. There are 5 − 2 + 1 = 4 terms. The index is a label; it is not an extra factor multiplied by the term.\n\nThe product symbol Π means multiply: Π from i = 1 to 3 of Y_i = Y₁Y₂Y₃. If the term is squared, square each term before multiplying: Π from i = 1 to 3 of Y_i² = Y₁²Y₂²Y₃². A constant added inside each summand is repeated at every index.\n\n**Worked example:** for Y₁ = 2, Y₂ = 3 and Y₃ = 5, the sum is 10, the product is 30, the sum of squares is 4 + 9 + 25 = 38, and the square of the sum is 100. Therefore ΣY_i² and (ΣY_i)² are different expressions.\n\nFor a positive integer n, n! means 1 × 2 × ... × n. Thus 4! = 24, 1! = 1 and 0! is defined as 1. Do not confuse the product symbol Π with the constant π used in circle formulas.\n\n## Descriptive and inferential statistics\n\nDescriptive statistics organises, summarises and presents the data actually observed, using tables, graphs and numerical summaries. Inferential statistics goes further, using sample information and assumptions to estimate or assess a population characteristic. Describing a sample average is descriptive; estimating a population average from that sample is inferential.\n\nThe main stages of a statistical problem are:\n\n1. Define the population and the question clearly.\n2. Plan the experiment or sampling procedure.\n3. Collect, check, organise and analyse the observations.\n4. Select a suitable model and make appropriately qualified population statements.\n\nInferences have uncertainty. An association in observational data alone does not establish a cause-and-effect relationship. Statistical software can calculate results quickly, but a poor design or unsuitable model still produces an unreliable conclusion.\n\n## Why is statistics useful?\n\nIn social science it supports comparisons and study of relationships. In economics it helps analyse data and plan forecasts. In plant science it supports experimental design, crop comparisons and assessment of variation. In physical science it helps compare measurements and investigate models. In medical research it supports study design and analysis of treatment evidence. These are applications of statistical reasoning, not promises that a forecast or treatment conclusion will always be correct.\n\n## Primary and secondary data\n\nPrimary data are collected first-hand for the current investigation. Secondary data were collected earlier by someone else or for another purpose and are reused. The same dataset can be primary to its original collector and secondary to a later researcher.\n\nThe supplied edition describes primary data as newly collected and untreated, and secondary data as already collected and processed. For clear understanding, distinguish origin from formatting: first-hand observations do not stop being primary to their collector when sorted, and an old raw dataset can be secondary to a new user. Primary/secondary and grouped/ungrouped are different classifications.\n\n| Collection method | Benefit | Limitation to check |\n| --- | --- | --- |\n| Personal investigation | Direct observation and control over collection | Time and scale |\n| Trained investigators | Many respondents can be contacted | Training, consistency and cost |\n| Posted or online questionnaire | Convenient collection across locations | Non-response and misunderstanding |\n| Local representatives | Quick local estimates | Inconsistent definitions and rough estimates |\n| Telephone contact | Rapid follow-up | Coverage, response bias and accuracy of replies |\n| Internet collection | Efficient electronic forms | Access gaps, duplicates, privacy and selection bias |\n\nSecondary sources include government statistical publications, local-government records, financial institutions, teaching and research organisations, journals, newspapers and online databases. Check the original collector, date, definitions, coverage and method. Being online does not by itself make a dataset reliable.\n\n## Revision checklist\n\n- Identify the target population before naming its sample.\n- Match parameter with population and statistic with sample.\n- Distinguish a general ratio from a part-to-whole proportion.\n- Classify measured quantities, counts and categories separately.\n- Expand every Σ or Π using its own limits.\n- Explain assumptions before generalising sample results.\n- Use the Chapter 1 exercise explanations when a printed answer key conflicts with the definitions.\n\n\n## Sources and syllabus\n\n[Supplied Statistics textbook](https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Statistics%20Punjab%20Board%20Full%20Book%20PDF.pdf), printed pages 1-14. The supplied ALP notification does not contain a Statistics deletion schedule. This chapter follows the supplied textbook edition; no claim of verified Annual Examination 2027 inclusion or deletion is made. Original RayTech study answers; these are not official board marking schemes.",
+      "contentSha256": "ff8df12cb0dfaf91a199d40b196259ad888ec70b9a72cb6a4639d5b266d38f39",
+      "reviewedOn": "2026-12-04",
+      "kind": "notes",
+      "course": "bise2027",
+      "subject": "statistics",
+      "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
+    },
+    {
+      "key": "related-bise2027-statistics-ch1-exercises",
+      "title": "11th Class Statistics Ch 1: Solved Textbook Exercises",
+      "content": "Work through Introduction to Statistics using separately numbered textbook exercise solutions. Follow the supplied Punjab Grade 11 Statistics textbook selection, read each method and check numerical results. Exercise answers and source issues are kept separate from independent multiple-choice practice.\n\n## How to use these exercise solutions\n\nAttempt each textbook question before reading its solution. Exercise and question numbers are preserved, while prompts are concise study adaptations. Short answers, constructed responses, long answers and numericals are separate from the independent MCQ bank. The original textbook remains the reference for exact wording.\n\n## Choose your study section\n\n[Chapter notes](/classes/11th-class/statistics/notes/related-bise2027-statistics-ch1-notes/) | [Solved textbook exercises](/classes/11th-class/statistics/notes/related-bise2027-statistics-ch1-exercises/) | [Independent MCQ practice](/classes/11th-class/statistics/mcqs/?chapter=1) | [Past papers](/classes/11th-class/statistics/past-papers/)\n\n## Syllabus selection\n\nBook-edition coverage: supplied Punjab Grade 11 Statistics textbook, Chapter 1, printed pages 1-14. Its answer key is on printed page 250. No Statistics deletion schedule appears in the supplied ALP notification, so no topics or exercise questions have been removed on that basis. These are original study explanations, not a board marking scheme or certification of the 2027 examination selection.\n\n## Exercise 1\n\n### Exercise 1 question 1.1\n\nExplain the subject and the different uses of the word statistics.\n\nStatistics is the study of designing investigations and learning from variable data under uncertainty. It includes collection, organisation, summaries, analysis and interpretation. In this chapter the word has four uses: a scientific discipline; numerical facts or records; an informal symbolic use about a person counted in a wider record; and the plural of a statistic calculated from a sample. Give a small example for each, such as the discipline taught in class, college admission figures, an accident record and sample averages.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.2(i)\n\nDistinguish population and sample.\n\nA population is the entire group about which the question is asked. A sample is the selected part observed. If a college surveys 500 students, all college students form the population and those 500 form the sample. Specify the group and study period. A sample supports useful generalisation only when its selection and limitations are considered.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.2(ii)\n\nDistinguish parameter and statistic.\n\nA parameter describes a population, for example the proportion among all college students. A statistic is calculated from sample observations, such as 300/500 = 0.60. The population parameter is fixed for the defined population but may be unknown; a statistic can vary from one possible sample to another.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.3\n\nDistinguish qualitative and quantitative variables.\n\nA qualitative variable records categories, such as crop type or soap brand. A quantitative variable records meaningful numerical amounts, such as height or number of students. Quantitative variables may be continuous measurements or discrete counts. A numeric label for a category is still a label, so coding crops as 1, 2 and 3 does not make crop type a measured quantity.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(i)(a-d)\n\nWrite the four displayed sums using Σ notation.\n\n| Part | Summation form | Index check |\n| --- | --- | --- |\n| (a) | Σ from i = 3 to 15 of Y_i | 13 terms, starting with Y₃ |\n| (b) | Σ from i = 1 to 4 of Y_i² | Square each of four terms |\n| (c) | Σ from i = 1 to 3 of (Y_i − μ)² | Three squared deviations |\n| (d) | Σ from i = 20 to 30 of bY_i, or bΣ from i = 20 to 30 of Y_i | Eleven terms; b is constant |\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(a)\n\nExpand the sum of Y_i from i = 1 to 5.\n\nY₁ + Y₂ + Y₃ + Y₄ + Y₅. Both endpoints are included.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(b)\n\nExpand the sum of (Y_i − μ) from i = 5 to 8.\n\n(Y₅ − μ) + (Y₆ − μ) + (Y₇ − μ) + (Y₈ − μ) = Y₅ + Y₆ + Y₇ + Y₈ − 4μ. The subtraction of μ occurs four times.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(c)\n\nExpand the sum of Y_i² from i = 1 to 3.\n\nY₁² + Y₂² + Y₃². This is a sum of squares, not (Y₁ + Y₂ + Y₃)².\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(d)\n\nExpand the sum of (Y_i − 9) from i = 2 to 4.\n\n(Y₂ − 9) + (Y₃ − 9) + (Y₄ − 9) = Y₂ + Y₃ + Y₄ − 27. There are three indexed terms.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(e)\n\nExpand the product of Y_i from i = 1 to 3.\n\nY₁ × Y₂ × Y₃. The printed product symbol means multiply, rather than add.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(f)\n\nExpand the product of (aY_i)² from i = 3 to 6.\n\n(aY₃)²(aY₄)²(aY₅)²(aY₆)² = a⁸Y₃²Y₄²Y₅²Y₆². Four squared factors contribute a² each, giving a⁸.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.4(ii)(g)\n\nExpand the product of (X_i − Y_i) from i = 2 to 4.\n\n(X₂ − Y₂)(X₃ − Y₃)(X₄ − Y₄). Keep the difference paired at the same index; it is not the difference between two separate products.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.5(i-vi)\n\nClassify the six variables in the exercise.\n\n| Part | Variable | Classification |\n| --- | --- | --- |\n| (i) | Sex category recorded for an insect | Categorical, nominal |\n| (ii) | Plant weight | Quantitative, continuous |\n| (iii) | Major crop type in Pakistan | Categorical, nominal |\n| (iv) | Satisfaction level | Categorical, ordinal when levels are ordered |\n| (v) | Teaching standard rated poor, average or good | Categorical, ordinal under this rating interpretation |\n| (vi) | Fahrenheit temperature | Quantitative, continuous |\n\nFor (v), the question names a broad concept rather than a measurement scale. The stated answer assumes categories; a separately defined numerical score would require its own classification.\n\n**Source:** textbook printed page 13.\n\n### Exercise 1 question 1.6\n\nExplain the main aspects of a statistical problem.\n\nFirst define the target population and the question, such as estimating a college-wide proportion. Next plan how to obtain observations, using a suitable sampling procedure or experimental design. Then collect, check, organise and analyse the data. Finally use a model appropriate to the design and data to draw qualified statements about the population. Explain assumptions and uncertainty; a convenient sample alone does not justify a precise claim about everyone.\n\n**Source:** textbook printed pages 9, 10, 13.\n\n### Exercise 1 question 1.7\n\nDistinguish descriptive and inferential statistics.\n\nDescriptive statistics organises and summarises the observations available, for example reporting that 300 of 500 sampled students belong to a recorded category. Inferential statistics uses sample results and a suitable model to estimate or assess population characteristics. The sample proportion 0.60 is a descriptive result; using it to estimate the unknown college-wide proportion is an inference with uncertainty.\n\n**Source:** textbook printed pages 9, 13.\n\n### Exercise 1 question 1.8\n\nDistinguish primary and secondary data and describe their sources.\n\nPrimary data are collected first-hand for the study, through personal observation, trained investigators, questionnaires, local contacts, telephone interviews or internet forms. Secondary data are reused from existing government publications, local-government records, financial institutions, research organisations, journals, newspapers or online databases. Choose sources according to relevance, definitions, date and collection quality. The textbook links primary data with raw observations and secondary data with processing; origin and processing are distinct, so sorting does not turn a researcher's own primary data into secondary data. A telephone or web response is not automatically accurate.\n\n**Source:** textbook printed pages 11, 12, 13.\n\n### Exercise 1 question 1.9(i-x)\n\nComplete all ten blanks and explain the random-error qualification.\n\n| Part | Answer | Explanation |\n| --- | --- | --- |\n| (i) | Population | The sample is used to learn about the target population |\n| (ii) | Less | The complete sentence is less than or equal to one |\n| (iii) | Parameter | Calculated for the population |\n| (iv) | Statistic | Calculated from the sample |\n| (v) | Constant | Fixed in the stated context |\n| (vi) | Zero, as the printed key states | A simplified statement requiring the qualification below |\n| (vii) | Random | Its outcome is uncertain before observation |\n| (viii) | Quantitative | Numerical measurement or count |\n| (ix) | Inferential statistics | Population conclusions based on sample information |\n| (x) | Primary data | First-hand collection for the study |\n\n**Important distinction for (vi):** printed page 250 supplies zero. Zero-mean random errors have expected sum zero, but an observed finite set about a population mean need not sum to exactly zero. Deviations from the same dataset's arithmetic mean do sum to zero. For observations 9 and 12 about population mean 10 the sum is 1, while deviations about sample mean 10.5 sum to zero.\n\n**Source:** textbook printed pages 14, 250.\n\n### Exercise 1 question 1.10(i-x)\n\nAssess all ten True/False statements and compare with the printed key.\n\n| Part | Reasoned answer | Reason and source-key note |\n| --- | --- | --- |\n| (i) | True | A numerical population characteristic is a parameter; printed key T agrees |\n| (ii) | False | Statistical reasoning concerns collections and variation, not an isolated fact; printed key T conflicts with this chapter context |\n| (iii) | True, for comparable statistical facts | Related records can be placed in relation for meaningful comparison; printed key F is inconsistent with the intended statement |\n| (iv) | False | Primary/secondary describes origin, while grouped/ungrouped describes organisation; printed key F agrees |\n| (v) | True | A collection of observations is data; printed key F conflicts with the definition |\n| (vi) | True if repeated observations are meant | Different individuals can share the same observed value; a quantity with only one possible value in context is a constant. Printed key T agrees with the repetition reading |\n| (vii) | True for the chapter's isolated-value or counting interpretation | An ordinary bounded count has finitely many possible values; printed key F conflicts with that intended definition. Advanced probability uses a broader countable-support definition, so do not generalise the finite claim to every discrete distribution |\n| (viii) | True | Heights are quantitative continuous measurements; printed key F conflicts with the chapter's own height example |\n| (ix) | True in this textbook | The introduction explains four uses of the word; printed key T agrees |\n| (x) | True in the intended subset sense | A sample is a selected part of the population; printed key T agrees. Smallness alone does not ensure representativeness |\n\nThese explanations preserve the printed numbering and identify discrepancies instead of silently treating every printed letter as correct. Parts (iii), (vi) and (vii) require the stated interpretation; they are not used as ambiguous scored quiz questions.\n\n**Source:** textbook printed pages 2, 7, 8, 14, 250.\n\n## Sources and syllabus\n\n[Supplied Statistics textbook](https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Statistics%20Punjab%20Board%20Full%20Book%20PDF.pdf), printed pages 1-14. The supplied ALP notification does not contain a Statistics deletion schedule. This chapter follows the supplied textbook edition; no claim of verified Annual Examination 2027 inclusion or deletion is made. Original RayTech study answers; these are not official board marking schemes.\n",
+      "contentSha256": "af02dc4e6af2ec0a0a1b20cc18cd4a3746e9fc7b0b24cae6d40c8d7e88f32e9f",
+      "reviewedOn": "2026-12-04",
+      "kind": "exercises",
+      "course": "bise2027",
+      "subject": "statistics",
+      "sourceSha256": "838d6483ee390945055246519404e82281a94ce4df872d601c96af38e36b2849"
+    },
+    {
       "key": "related-multan-physics-2026-g1",
       "title": "Multan Physics 2026 Group I: Solved Study Guide",
       "content": "## Quick summary\n\nRevise the 2026 Multan Physics new-course Group I paper with worked numerical methods, concise short answers and explained objective answers. This original study companion follows the source question numbers. Use the linked board scan for exact wording and check the separate 2027 syllabus before selecting practice topics.\n\n## Paper identity and timing\n\n| Field | Verified source detail |\n| --- | --- |\n| Board and session | BISE Multan, First Annual 2026 |\n| Course and group | Grade 11, new course, Group I |\n| Objective code | 2471; answer letters are code-specific |\n| Objective section | 17 marks; 20 minutes |\n| Subjective section | 68 marks; 2 hours 40 minutes |\n| Source PDF pages | Subjective: 3; objective: 5 |\n\n## Read the original paper first\n\n[Official board paper collection](https://web.bisemultan.edu.pk/question-papers-with-key-hssc-part-i-11th-1st-annual-2026-examination/) | [Original Physics paper and board key scan](https://drive.google.com/file/d/1GpwEGoFswnwaCLsopqx-qapm_kTMTBLJ/view)\n\nQuestion labels below are short topic references, with original RayTech explanations. Use the source scan for exact prompts, diagrams and answer-option wording. Handwritten ticks on a scan are not an authoritative key. These worked answers are a study companion, not an official board marking scheme.\n\n## Syllabus and answer-key scope\n\nThis is a historical 2026 first-annual paper, not a 2027 prediction or an official marking scheme. Historical questions remain represented even when their topics are excluded from the later ALP. For 2027 chapter practice, use the separately filtered notes and exercises. Objective answers below apply only to paper code 2471, not to other shuffled codes.\n\n## Question 1: objective answer explanations\n\n### 1(1): Significant figures\n\n**Answer: C.** Three significant figures. In 8.00 × 10³ kg the final reported place is tens of kilograms, consistent with the stated 10 kg resolution. The exponent does not add significant figures.\n\n### 1(2): Equal projectile ranges\n\n**Answer: D.** 60°. At equal launch and landing heights, neglecting drag, R = u² sin(2θ)/g. Complementary angles 30° and 60° give the same range.\n\n### 1(3): Rotational force analogue\n\n**Answer: A.** Torque produces angular acceleration, just as net force produces linear acceleration.\n\n### 1(4): Orbital and escape speeds\n\n**Answer: B.** 1/√2. At the same radius, v_orbit = √(GM/r), while v_escape = √(2GM/r).\n\n### 1(5): Isothermal internal energy\n\n**Answer: C.** Remains constant for the ideal-gas model: internal energy depends only on temperature. This conclusion is not universal for every material.\n\n### 1(6): Efflux from a tank\n\n**Answer: B.** Approximately 14 m/s. A hole halfway down a 20 m full tank is 10 m below the free surface. Torricelli: v = √(2gh) = √196 = 14 m/s.\n\n### 1(7): Fluid pressure and speed\n\n**Answer: D.** High speed corresponds to lower static pressure along a horizontal streamline under the assumptions of Bernoulli’s equation.\n\n### 1(8): Wave travel per second\n\n**Answer: C.** Wave speed describes distance travelled by a wave disturbance per unit time. Wavelength is a spatial repeat distance.\n\n### 1(9): Node to adjacent antinode\n\n**Answer: B.** λ/4. Adjacent nodes are λ/2 apart; the antinode midway between them is λ/4 from either node.\n\n### 1(10): Gravitational-wave source\n\n**Answer: A.** A binary black-hole merger produces changing mass quadrupole moments and strong gravitational radiation.\n\n### 1(11): Electrons per coulomb\n\n**Answer: D.** N = Q/e = 1/(1.6 × 10⁻¹⁹) ≈ 6.25 × 10¹⁸ electrons in magnitude.\n\n### 1(12): Dielectric medium\n\n**Answer: C.** 10 N. For unchanged charges and separation, F_medium = F_vacuum/ε_r = 28/2.8.\n\n### 1(13): Magnetic work\n\n**Answer: B.** Zero. F = q(v × B) is perpendicular to the instantaneous velocity, so F · v = 0.\n\n### 1(14): Magnetic field units\n\n**Answer: D.** All the listed relations are consistent: 1 T = 1 Wb m⁻² = 1 N A⁻¹ m⁻¹, and 1 T = 10⁴ gauss.\n\n### 1(15): Hypothetical infinite light speed\n\n**Answer: C.** In the textbook’s relativistic-mass convention, m = m₀/√(1 − v²/c²) approaches m₀ as c tends to infinity at fixed v. In modern terminology rest mass itself is invariant.\n\n### 1(16): Atomic mass unit\n\n**Answer: D.** The intended school-paper answer is both A and C. Important unit correction: 1 u ≈ 1.6606 × 10⁻²⁷ kg is a mass; its rest energy is about 931 MeV. Equivalently, 1 u ≈ 931 MeV/c². Do not equate a mass directly to an energy without this convention.\n\n### 1(17): Radioactive carbon isotope\n\n**Answer: A.** Carbon-14 is unstable and undergoes beta-minus decay. Carbon-12 and carbon-13 are stable.\n\n## Question 2: short answers\n\nThe source asks for any eight of twelve parts, 2 marks each.\n\n### 2(i): Measurement uncertainty\n\nUncertainty gives an interval around a measured value within which the result is reasonably expected to lie under the stated measurement method. For x = (5.2 ± 0.1) cm, the reported interval is 5.1 to 5.3 cm. It expresses limited knowledge, not necessarily a mistake.\n\n### 2(ii): Count significant figures\n\n285 km has 3; 28.0025 m has 6; 0.0085 g has 2; 235.0 m has 4. Leading zeros locate the decimal point, interior zeros count, and the explicitly reported final decimal zero counts.\n\n### 2(iii): Cross-product direction\n\nPoint the fingers of your right hand along the first vector and curl them toward the second through the smaller angle. The raised thumb gives the direction of A × B. Reversing the order reverses the direction.\n\n### 2(iv): Aiming at a stationary bird\n\nDuring the bullet’s travel, gravity causes a downward displacement from its initial line of motion. A direct aim at a stationary target therefore passes below it in the ideal school model. The separate falling-target demonstration has different assumptions.\n\n### 2(v): Rotational second law\n\nThe resultant external torque equals the rate of change of angular momentum: τ_ext = dL/dt. For rotation about a fixed axis with constant moment of inertia, this becomes τ = Iα.\n\n### 2(vi): Angular versus linear velocity\n\nAll particles in a rigid body rotating about a fixed axis share the angular velocity. Their speeds are v = rω, so particles at different radii have different speeds. Even at constant ω, a point away from the axis changes its velocity direction continuously.\n\n### 2(vii): Angular acceleration\n\nAngular acceleration is the rate of change of angular velocity: α = dω/dt. Its SI unit is rad s⁻². For constant acceleration, α = (ω_f − ω_i)/Δt.\n\n### 2(viii): Stopping fan\n\nω_i = 3 rev/s = 6π rad/s, ω_f = 0 and t = 18 s. Thus α = (0 − 6π)/18 = −π/3 rad s⁻² ≈ −1.05 rad s⁻². The negative sign shows retardation; its magnitude is 1.05 rad s⁻².\n\n### 2(ix): Falling through air\n\nWith air resistance, the body-plus-Earth mechanical energy decreases as energy transfers to thermal energy and air motion. Total energy remains conserved when the surroundings are included. Do not confuse mechanical-energy conservation with conservation of all energy.\n\n### 2(x): Escape speed\n\nv_e = √(2GM/R). Substitute G = 6.67 × 10⁻¹¹, M = 2 × 10²⁴ kg and R = 4 × 10⁶ m: v_e² = 6.67 × 10⁷ m²/s², so v_e ≈ 8.17 × 10³ m/s = 8.17 km/s. Ignore atmosphere and rotation.\n\n### 2(xi): Work-energy calculation\n\nInitial kinetic energy K_i = ½(5)(2²) = 10 J. Net work adds 20 J, so K_f = 30 J. Therefore v_f = √(2K_f/m) = √12 ≈ 3.46 m/s. This uses the stated work as net work.\n\n### 2(xii): Conservative force\n\nWork between fixed endpoints is independent of the path, and total work around any closed path is zero. These equivalent tests allow a potential-energy function with W = −ΔU.\n\n## Question 3: short answers\n\nThe source asks for any eight of twelve parts, 2 marks each.\n\n### 3(i): Floating equilibrium\n\nAn object floating at rest has upward buoyant force equal to its weight: ρ_fluid V_displaced g = mg. Its average density is below the fluid density for partial immersion; equal average density allows neutral buoyancy when fully submerged. Stable floating also requires a restoring response to a small tilt.\n\n### 3(ii): Stokes drag\n\nFor a small sphere moving slowly through a viscous fluid, the drag magnitude is F = 6πηrv, opposite the relative velocity. It assumes steady creeping flow with very small Reynolds number, a spherical object and negligible nearby-wall effects. It is unsuitable for fast turbulent flow.\n\n### 3(iii): Two flow patterns\n\nStreamline or laminar flow has orderly neighbouring layers and smooth paths. Turbulent flow contains irregular fluctuations and eddies with substantial mixing. A large Reynolds number tends to favour turbulence, although the transition depends on geometry.\n\n### 3(iv): Large deformation\n\nWithin the linear elastic region, stress is proportional to strain and their ratio is an elastic modulus. At large deformation this proportionality can fail, so the ratio need not remain constant; permanent deformation may occur beyond the elastic limit.\n\n### 3(v): Isothermal ideal gas\n\nFor an ideal gas, U is a function of temperature alone. An isothermal process has ΔT = 0, hence ΔU = 0. Heat supplied can still equal work done, so zero internal-energy change does not mean zero heat transfer.\n\n### 3(vi): Second-law statements\n\nKelvin-Planck: a cyclic engine cannot convert all the heat taken from a single reservoir into work with no other effect. Clausius: heat cannot pass from a colder body to a hotter body without an accompanying external effect such as work input.\n\n### 3(vii): Interference conditions\n\nFor coherent waves with matching polarization, constructive interference occurs at path difference Δr = mλ, with phase difference 2mπ. Destructive interference occurs at Δr = (m + ½)λ, with phase difference (2m + 1)π. Complete cancellation also requires equal amplitudes.\n\n### 3(viii): String second harmonic\n\nFor a string fixed at both ends, f₂ = 2f₁. Thus f₁ = 200/2 = 100 Hz. Since λ_n = 2L/n, the second-harmonic wavelength is 2(0.5)/2 = 0.5 m. The corresponding wave speed is f₂λ₂ = 100 m/s.\n\n### 3(ix): No classical Doppler shift\n\nThere should be no relative velocity component along the source-observer line. A stationary separation or purely transverse instantaneous motion gives no longitudinal classical Doppler shift. The relativistic transverse effect is outside this sound-wave model.\n\n### 3(x): Diffraction and ripple tank\n\nDiffraction is spreading of waves around edges or through openings, most noticeable when the opening is comparable to the wavelength. A ripple tank makes water-wave patterns visible for studying reflection, refraction, interference and diffraction.\n\n### 3(xi): Polarization applications\n\nPolarized-light microscopy helps distinguish birefringent structures in biological and medical samples. Astronomical polarimetry studies polarized light from scattering dust and magnetic environments, providing information that total brightness alone cannot supply.\n\n### 3(xii): Why detect gravitational waves?\n\nDetection provides evidence for the changing spacetime curvature predicted by general relativity. It allows observation of compact-object mergers, measures properties such as masses and orbital evolution, and opens a channel of astronomy independent of electromagnetic light.\n\n## Question 4: short answers\n\nThe source asks for any six of nine parts, 2 marks each.\n\n### 4(i): Electronvolt conversion\n\nOne electronvolt is the energy gained by an elementary charge through a potential difference of 1 V. E = qV = (1.602 × 10⁻¹⁹ C)(1 J/C) = 1.602 × 10⁻¹⁹ J, usually rounded here to 1.6 × 10⁻¹⁹ J.\n\n### 4(ii): Bulb resistance\n\nAt the rated operating temperature, R = V²/P. The 500 W bulb has R = 220²/500 = 96.8 Ω, while the 100 W bulb has R = 220²/100 = 484 Ω. Thus the 500 W bulb has lower resistance. Cold-filament resistance is different.\n\n### 4(iii): Net flux through a shell\n\nTaking the positive source charge to be outside the uncharged shell, the total enclosed charge is zero. Gauss’s law gives net outward flux Φ_E = Q_enclosed/ε₀ = 0. Induced charges redistribute over the conductor, and zero net flux does not imply zero external electric field.\n\n### 4(iv): Factors controlling induced emf\n\nFaraday’s law gives ε = −N dΦ_B/dt. Magnitude increases with the number of turns and the rate of flux change. Stronger fields, greater effective area change, faster motion or faster rotation can increase that rate. The minus sign gives the opposing induced direction.\n\n### 4(v): Ferrofluid purpose\n\nA ferrofluid is a stable suspension of tiny magnetic particles in a carrier liquid; a surfactant helps prevent clumping. Its flow and position can respond to magnetic fields. The textbook describes its development for controlling liquids in the absence of gravity, with later uses such as seals and cooling.\n\n### 4(vi): Motional emf\n\nA conductor moving through a magnetic field can develop a potential difference because charges experience q(v × B). For a straight rod of length l with the appropriate perpendicular geometry, ε = Blv; more generally the relevant perpendicular factor gives Blv sin θ.\n\n### 4(vii): Creating an isolated electron\n\nEnergy can become particle rest energy, but a neutral initial state cannot create a single electron by itself because charge would not be conserved. An electron-positron pair has zero total charge and can be created when energy and momentum conservation are also satisfied, normally with a nearby nucleus or another photon.\n\n### 4(viii): Mesons\n\nMesons are hadrons composed, in the basic quark model, of a quark and an antiquark. Examples include pions and kaons. They differ from baryons, which contain three valence quarks.\n\n### 4(ix): Alpha and beta spectra\n\nFor a particular nuclear transition, alpha decay gives discrete particle energies, drawn as narrow peaks. Beta decay gives a continuous distribution up to an endpoint because energy is shared with the neutrino or antineutrino and the recoiling nucleus. Draw number of particles vertically and kinetic energy horizontally; the schematic below compares the patterns.\n\n![Comparison of discrete alpha energies and a continuous beta spectrum](/images/related-studies-2027/alpha-beta-spectra.svg)\n\n## Questions 5-9: long answers and numericals\n\nThe source asks for any three complete questions, each carrying 5 + 3 marks.\n\n### 5(a): Precision, accuracy and inertia\n\nPrecision concerns agreement among repeated readings and the fineness of measurement; accuracy concerns agreement with an accepted value. Repeated 10.20 cm readings can be precise but inaccurate if the calibrated length is 10.00 cm. Correct zero error and calibration to improve accuracy; improve resolution and method to improve precision.\n\nMoment of inertia measures resistance to angular acceleration about a specified axis: I = Σm_ir_i², or I = ∫r² dm for a continuous body. Its unit is kg m². It depends on mass, the mass distribution and the chosen axis. Moving mass farther from the axis increases I; for the same torque a larger I produces a smaller α through τ = Iα.\n\n### 5(b): Impulse of a ball\n\nImpulse J = ∫F dt; for the stated constant force, J = FΔt = 50 × 0.50 = 25 N s. This is a momentum change of 25 kg m/s in the force direction. Convert 20 g to 0.020 kg only if a separate velocity change is requested; mass is not needed to find the impulse.\n\n### 6(a): Buoyancy and mechanical energy\n\nArchimedes’ principle: a fully or partly immersed object experiences an upward buoyant force equal to the weight of displaced fluid, F_B = ρ_fluid gV_displaced. Pressure is greater at the lower surface than the upper surface, giving the resultant upward force. In static floating equilibrium it balances mg.\n\nWith friction absent and only conservative gravity doing work, K + U stays constant. In a fall from rest through height h, loss of potential energy mgh equals gain of kinetic energy ½mv², giving v² = 2gh. In upward motion kinetic energy becomes gravitational potential energy. At intermediate positions both forms can be present; neither has to remain individually constant.\n\n### 6(b): Maximum heat-engine efficiency\n\nUse absolute temperatures: T_h = 427 + 273 ≈ 700 K and T_c = 77 + 273 ≈ 350 K. The reversible Carnot limit is η_max = 1 − T_c/T_h = 1 − 350/700 = 0.50 = 50%. Celsius temperatures cannot be inserted directly into the ratio; a real turbine has lower efficiency.\n\n### 7(a): Gravitational-wave interferometer\n\nLIGO is the Laser Interferometer Gravitational-Wave Observatory. Its detector compares the optical travel along two perpendicular arms. A stabilized laser reaches a beam splitter, which sends light toward mirrors in the two arms. The returning beams recombine, and a photodetector measures their interference.\n\nA passing gravitational wave produces a tiny differential strain: one arm’s effective length changes relative to the other, changing the relative optical phase and detected signal. Long vacuum paths, suspended mirrors and vibration isolation reduce environmental noise. Optical cavities improve sensitivity by increasing the effective interaction path. Comparing independent detectors helps distinguish a common astrophysical signal from local disturbances. The instrument measures differential strain, rather than recording an ordinary sound wave.\n\n### 7(b): Radio intensity\n\nAssume the stated 500 W is radiated uniformly in all directions and neglect losses. At r = 10 km = 10⁴ m, I = P/(4πr²) = 500/[4π(10⁴)²] = 3.98 × 10⁻⁷ W/m². A directional antenna would require its radiation pattern rather than this isotropic approximation.\n\n### 8(a): Kirchhoff loop rule\n\nThe algebraic sum of potential changes around a closed circuit loop is zero: ΣΔV = 0. In a simple resistive loop this becomes Σε − ΣIR = 0. It expresses conservation of energy: a charge returning to its starting point has no net change in electric potential energy.\n\nChoose a loop direction consistently. Crossing a source from negative to positive is +ε; crossing from positive to negative is −ε. Traversing a resistor along the assumed current gives −IR, while going against it gives +IR. For a single cell and series resistances, ε − IR₁ − IR₂ = 0, so I = ε/(R₁ + R₂). A negative solved current means the actual direction is opposite the assumed direction. This school form assumes no changing magnetic flux through the circuit.\n\n### 8(b): Field needed for increased emf\n\nFor unchanged rod length, speed and orientation, ε is proportional to B. Therefore B₂/B₁ = ε₂/ε₁ = 2.4/0.8 = 3. Thus B₂ = 3(0.2) = 0.6 T. Increasing speed instead would be a different condition from the stated question.\n\n### 9(a): Four fundamental interactions\n\nThe textbook compares approximate relative strengths using the strong interaction as 1. Strong: relative strength 1, effective nuclear range below about 10⁻¹⁵ m. Electromagnetic: about 10⁻², infinite range; acts on electric charge. Weak: about 10⁻¹³, range below about 10⁻¹⁸ m; involved in beta decay. Gravitational: about 10⁻³⁸, infinite range; acts on mass-energy.\n\nThese are school-level comparative values, not universal constants independent of energy scale or chosen particles. Strong interactions bind quarks and, through residual nuclear forces, nuclei; electromagnetic forces govern charged-particle effects; weak processes change particle types; gravity dominates many large-scale structures because it is attractive for ordinary matter.\n\n### 9(b): Mass convention at 0.8c\n\nγ = 1/√(1 − v²/c²) = 1/√(1 − 0.8²) = 1/0.6 = 5/3. Under the textbook’s relativistic-mass convention m_rel = γm₀ = 5m₀/3 ≈ 1.67m₀. The object’s invariant rest mass remains m₀; equivalently its total energy is E = γm₀c².\n\n## Textbook basis and further practice\n\nSupplied Physics 11: Measurements; Force and Motion; Circular and Rotational Motion; Work and Energy; Solids and Fluid Dynamics; Heat and Thermodynamics; Waves and Vibrations; electric and magnetic field chapters; Electromagnetic Induction; Special Theory of Relativity; Nuclear and Particle Physics. Printed pages 236-238 cover ferrofluids; pages 256-258 cover fundamental interactions and pair creation.\n\n[Chapter notes and separate solved exercises](/classes/11th-class/physics/notes/) | [Independent practice MCQs](/classes/11th-class/physics/mcqs/)\n\n## Sources\n\n[BISE Multan official 2026 paper collection](https://web.bisemultan.edu.pk/question-papers-with-key-hssc-part-i-11th-1st-annual-2026-examination/)\n\n[Original board scan: Physics, new course, Group I](https://drive.google.com/file/d/1GpwEGoFswnwaCLsopqx-qapm_kTMTBLJ/view)\n\nSolutions prepared 29 November 2026. Source question numbering and paper identity were checked against the scan. No claim of coverage for other Punjab boards is made by this page.\n",
@@ -5800,7 +6378,9 @@
     "related-bise2027-english-ch2-notes": "11th English Ch 2 Notes and Examples",
     "related-bise2027-english-ch2-exercises": "11th English Ch 2 Solved Exercises",
     "related-bise2027-english-ch3-notes": "11th English Ch 3 Notes and Examples",
-    "related-bise2027-english-ch3-exercises": "11th English Ch 3 Solved Exercises"
+    "related-bise2027-english-ch3-exercises": "11th English Ch 3 Solved Exercises",
+    "related-bise2027-statistics-ch1-notes": "11th Statistics Ch 1 Notes and Examples",
+    "related-bise2027-statistics-ch1-exercises": "11th Statistics Ch 1 Solved Exercises"
   },
   "paperSeo": {
     "related-multan-physics-2026-g1": {
@@ -5934,6 +6514,17 @@
       "independentMcqs": 30,
       "guideId": "related-bise2027-english-ch3-notes",
       "exerciseId": "related-bise2027-english-ch3-exercises"
+    },
+    {
+      "subject": "statistics",
+      "course": "bise2027",
+      "chapter": 1,
+      "title": "Introduction to Statistics",
+      "exerciseQuestionGroups": 18,
+      "textbookMcqs": 0,
+      "independentMcqs": 30,
+      "guideId": "related-bise2027-statistics-ch1-notes",
+      "exerciseId": "related-bise2027-statistics-ch1-exercises"
     }
   ],
   "paperCoverage": [

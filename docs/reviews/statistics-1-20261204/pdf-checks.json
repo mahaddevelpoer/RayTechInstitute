@@ -1,0 +1,19 @@
+{
+  "documents": [
+    {
+      "document": "related-bise2027-statistics-ch1-notes",
+      "pages": 6,
+      "allPagesRendered": true,
+      "textExtraction": true,
+      "publicHttpsLinks": 5
+    },
+    {
+      "document": "related-bise2027-statistics-ch1-exercises",
+      "pages": 7,
+      "allPagesRendered": true,
+      "textExtraction": true,
+      "publicHttpsLinks": 5
+    }
+  ],
+  "totalPages": 13
+}

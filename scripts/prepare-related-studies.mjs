@@ -10,30 +10,45 @@ import mathematics3 from '../content/related-studies-2027/chapters/mathematics-3
 import english1 from '../content/related-studies-2027/chapters/english-1.mjs';
 import english2 from '../content/related-studies-2027/chapters/english-2.mjs';
 import english3 from '../content/related-studies-2027/chapters/english-3.mjs';
+import statistics1 from '../content/related-studies-2027/chapters/statistics-1.mjs';
 import physicsPaper from '../content/related-studies-2027/papers/multan-physics-2026-g1.mjs';
 import mathsPaper from '../content/related-studies-2027/papers/multan-mathematics-2026-g1.mjs';
 const root='content/related-studies-2027';
-const authored=[physics1,physics2,physics3,mathematics1,mathematics2,mathematics3,english1,english2,english3];
+const authored=[physics1,physics2,physics3,mathematics1,mathematics2,mathematics3,english1,english2,english3,statistics1];
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const manifests=JSON.parse(await fs.readFile('docs/reviews/dit-related-studies-20261129/source-review.json','utf8'));
 const pdfManifest=JSON.parse(await fs.readFile(root+'/pdf-manifest.json','utf8').catch(()=>'{}'));
 const sourceSha256=hash(JSON.stringify(manifests));
 const output={classes:[],subjects:[],chapters:[],notes:[],mcqs:[],papers:[],documents:[],noteSeo:{},paperSeo:{},sourceSha256,coverage:[],paperCoverage:[]};
 const placements=[{course:'bise2027',classSlug:'11th-class',label:'11th Class',subject:s=>s},{course:'dit',classSlug:'dit-semester-2',label:'DIT Mathematics-I',subject:s=>'dit-'+s}];
-const bookUrl=subject=>`https://cdn.ilmkidunya.com/files/customfiles/2026/09/${encodeURIComponent(`11th Class ${subject==='physics'?'Physics':subject==='english'?'English New Syllabus':'Mathematics'} Punjab Board Full Book PDF.pdf`)}`;
+const subjectRegistry={
+ physics:{title:'Physics',id:'subj-11-phy',icon:'Atom',seo:'Physics',alpPage:33},
+ mathematics:{title:'Mathematics',id:'subj-11-math',icon:'Calculator',seo:'Maths',alpPage:24},
+ english:{title:'English',id:'subj-11-eng',icon:'BookOpen',seo:'English',newSyllabus:true,alpPage:12},
+ statistics:{title:'Statistics',id:'subj-11-stat',icon:'Calculator',seo:'Statistics'},
+ economics:{title:'Economics',id:'subj-11-econ',icon:'BookOpen',seo:'Economics'},
+ civics:{title:'Civics',id:'subj-11-civics',icon:'BookOpen',seo:'Civics'},
+ urdu:{title:'Urdu',id:'subj-11-urdu',icon:'BookOpen',seo:'Urdu',newSyllabus:true},
+ islamiat:{title:'Islamiat',id:'subj-11-islamiat',icon:'BookOpen',seo:'Islamiat',newSyllabus:true,month:'10'},
+};
+const bookUrl=subject=>{const config=subjectRegistry[subject];if(!config)throw Error('Unknown subject: '+subject);return `https://cdn.ilmkidunya.com/files/customfiles/2026/${config.month||'09'}/${encodeURIComponent(`11th Class ${config.title}${config.newSyllabus?' New Syllabus':''} Punjab Board Full Book PDF.pdf`)}`;};
 for(const chapter of authored)for(const placement of placements){
  if(!chapter.reviewedFor.includes(placement.course))continue;
  const {classSlug,course}=placement,subjectSlug=placement.subject(chapter.subject);
  if(course==='dit'&&!output.classes.length)output.classes.push({id:'class-dit-semester-2',slug:'dit-semester-2',title:'DIT: Second Semester',numericGrade:11,programTitle:'D.I.T (2-Year)',semesterNumber:2,description:'PBTE DIT second-semester related studies. Available reviewed resources currently cover Mathematics-I Chapters 1 and 2, with separate notes, prescribed exercise solutions and practice MCQs. Other subject chapters are being prepared.',isActive:true});
  const prefix=`related-${course}-${chapter.subject}-ch${chapter.number}`,base=`/classes/${classSlug}/${subjectSlug}`;
- const subjectTitle=chapter.subject==='physics'?'Physics':chapter.subject==='english'?'English':'Mathematics';
- if(!output.subjects.some(s=>s.classSlug===classSlug&&s.slug===subjectSlug))output.subjects.push({id:course==='bise2027'?({physics:'subj-11-phy',mathematics:'subj-11-math',english:'subj-11-eng'}[chapter.subject]):`subject-related-${course}-${chapter.subject}`,classSlug,slug:subjectSlug,title:course==='dit'?subjectTitle+'-I':subjectTitle,iconName:chapter.subject==='physics'?'Atom':chapter.subject==='english'?'BookOpen':'Calculator',description:course==='dit'?'PBTE DIT Mathematics-I: reviewed chapter resources with a separate prescribed-exercise selection.':'Punjab Grade 11 chapter notes, separately numbered textbook exercises and independent practice. Coverage is shown per chapter.'});
+ const config=subjectRegistry[chapter.subject];if(!config)throw Error('Unknown subject: '+chapter.subject);
+ const subjectTitle=config.title;
+ const syllabusLabel=chapter.syllabusLabel||'Punjab BISE ALP 2027';
+ const syllabusSource=chapter.syllabusSource||(config.alpPage?'User-supplied PECTAA ALP notification dated 6 November 2026, Annual Examination 2027; PDF page '+config.alpPage+'.':null);
+ if(course==='bise2027'&&!syllabusSource)throw Error('Explicit syllabus source or coverage qualification required: '+chapter.subject);
+ if(!output.subjects.some(s=>s.classSlug===classSlug&&s.slug===subjectSlug))output.subjects.push({id:course==='bise2027'?config.id:`subject-related-${course}-${chapter.subject}`,classSlug,slug:subjectSlug,title:course==='dit'?subjectTitle+'-I':subjectTitle,iconName:config.icon,description:course==='dit'?'PBTE DIT Mathematics-I: reviewed chapter resources with a separate prescribed-exercise selection.':'Punjab Grade 11 chapter notes, separately numbered textbook exercises and independent practice. Coverage is shown per chapter.'});
  output.chapters.push({id:`chapter-${prefix}`,classSlug,subjectSlug,chapterNumber:chapter.number,title:chapter.title,isActive:true,...(course==='dit'?{bookTitle:subjectTitle+'-I'}:{})});
  const rows=chapter.exercises.filter(row=>!row.courses||row.courses.includes(course));
  const independent=chapter.practice.filter(row=>course!=='dit'||!row[4]);
  const guideId=prefix+'-notes',exerciseId=prefix+'-exercises',guideHref=base+'/notes/'+guideId+'/',exerciseHref=base+'/notes/'+exerciseId+'/';
  const scope=course==='dit'?(chapter.ditScope||'PBTE DIT Mathematics-I customized syllabus: Chapter 1 uses Exercises 1.1, 1.2 and 1.3. This is a different selection from the BISE ALP.'):chapter.scope;
- const sources=`## Sources and syllabus\n\n[Supplied ${subjectTitle} textbook](${bookUrl(chapter.subject)}), printed pages ${chapter.bookPages.join('-')}. ${course==='dit'?'[Official PBTE DIT second-semester syllabus](https://pbte.edu.pk/Academics/textbooks/2026/DIT/Syllabus%20of%20DIT%2002%20year/2.%20Course%20Contents%20DIT%202nd%20Semester%20First%20Year.pdf), PDF pages 18-23.':'User-supplied PECTAA ALP notification dated 6 November 2026, Annual Examination 2027; '+(chapter.subject==='physics'?'PDF page 33.':chapter.subject==='english'?'PDF page 12.':'PDF page 24.')} Original RayTech study answers; these are not official board marking schemes.`;
+ const sources=`## Sources and syllabus\n\n[Supplied ${subjectTitle} textbook](${bookUrl(chapter.subject)}), printed pages ${chapter.bookPages.join('-')}. ${course==='dit'?'[Official PBTE DIT second-semester syllabus](https://pbte.edu.pk/Academics/textbooks/2026/DIT/Syllabus%20of%20DIT%2002%20year/2.%20Course%20Contents%20DIT%202nd%20Semester%20First%20Year.pdf), PDF pages 18-23.':syllabusSource} Original RayTech study answers; these are not official board marking schemes.`;
  const navigation=`## Choose your study section\n\n[Chapter notes](${guideHref}) | [Solved textbook exercises](${exerciseHref}) | [Independent MCQ practice](${base}/mcqs/?chapter=${chapter.number}) | [Past papers](${base}/past-papers/)`;
  const sourceText=[sources,...(chapter.references||[])].join('\n\n');
  let guide=[navigation,'## Syllabus selection',scope,course==='dit'?chapter.ditNotes:chapter.notes,sourceText].join('\n\n');
@@ -55,17 +70,17 @@ for(const chapter of authored)for(const placement of placements){
  const exerciseContent=exercise.join('\n\n')+'\n';
  for(const [kind,id,title,content,description] of [
   ['notes',guideId,`${placement.label} ${subjectTitle==='Mathematics'&&course==='dit'?'':subjectTitle+' '}Ch ${chapter.number}: ${chapter.title} Notes`.replace(/\s+/g,' ').trim(),guide,chapter.summary],
-  ['exercises',exerciseId,`${placement.label} ${subjectTitle==='Mathematics'&&course==='dit'?'':subjectTitle+' '}Ch ${chapter.number}: Solved Textbook Exercises`.replace(/\s+/g,' ').trim(),exerciseContent,`Work through ${chapter.title} using separately numbered textbook exercise solutions. Follow the ${course==='dit'?'PBTE DIT':'Punjab BISE ALP 2027'} selection, read each method and check numerical results. Exercise answers and source issues are kept separate from independent multiple-choice practice.`]
+  ['exercises',exerciseId,`${placement.label} ${subjectTitle==='Mathematics'&&course==='dit'?'':subjectTitle+' '}Ch ${chapter.number}: Solved Textbook Exercises`.replace(/\s+/g,' ').trim(),exerciseContent,`Work through ${chapter.title} using separately numbered textbook exercise solutions. Follow the ${course==='dit'?'PBTE DIT':syllabusLabel} selection, read each method and check numerical results. Exercise answers and source issues are kept separate from independent multiple-choice practice.`]
  ]){
   const key=id,pdf='/documents/related-studies-2027/'+key+'.pdf';
   output.notes.push({id,classSlug,subjectSlug,chapterNumber:chapter.number,chapterTitle:chapter.title,title,description,resourceKind:kind,pdfUrl:pdf,downloadCount:0,lastUpdated:chapter.reviewedOn||'2026-11-29',content,...(pdfManifest[key]?{fileSize:(pdfManifest[key].bytes/1024).toFixed(0)+' KB'}:{})});
   output.documents.push({key,title,content:description+'\n\n'+content,contentSha256:hash(description+'\n\n'+content),reviewedOn:chapter.reviewedOn||'2026-11-29',kind,course,subject:chapter.subject,sourceSha256});
-  output.noteSeo[id]=`${course==='dit'?'DIT Maths-I':'11th '+(chapter.subject==='physics'?'Physics':chapter.subject==='english'?'English':'Maths')} Ch ${chapter.number} ${kind==='exercises'?'Solved Exercises':'Notes and Examples'}`;
+  output.noteSeo[id]=`${course==='dit'?'DIT Maths-I':'11th '+config.seo} Ch ${chapter.number} ${kind==='exercises'?'Solved Exercises':'Notes and Examples'}`;
  }
  for(const [index,[question,correct,wrong,explanation]] of independent.entries()){
   if(new Set([correct,...wrong]).size!==4)throw Error('Duplicate MCQ options: '+question);
   const correctIndex=createHash('sha256').update(prefix+':'+index).digest()[0]%4,options=[...wrong];options.splice(correctIndex,0,correct);
-  output.mcqs.push({id:`${prefix}-practice-${index+1}`,classSlug,subjectSlug,chapterNumber:chapter.number,topic:`${chapter.title}: independent practice`,createdAt:(chapter.reviewedOn||'2026-11-29')+'T00:00:00.000Z',question,options,correctIndex,explanation:explanation+` Source scope: ${course==='dit'?'PBTE DIT Mathematics-I':'Punjab BISE ALP 2027'}; supplied textbook chapter ${chapter.number}.`});
+  output.mcqs.push({id:`${prefix}-practice-${index+1}`,classSlug,subjectSlug,chapterNumber:chapter.number,topic:`${chapter.title}: independent practice`,createdAt:(chapter.reviewedOn||'2026-11-29')+'T00:00:00.000Z',question,options,correctIndex,explanation:explanation+` Source scope: ${course==='dit'?'PBTE DIT Mathematics-I':syllabusLabel}; supplied textbook chapter ${chapter.number}.`});
  }
  output.coverage.push({subject:chapter.subject,course,chapter:chapter.number,title:chapter.title,exerciseQuestionGroups:rows.length,textbookMcqs:course==='bise2027'?chapter.exerciseMcqs.length:0,independentMcqs:independent.length,guideId,exerciseId});
 }
