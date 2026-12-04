@@ -1,0 +1,51 @@
+{
+  "sourceRevision": "f99a35cbbee9c6a10c8c5d4727ad4d432b178c1c",
+  "artifactRun": null,
+  "newGrade11Pdfs": [
+    {
+      "id": "related-bise2027-physics-ch3-notes",
+      "pdf": "/documents/related-studies-2027/related-bise2027-physics-ch3-notes.pdf",
+      "sha256": "63f68a5b9f5eaf58d768d10eb4365b09c26fbe8cc40baaa18e615f3197a0bcda"
+    },
+    {
+      "id": "related-bise2027-physics-ch3-exercises",
+      "pdf": "/documents/related-studies-2027/related-bise2027-physics-ch3-exercises.pdf",
+      "sha256": "74f0918317200dc6421cf009cd9d6dbb60d4fadc0e497af9dbb3cebfc7953e29"
+    },
+    {
+      "id": "related-bise2027-mathematics-ch3-notes",
+      "pdf": "/documents/related-studies-2027/related-bise2027-mathematics-ch3-notes.pdf",
+      "sha256": "3be0ce34c45c7aa38b5670c04f95eced41318d7a4ed0e029b19e9fe74b859307"
+    },
+    {
+      "id": "related-bise2027-mathematics-ch3-exercises",
+      "pdf": "/documents/related-studies-2027/related-bise2027-mathematics-ch3-exercises.pdf",
+      "sha256": "623d171fbe9c61aa9565186b9a2941e33435350c9bfec81a682844b98612c2c9"
+    },
+    {
+      "id": "related-bise2027-english-ch3-notes",
+      "pdf": "/documents/related-studies-2027/related-bise2027-english-ch3-notes.pdf",
+      "sha256": "62719bf75bf15d3ad9a754b2e904282338c48c2dfc6bd74ecbc94b5fc959224a"
+    },
+    {
+      "id": "related-bise2027-english-ch3-exercises",
+      "pdf": "/documents/related-studies-2027/related-bise2027-english-ch3-exercises.pdf",
+      "sha256": "d23ba9dba3fe50e61e3926cb94b0ad8c5258d737c2eb2708adec1aa3366a7570"
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-notes",
+      "pdf": "/documents/related-studies-2027/related-bise2027-statistics-ch1-notes.pdf",
+      "sha256": "962fa237d66063ad991c96c9558f7d0cc24fb68c31e526d9809c2ada029e6928"
+    },
+    {
+      "id": "related-bise2027-statistics-ch1-exercises",
+      "pdf": "/documents/related-studies-2027/related-bise2027-statistics-ch1-exercises.pdf",
+      "sha256": "8b1bc4903b0d6045971fcf9c85c792cfad338e2056b797c850c167cb883ecf08"
+    }
+  ],
+  "newIndependentMcqs": 120,
+  "newWrittenExerciseGroups": 121,
+  "newTextbookMcqExplanations": 25,
+  "published": false,
+  "state": "Await final document-link-fix artifact; earlier artifacts superseded"
+}

@@ -16,7 +16,11 @@ export function normalizeDocumentInput(value: string, label: string, allowRelati
 export function documentLinks(value?: string, previewValue?: string) {
   const safe = (input?: string) => {
     try {
-      const url = new URL(input || "");
+      const candidate = (input || "").trim();
+      const local = candidate.startsWith('/documents/');
+      if (local && /[\\\u0000-\u0020]/.test(candidate)) return null;
+      const url = local ? new URL(candidate, 'https://raytechinstitute.com') : new URL(candidate);
+      if (local && (url.origin !== 'https://raytechinstitute.com' || !url.pathname.startsWith('/documents/') || !/\.pdf$/i.test(url.pathname))) return null;
       return url.protocol === "https:" &&
         !url.username &&
         !url.password &&

@@ -7,7 +7,7 @@ import {build} from 'esbuild';
 import {chromium} from 'playwright';
 const data=JSON.parse(await fs.readFile('content/related-studies-2027/generated.json','utf8'));
 const dir='artifacts/related-studies-authoring-20261129/browser';await fs.mkdir(dir,{recursive:true});
-const result=await build({stdin:{contents:`import React from 'react';import{createRoot}from'react-dom/client';import{NotesClientView}from'./src/components/educational/NotesClientView';import{PdfDetailClientView}from'./src/components/educational/PdfDetailClientView';import data from'./content/related-studies-2027/generated.json';const path=location.pathname;const note=[...data.notes,...data.papers].find(n=>path.endsWith('/'+n.id+'/'));const subject=path.split('/')[3]||'physics';const cls=path.split('/')[2]||'11th-class';createRoot(document.getElementById('root')).render(note?<PdfDetailClientView backHref={'/classes/'+cls+'/'+subject+'/notes/'} backLabel="All notes and exercises" eyebrow={note.resourceKind==='exercises'?'Solved textbook exercises':note.resourceKind==='study-guide'?'Past-paper study companion':'Chapter notes'} title={note.title} description={note.description} content={note.content} pdfUrl={note.pdfUrl} metadata={[note.chapterTitle||note.board,'Prepared 29 November 2026']} lastUpdated={note.lastUpdated}/>:<NotesClientView classSlug={cls} subjectSlug={subject}/>);`,resolveDir:process.cwd(),loader:'tsx'},bundle:true,jsx:'automatic',format:'iife',platform:'browser',write:false,alias:{'next/link':path.resolve('src/components/StaticLink.tsx')},define:{'process.env.NODE_ENV':'"production"'}});
+const result=await build({stdin:{contents:`import React from 'react';import{createRoot}from'react-dom/client';import{NotesClientView}from'./src/components/educational/NotesClientView';import{PdfDetailClientView}from'./src/components/educational/PdfDetailClientView';import data from'./content/related-studies-2027/generated.json';const path=location.pathname;const note=[...data.notes,...data.papers].find(n=>path.endsWith('/'+n.id+'/'));const subject=path.split('/')[3]||'physics';const cls=path.split('/')[2]||'11th-class';createRoot(document.getElementById('root')).render(note?<PdfDetailClientView backHref={'/classes/'+cls+'/'+subject+'/notes/'} backLabel="All notes and exercises" eyebrow={note.resourceKind==='exercises'?'Solved textbook exercises':note.resourceKind==='study-guide'?'Past-paper study companion':'Chapter notes'} title={note.title} description={note.description} content={note.content} pdfUrl={note.pdfUrl} metadata={[note.chapterTitle||note.board,'Prepared '+(note.lastUpdated||'2026-11-29')]} lastUpdated={note.lastUpdated}/>:<NotesClientView classSlug={cls} subjectSlug={subject}/>);`,resolveDir:process.cwd(),loader:'tsx'},bundle:true,jsx:'automatic',format:'iife',platform:'browser',write:false,alias:{'next/link':path.resolve('src/components/StaticLink.tsx')},define:{'process.env.NODE_ENV':'"production"'}});
 const script=result.outputFiles[0].text;
 execFileSync(process.execPath,['node_modules/tailwindcss/lib/cli.js','-i','src/app/globals.css','-o',dir+'/styles.css'],{stdio:'pipe'});
 const css=await fs.readFile(dir+'/styles.css','utf8');
@@ -28,6 +28,7 @@ try{for(const width of [360,1366])for(const theme of ['light','dark']){
  if(note.subjectSlug==='english'){assert.ok(text.includes('1830'));if(note.resourceKind==='exercises')assert.ok(text.includes('Review required: no suitable listed option'));}
  for(const image of await page.locator('.markdown-article img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(img=>img.decode());}
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,note.id);
+ assert.equal(await page.getByRole('link',{name:'Open PDF',exact:true}).getAttribute('href'),'https://raytechinstitute.com'+note.pdfUrl);
  const response=await page.request.get(base+note.pdfUrl);assert.equal(response.status(),200);assert.ok((await response.body()).subarray(0,5).toString()==='%PDF-');
  if((width===360&&theme==='light')||(width===1366&&theme==='dark'))await page.screenshot({path:dir+'/'+note.id+'-'+width+'-'+theme+'.png'});
 }
@@ -37,6 +38,7 @@ for(const note of data.notes.filter(n=>n.classSlug==='11th-class'&&n.subjectSlug
  assert.ok(text.includes('does not contain a Statistics deletion schedule'));
  assert.ok(text.includes(note.resourceKind==='exercises'?'printed key F conflicts':'Sampling variability'));
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+ assert.equal(await page.getByRole('link',{name:'Open PDF',exact:true}).getAttribute('href'),'https://raytechinstitute.com'+note.pdfUrl);
  const response=await page.request.get(base+note.pdfUrl);assert.equal(response.status(),200);
  assert.ok((await response.body()).subarray(0,5).toString()==='%PDF-');
  if(width===360&&theme==='light')await page.screenshot({path:dir+'/'+note.id+'-mobile.png'});
