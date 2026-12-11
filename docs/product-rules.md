@@ -18,3 +18,9 @@ Applies to every public class MCQ bank and topic practice test, including every 
 10. Keep a read-only answer fallback when JavaScript is unavailable. PDFs remain printable, static MCQs and answer keys.
 
 Secure live competitions and server-graded assessments retain their existing answer-release/access rules; public practice styling must never disclose their private keys early.
+
+## Fixed-size public header, 11 December 2026
+
+Mahad requires the header to remain compact as new books and classes are added. Keep the main navigation task-based and fixed in size: Home, Study, Practice, Boards and Coding. Do not generate header dropdowns from class, subject, book, chapter or MCQ catalogues. New academic resources belong in their study directories and search results.
+
+The public header must not import the academic catalogue. Keep its height independent of book count, including while its compact menu is open. Limit the menu to the viewport with internal scrolling, preserve the real logo and theme choice, use native immediate navigation, and retain keyboard focus, Escape and click-outside dismissal. Search should lead to the existing study finder. Main resources remain open to guests.

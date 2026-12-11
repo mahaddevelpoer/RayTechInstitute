@@ -1,0 +1,9 @@
+{
+  "branch": "codex/reference-design-20261211",
+  "applicationRevision": "83f1d003f6f1bc10b49cefbc74d20d605d0fc9ca",
+  "artifactRun": 48743016519,
+  "localPreview": "http://127.0.0.1:4189",
+  "localBrowserScenarios": 16,
+  "published": false,
+  "state": "Full artifact-only build passed; local redesign candidate, not published"
+}

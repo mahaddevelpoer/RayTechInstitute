@@ -1,0 +1,11 @@
+{
+  "conclusion": "success",
+  "databaseId": 48743016519,
+  "headSha": "83f1d003f6f1bc10b49cefbc74d20d605d0fc9ca",
+  "status": "completed",
+  "url": "https://github.com/mahaddevelpoer/RayTechInstitute/actions/runs/48743016519",
+  "mode": "artifact",
+  "published": false,
+  "headerBrowserScenarios": 16,
+  "exportNavigationScenarios": 4
+}
