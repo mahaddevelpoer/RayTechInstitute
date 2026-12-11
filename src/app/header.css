@@ -1,0 +1,34 @@
+/* Fixed-size navigation, independent of the academic catalogue. */
+.rt-header{position:sticky;top:0;z-index:50;background:var(--bg-card);color:var(--text-main);border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgb(15 23 42 / .035)}
+.rt-header-inner{height:76px;max-width:1280px;margin:auto;padding:0 24px;display:flex;align-items:center;gap:28px}
+.rt-brand{display:flex;align-items:center;gap:10px;min-height:48px;min-width:0;flex-shrink:0;border-radius:6px;text-decoration:none}
+.rt-brand img{height:44px;width:44px;flex-shrink:0;object-fit:contain}
+.rt-brand>span{min-width:0;display:flex;flex-direction:column;gap:3px}
+.rt-brand strong{font-size:17px;line-height:1.3;font-weight:750;letter-spacing:-.025em;color:var(--text-main);white-space:nowrap}
+.rt-brand small{font-size:11px;line-height:1.4;color:var(--text-muted);letter-spacing:.01em}
+.rt-main-nav{display:flex;justify-content:center;align-items:center;gap:4px;flex:1;min-width:0}
+.rt-nav-link{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:6px;font-size:14px;font-weight:600;line-height:1.4;white-space:nowrap;color:var(--text-sub);text-decoration:none;position:relative}
+.rt-nav-link:hover{background:var(--bg-soft);color:var(--link)}
+.rt-nav-link[aria-current=page]{color:var(--link);background:var(--primary-light)}
+.rt-header-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.rt-icon-button,.rt-header .rt-header-theme{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;min-width:48px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--text-sub);transition:background-color .12s,color .12s}
+.rt-icon-button:hover,.rt-header .rt-header-theme:hover{background:var(--bg-soft);color:var(--link);border-color:var(--border)}
+.rt-icon-button[aria-expanded=true]{background:var(--primary-light);color:var(--link)}
+.rt-header .rt-header-theme svg{color:currentColor}
+.rt-header :is(a,button,input):focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+.rt-mobile-menu-icon,.rt-mobile-nav{display:none}
+.rt-menu-panel{position:absolute;right:max(24px,calc((100% - 1232px)/2));top:84px;width:360px;max-width:calc(100vw - 32px);max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;padding:20px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 36px rgb(15 23 42 / .14);scrollbar-gutter:stable}
+.rt-menu-search{padding-bottom:18px;border-bottom:1px solid var(--border)}
+.rt-menu-search label{display:block;margin-bottom:10px;font-weight:650;font-size:14px;color:var(--text-main)}
+.rt-menu-search>div{display:flex;gap:6px}
+.rt-menu-search input{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:6px;background:var(--bg-main);color:var(--text-main);font:inherit;font-size:16px}
+.rt-menu-search input::placeholder{color:var(--text-muted);opacity:1}
+.rt-menu-search button{display:grid;place-items:center;width:48px;min-width:48px;min-height:48px;border:1px solid var(--primary);border-radius:6px;background:var(--primary);color:#fff}
+.rt-menu-search button:hover{background:var(--primary-hover)}
+.rt-more-nav>p{margin:18px 8px 6px;color:var(--text-muted);font-size:12px;font-weight:650}
+.rt-more-nav>a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:10px 8px;border-radius:6px;color:var(--text-sub);font-size:14px;font-weight:550;text-decoration:none}
+.rt-more-nav>a:hover{color:var(--link);background:var(--bg-soft)}
+.rt-more-nav>a svg{color:var(--text-muted);flex-shrink:0}
+@media(max-width:1099px){.rt-header-inner{gap:16px}.rt-main-nav,.rt-desktop-menu-icon{display:none}.rt-mobile-menu-icon{display:block}.rt-mobile-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-block:16px;border-bottom:1px solid var(--border)}.rt-mobile-nav .rt-nav-link{justify-content:flex-start;padding-inline:10px}.rt-mobile-nav .rt-nav-link:last-child{grid-column:1/-1}.rt-menu-panel{right:16px}}
+@media(max-width:479px){.rt-header-inner{padding-inline:16px;gap:8px}.rt-brand{gap:8px;flex:1;min-width:0}.rt-brand img{width:36px;height:36px}.rt-brand strong{font-size:15px}.rt-brand small{display:none}.rt-header-actions{gap:4px}.rt-search-trigger{display:none}.rt-menu-panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){.rt-icon-button,.rt-header .rt-header-theme{transition:none}}
