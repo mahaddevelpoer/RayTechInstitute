@@ -3,6 +3,7 @@ import { siteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import "./globals.css";
 import "./catalog.css";
+import "./header.css";
 import { channelData } from "@/data/channel";
 import { serializeJsonLd, buildSeoTitle } from "@/utils/seo";
 import { ThemeProvider } from "@/hooks/useTheme";
