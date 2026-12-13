@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "builtAt": "2026-12-13T12:43:45.932Z",
+  "revision": "e7f08f696c13b3bea83747e1b5d9faf807caae57",
+  "siteOrigin": "https://raytechinstitute.com",
+  "indexablePages": 499,
+  "sitemapSha256": "e8e9bb0b3e220ceccdad244a56522a65f772e0a5875123cf8170f90cd0af2efa",
+  "learning": {
+    "courses": 2,
+    "languages": 5,
+    "topics": 24
+  },
+  "workflowUrl": "https://github.com/mahaddevelpoer/RayTechInstitute/actions/runs/49110407825"
+}
