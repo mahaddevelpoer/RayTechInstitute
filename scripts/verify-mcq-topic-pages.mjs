@@ -18,6 +18,7 @@ try{for(const width of [360,1366])for(const dark of [false,true]){
  async function visit(path){const r=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:120000});assert.equal(r.status(),200,path);await page.locator('h1').waitFor();await page.waitForFunction(()=>{const b=document.querySelector('.site-header button[aria-label^="Switch to"]');return b&&!b.disabled;},null,{timeout:60000});const toggle=page.getByRole('button',{name:dark?'Switch to dark theme':'Switch to light theme',exact:true});if(await toggle.count())await toggle.click();await page.waitForFunction(v=>document.documentElement.classList.contains('dark')===v,dark);assert.equal(await page.locator('h1').count(),1);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,path+' overflow');}
  await visit('/classes/');assert.equal(await page.locator('.study-card-hit').count(),0);assert.ok(await page.locator('.class-direct-directory a[href="/classes/dit-intermediate/"]').count());
  await page.getByRole('button',{name:'Toggle menu',exact:true}).click();
+ await page.locator('.site-header').getByRole('tab',{name:'More',exact:true}).click();
  assert.equal(await page.locator('.site-header .rt-more-nav>a').count(),7);
  for(const [label,resource] of [['Notes & PDFs','notes'],['Past papers','papers']])assert.equal(await page.getByRole('link',{name:label,exact:true}).getAttribute('href'),`/classes/?resource=${resource}#find-resources`);
  assert.equal(await page.locator('.site-header a[href*="/books/"]').count(),0);

@@ -24,3 +24,7 @@ Secure live competitions and server-graded assessments retain their existing ans
 Mahad requires the header to remain compact as new books and classes are added. Keep the main navigation task-based and fixed in size: Home, Study, Practice, Boards and Coding. Do not generate header dropdowns from class, subject, book, chapter or MCQ catalogues. New academic resources belong in their study directories and search results.
 
 The public header must not import the academic catalogue. Keep its height independent of book count, including while its compact menu is open. Limit the menu to the viewport with internal scrolling, preserve the real logo and theme choice, use native immediate navigation, and retain keyboard focus, Escape and click-outside dismissal. Search should lead to the existing study finder. Main resources remain open to guests.
+
+### Browse-first refinement, 13 December 2026
+
+Mahad requested more than direct search. The bounded Explore panel may offer a small, fixed set of featured class/semester choices and four resource shortcuts. New books must not expand this set automatically. Keep Browse, Search and More in separate accessible tabs and link class/resource choices to the existing filtered study finder. Header height and panel viewport limits remain unchanged.

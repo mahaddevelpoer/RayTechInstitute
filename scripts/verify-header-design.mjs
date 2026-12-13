@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
 import {build} from 'esbuild';
 import {chromium} from 'playwright';
-const root=process.cwd(),folder=path.resolve('artifacts/header-design-20261211');await fs.mkdir(folder,{recursive:true});
+const root=process.cwd(),folder=path.resolve('artifacts/header-design-20261211');await fs.mkdir(folder,{recursive:true});await fs.rm(folder+'/checks.json',{force:true});
 const forward=s=>s.replaceAll('\\','/');
 async function previewBundle(sourceRoot){
  const at=s=>JSON.stringify(forward(path.join(sourceRoot,s)));
@@ -55,29 +55,41 @@ try{
   assert.equal(await page.locator('.rt-main-nav a:visible').count(),width>=1100?5:0);
   if(width>=1100){const tops=await page.locator('.rt-main-nav a').evaluateAll(items=>items.map(i=>i.getBoundingClientRect().top));assert.equal(new Set(tops).size,1);}
   assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('dark')),dark);
-  await menu.click();await header.getByLabel('What are you studying?',{exact:true}).waitFor();assert.equal(await header.getByLabel('What are you studying?',{exact:true}).evaluate(i=>i===document.activeElement),true);
+  await menu.click();await header.getByLabel('Class or semester',{exact:true}).waitFor();assert.equal(await header.getByLabel('Class or semester',{exact:true}).evaluate(i=>i===document.activeElement),true);
+  await header.getByLabel('Class or semester',{exact:true}).selectOption('dit-intermediate');
+  assert.equal(await header.locator('.rt-study-shortcut').count(),4);
+  const direct=header.getByRole('link',{name:'Notes & PDFs Read and revise',exact:true});
+  const directUrl=new URL(await direct.getAttribute('href'),base);assert.equal(directUrl.searchParams.get('class'),'dit-intermediate');assert.equal(directUrl.searchParams.get('resource'),'notes');
   assert.equal((await header.boundingBox()).height,closed.height);
   const panel=await page.locator('.rt-menu-panel').boundingBox();assert.ok(panel.x>=0&&panel.y+panel.height<=height-8);
-  assert.equal(await page.locator('.rt-more-nav>a').count(),7);
+  assert.equal(await page.locator('.rt-more-nav>a').count(),0);
   assert.equal(await page.getByRole('navigation',{name:'Main Navigation',exact:true}).getByRole('link',{name:'Home',exact:true}).getAttribute('aria-current'),'page');
-  for(const item of await header.locator('a:visible,button:visible,input:visible').all()){const box=await item.boundingBox();assert.ok(box.height>=47.9,'Small header touch target');}
+  for(const item of await header.locator('a:visible,button:visible,input:visible,select:visible').all()){const box=await item.boundingBox();assert.ok(box.height>=47.9,'Small header touch target');}
   if((width===1366||width===390)){await page.screenshot({path:`${folder}/menu-${width}-${dark?'dark':'light'}.png`});}
   await page.keyboard.press('Escape');assert.equal(await page.locator('.rt-menu-panel').count(),0);assert.equal(await menu.evaluate(b=>b===document.activeElement),true);
   if(width===1366||width===390)await header.screenshot({path:`${folder}/header-${width}-${dark?'dark':'light'}.png`});
-  await page.keyboard.press('Enter');await header.getByLabel('What are you studying?',{exact:true}).waitFor();
+  await page.keyboard.press('Enter');await header.getByLabel('Class or semester',{exact:true}).waitFor();
   await page.locator('main').click({position:{x:5,y:120},force:true});assert.equal(await page.locator('.rt-menu-panel').count(),0);
-  await menu.click();await header.getByLabel('What are you studying?',{exact:true}).fill('DIT ICT');
+  await menu.click();await header.getByRole('tab',{name:'More',exact:true}).click();assert.equal(await header.locator('.rt-more-nav>a').count(),7);
+  await header.getByRole('tab',{name:'Search',exact:true}).click();await header.getByLabel('What are you studying?',{exact:true}).fill('DIT ICT');
   await Promise.all([page.waitForURL(url=>url.pathname==='/classes/'&&url.searchParams.get('q')==='DIT ICT'),header.getByLabel('What are you studying?',{exact:true}).press('Enter')]);
   await page.getByRole('heading',{name:'Find your class, subject or topic',exact:true}).waitFor();
   await page.waitForFunction(()=>document.querySelector('.rt-main-nav a[href="/classes/"]')?.getAttribute('aria-current')==='page');
   assert.ok(await page.locator('.study-result').count());
   const theme=page.getByRole('button',{name:dark?'Switch to light theme':'Switch to dark theme',exact:true});await theme.click();assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('dark')),!dark);
   await page.reload();await page.waitForFunction(()=>{const b=document.querySelector('.site-header button[aria-label^="Switch to"]');return b&&!b.disabled;});await page.waitForFunction(d=>document.documentElement.classList.contains('dark')===d,!dark);
-  assert.deepEqual(errors,[]);checks.push({width,height,dark,headerHeight:closed.height,primaryLinks:5,secondaryLinks:7,overflow:false,menuWithinViewport:true,escapeFocusRestore:true,outsideDismiss:true,searchSubmitted:true,themePersistence:true,pageErrors:errors});await context.close();
+  assert.deepEqual(errors,[]);checks.push({width,height,dark,headerHeight:closed.height,primaryLinks:5,secondaryLinks:7,overflow:false,menuWithinViewport:true,escapeFocusRestore:true,outsideDismiss:true,classResourceShortcuts:true,searchSubmitted:true,themePersistence:true,pageErrors:errors});await context.close();
  }
- const page=await browser.newPage({viewport:{width:1366,height:900}});await page.goto(base+'/');await page.getByRole('button',{name:'Search study resources',exact:true}).click();await page.setViewportSize({width:360,height:900});await page.keyboard.press('Escape');assert.equal(await page.getByRole('button',{name:'Toggle menu',exact:true}).evaluate(b=>b===document.activeElement),true);
+ const page=await browser.newPage({viewport:{width:1366,height:900}});await page.goto(base+'/');
+ await page.getByRole('button',{name:'Toggle menu',exact:true}).click();await page.getByLabel('Class or semester',{exact:true}).selectOption('11th-class');
+ await page.locator('.rt-study-shortcut').filter({hasText:'MCQ practice'}).click();
+ await page.waitForURL(url=>url.pathname==='/classes/'&&url.searchParams.get('class')==='11th-class'&&url.searchParams.get('resource')==='mcqs');
+ await page.waitForFunction(()=>document.querySelector('.rt-main-nav a[href*="resource=mcqs"]')?.getAttribute('aria-current')==='page');
+ assert.equal(await page.locator('.study-finder select[name="class"]').inputValue(),'11th-class');assert.equal(await page.locator('.study-finder select[name="resource"]').inputValue(),'mcqs');
+ await page.getByRole('button',{name:'Toggle menu',exact:true}).click();assert.equal(await page.getByLabel('Class or semester',{exact:true}).inputValue(),'11th-class');await page.keyboard.press('Escape');
+ await page.goto(base+'/');await page.getByRole('button',{name:'Search study resources',exact:true}).click();await page.setViewportSize({width:360,height:900});await page.keyboard.press('Escape');assert.equal(await page.getByRole('button',{name:'Toggle menu',exact:true}).evaluate(b=>b===document.activeElement),true);
  await page.emulateMedia({reducedMotion:'reduce'});assert.ok(await page.locator('.site-header').evaluate(el=>parseFloat(getComputedStyle(el).transitionDuration)<=0.0001));await page.close();
 }finally{await browser.close();if(!process.argv.includes('--serve'))await new Promise(resolve=>server.close(resolve));}
-const report={scope:'Actual Header, Hero and StudyFinder components in a local preview; not published',baseline,current,scenarios:checks.length,checks};
+const report={checkedAt:new Date().toISOString(),scope:'Actual Header, Hero and StudyFinder components in a local preview; not published',baseline,current,scenarios:checks.length,checks};
 await fs.writeFile(folder+'/checks.json',JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({scenarios:checks.length,allPassed:true,baseline,current,preview:process.argv.includes('--serve')?base:null}));

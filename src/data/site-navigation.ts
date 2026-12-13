@@ -16,6 +16,22 @@ export const MORE_NAVIGATION = [
   { label: 'About RayTech', href: '/about/' },
 ] as const;
 
+// Featured levels stay deliberately bounded. Other/new levels are in All classes.
+export const QUICK_STUDY_LEVELS = [
+  {slug:'11th-class',label:'11th Class'},
+  {slug:'12th-class',label:'12th Class'},
+  {slug:'dit-intermediate',label:'DIT Semester 1'},
+  {slug:'dit-semester-2',label:'DIT Semester 2'},
+] as const;
+
+export function studyShortcutHref(level:string,resource:'notes'|'mcqs'|'papers'|'class'):string {
+  const selected=QUICK_STUDY_LEVELS.some(item=>item.slug===level)?level:'';
+  if(resource==='class')return selected?`/classes/${selected}/`:'/classes/';
+  const params=new URLSearchParams();if(selected)params.set('class',selected);
+  params.set('resource',resource);
+  return '/classes/?'+params.toString()+'#find-resources';
+}
+
 export type MainNavigationKey = typeof MAIN_NAVIGATION[number]['key'];
 export function activeNavigationKey(pathname: string, search = ''): MainNavigationKey | undefined {
   const path = pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
