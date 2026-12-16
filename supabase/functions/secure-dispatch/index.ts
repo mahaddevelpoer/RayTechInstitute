@@ -1,3 +1,4 @@
+import {siteNotices} from '../_shared/site-notices.ts';
 import { validateArticleDraft, validateAiArticleSeo } from '../_shared/article-draft.ts';
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { handleLearningAdmin } from '../_shared/learning-admin.ts';
@@ -638,6 +639,10 @@ serve(async (req) => {
     const admin = await verifyFirebaseAdmin(req);
     if (!admin.ok) return respond({ success: false, error: admin.error || 'Unauthorized.' }, admin.status || 401);
 
+    if(action==='site_notices'){
+      try{return respond({success:true,rows:await siteNotices(Deno.env.get('SUPABASE_URL')||'',serviceRoleKey||'',payload)})}
+      catch{return respond({success:false,error:'Check the Urdu text and refresh notices.'},400)}
+    }
     if (action === 'verify_admin') {
       return respond({ success: true, email: admin.email });
     }

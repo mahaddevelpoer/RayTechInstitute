@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./catalog.css";
 import "./header.css";
+import "./study.css";
+import {NoticeStrip} from "@/components/NoticeStrip";
 import { channelData } from "@/data/channel";
 import { serializeJsonLd, buildSeoTitle } from "@/utils/seo";
 import { ThemeProvider } from "@/hooks/useTheme";
@@ -164,6 +166,7 @@ export default function RootLayout({
           <a className="skip-link" href="#main-content">
             Skip to content
           </a>
+          <NoticeStrip/>
           {children}
           <GooglePreferredSource />
           {/* Global Compiler Mount (Unmounted on /blogs/*, /updates/*, /admin/*) */}

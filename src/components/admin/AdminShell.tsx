@@ -123,6 +123,7 @@ export default function AdminShell({
     { label: "Weekly Competition", href: "/admin/competition", icon: Award },
     { label: "Past Papers", href: "/admin/past-papers", icon: FileCode },
     { label: "Gazettes & Results", href: "/admin/gazettes", icon: Award },
+    { label: "Urdu Notices", href: "/admin/notices", icon: Newspaper },
     { label: "Blogs & Updates", href: "/admin/blogs", icon: Newspaper },
     { label: "Video Quizzes", href: "/admin/videos", icon: Video },
   ];

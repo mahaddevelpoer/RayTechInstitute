@@ -58,6 +58,7 @@ export default function ClassesIndexPage() {
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
 
+        <nav className="rt-universities"><a href="/university/#masters">IUB Masters</a><a href="/university/#undergraduate">IUB Undergraduate</a></nav>
         <Link href="/smart-syllabus/" className="mb-6 inline-flex min-h-12 items-center rounded-md border border-blue-200 px-4 font-semibold">Smart syllabus: subject PDFs and exam guidance</Link>
         <ClassesClientView
           classes={INITIAL_CLASSES.filter(item => item.isActive && INITIAL_SUBJECTS.some(subject => subject.classSlug === item.slug))}

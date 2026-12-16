@@ -1,6 +1,7 @@
 "use client";
 
 import './home.css';
+import {StudyEvent} from '@/components/StudyEvent';
 
 import React, { useEffect, useRef, useState } from "react";
 import { Header } from "@/components/Header";
@@ -54,6 +55,7 @@ export default function HomePage() {
     <div className="home-page relative min-h-screen bg-white text-slate-800 flex flex-col">
       {/* Top Header */}
       <Header />
+      <StudyEvent />
       <StudyResourceStrip />
 
       {/* Main Educational Sections */}
