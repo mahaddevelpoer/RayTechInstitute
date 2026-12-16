@@ -72,7 +72,7 @@ export default function Notices() {
             checked={draft.published}
             onChange={(e) => edit({ ...draft, published: e.target.checked })}
           />{" "}
-          Show on website
+          Show in exam popup
         </label>
         <nav>
           <button

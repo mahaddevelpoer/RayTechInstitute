@@ -12,6 +12,7 @@ const require=createRequire(import.meta.url);
 const books=await loadTypescript('src/utils/chapter-books.ts');
 function component(source,mocks){const module={exports:{}};const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;vm.runInNewContext(code,{module,exports:module.exports,require:id=>id in mocks?mocks[id]:require(id)});return module.exports;}
 const {BookNotesDirectory}=component(await fs.readFile('src/components/educational/BookNotesDirectory.tsx','utf8'),{'@/utils/chapter-books':books});
+const choice=component(await fs.readFile('src/components/ChoiceBar.tsx','utf8'),{});
 const context={classSlug:'dit-intermediate',subjectSlug:'dit-computer-science'};
 const chapters=[{...context,id:'network',chapterNumber:1,title:'Basic Terminologies',isActive:true},{...context,id:'office',chapterNumber:2,title:'MS Office',isActive:true},{...context,id:'word',chapterNumber:3,title:'Microsoft Word 2016',isActive:true}];
 const sourceNote=JSON.parse(await fs.readFile('content/imports/dit-computer-networks-chapter-1-note.json','utf8'));
@@ -55,6 +56,7 @@ test('published notes with a missing chapter stay discoverable; foreign subject 
 });
 
 function componentSource(notes){return component(source,{
+ '@/components/ChoiceBar':choice,
  'next/link':{default:({children,...props})=>React.createElement('a',props,children)},
  '@/data/academicResourceSnapshot':{INITIAL_CLASSES:[{slug:context.classSlug,title:'D.I.T'}],INITIAL_SUBJECTS:[{classSlug:context.classSlug,slug:context.subjectSlug,title:'Computer Science'}],INITIAL_CHAPTERS:chapters,INITIAL_NOTES:notes},
  '@/utils/chapter-books':books,'./BookNotesDirectory':{BookNotesDirectory},

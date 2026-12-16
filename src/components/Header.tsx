@@ -1,5 +1,6 @@
 "use client";
 
+import {ChoiceBar} from "@/components/ChoiceBar";
 import React, { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, FileText, GraduationCap, HelpCircle, LayoutGrid, Menu, Search, X } from 'lucide-react';
@@ -19,7 +20,7 @@ export const Header: React.FC<{ scrollContainer?: React.RefObject<HTMLElement>; 
   const search = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const menuTrigger = useRef<HTMLButtonElement>(null);
-  const levelSelect=useRef<HTMLSelectElement>(null);
+  const levelSelect=useRef<HTMLDivElement>(null);
   const tabs=useRef<Partial<Record<'browse'|'search'|'more',HTMLButtonElement|null>>>({});
   const { hidden, reveal } = useHeaderVisibility(scrollContainer, open);
   const active = location.pathname ? activeNavigationKey(location.pathname, location.search) : undefined;
@@ -41,7 +42,7 @@ export const Header: React.FC<{ scrollContainer?: React.RefObject<HTMLElement>; 
   useEffect(() => {
     if (!open) return;
     if(view==='search')search.current?.focus();
-    else if(view==='browse')levelSelect.current?.focus();
+    else if(view==='browse')levelSelect.current?.querySelector<HTMLButtonElement>('button[aria-pressed=true]')?.focus();
     else tabs.current.more?.focus();
     const dismiss = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
@@ -84,7 +85,7 @@ export const Header: React.FC<{ scrollContainer?: React.RefObject<HTMLElement>; 
       <div role="tabpanel" id={id+'-panel'} aria-labelledby={id+'-'+view}>
       {view==='browse'&&<div className="rt-study-browser">
         <h2>What do you want to study?</h2><p>Choose your class, then open the material you need.</p>
-        <label htmlFor={id+'-level'}>Class or semester</label><select ref={levelSelect} id={id+'-level'} value={level} onChange={event=>setLevel(event.target.value)}><option value="">All classes</option>{QUICK_STUDY_LEVELS.map(item=><option key={item.slug} value={item.slug}>{item.label}</option>)}</select>
+        <div ref={levelSelect}><ChoiceBar label="Class or semester" value={level} onPick={setLevel} options={[{value:'',label:'All classes'},...QUICK_STUDY_LEVELS.map(item=>({value:item.slug,label:item.label}))]}/></div>
         <div className="rt-study-shortcuts">{([
           {key:'notes',title:'Notes & PDFs',detail:'Read and revise',Icon:BookOpen},
           {key:'mcqs',title:'MCQ practice',detail:'Practise one question at a time',Icon:HelpCircle},

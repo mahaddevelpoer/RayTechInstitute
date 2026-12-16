@@ -1,5 +1,6 @@
 "use client";
 
+import {ChoiceBar} from "@/components/ChoiceBar";
 import React, { useState } from "react";
 import Link from "next/link";
 import { INITIAL_GAZETTES, INITIAL_CLASSES } from "@/data/academicResourceSnapshot";
@@ -76,43 +77,9 @@ export function ResultsGazettesClientView() {
               placeholder="Board, title or year"
             />
           </label>
-          <label className="text-sm font-semibold">
-            Board
-            <select
-              className="study-input mt-2"
-              value={board}
-              onChange={(e) => setBoard(e.target.value)}
-            >
-              <option value="all">All boards</option>
-              {BOARDS.map((b) => (
-                <option key={b.name}>{b.name}</option>
-              ))}
-            </select>
-          </label>
-          <label className="text-sm font-semibold">
-            Class
-            <select
-              className="study-input mt-2"
-              value={grade}
-              onChange={(e) => setGrade(e.target.value)}
-            >
-              <option value="all">All classes</option>
-              {Array.from(new Set([...INITIAL_CLASSES.map(c => c.slug), ...INITIAL_GAZETTES.map(g => g.classSlug)])).map(slug => <option key={slug} value={slug}>{INITIAL_CLASSES.find(c => c.slug === slug)?.title || slug.replace(/-/g, ' ')}</option>)}
-            </select>
-          </label>
-          <label className="text-sm font-semibold">
-            Year
-            <select
-              className="study-input mt-2"
-              value={year}
-              onChange={(e) => setYear(e.target.value)}
-            >
-              <option value="all">All years</option>
-              {years.map((y) => (
-                <option key={y}>{y}</option>
-              ))}
-            </select>
-          </label>
+          <ChoiceBar label="Board" limit={5} value={board} onPick={setBoard} options={[{value:'all',label:'All boards'},...BOARDS.map(b=>({value:b.name,label:b.name}))]}/>
+          <ChoiceBar label="Class" value={grade} onPick={setGrade} options={[{value:'all',label:'All classes'},...Array.from(new Set([...INITIAL_CLASSES.map(c=>c.slug),...INITIAL_GAZETTES.map(g=>g.classSlug)])).map(slug=>({value:slug,label:INITIAL_CLASSES.find(c=>c.slug===slug)?.title||slug.replace(/-/g,' ')}))]}/>
+          <ChoiceBar label="Year" value={year} onPick={setYear} options={[{value:'all',label:'All years'},...years.map(y=>({value:String(y),label:String(y)}))]}/>
         </div>
         <div className="mb-4 flex items-center justify-between gap-3">
           <p role="status" className="text-sm text-slate-600">

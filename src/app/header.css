@@ -61,3 +61,20 @@
 @media(max-width:479px){.rt-menu-panel{padding:16px}.rt-study-shortcut{padding:12px;min-height:126px}.rt-shortcut-arrow{right:10px;top:13px}.rt-study-browser h2{font-size:18px}}
 
 @media(max-width:1099px){.rt-mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.rt-mobile-nav .rt-nav-link{grid-column:span 2;justify-content:center;padding-inline:4px;font-size:13px}.rt-mobile-nav .rt-nav-link:nth-last-child(-n+2){grid-column:span 3}}
+
+/* Shared study filters */
+.choice-bar{grid-column:1/-1;min-width:0;color:var(--text-main);margin:4px 0}
+.choice-heading,.choice-options{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.choice-heading{justify-content:space-between;font-weight:650;font-size:14px;margin-bottom:8px}
+.choice-bar .choice-heading button{border:0;background:transparent;color:var(--link);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:4px 6px}
+.choice-bar .choice-options button{display:inline-flex;justify-content:center;align-items:center;gap:5px;min-height:44px;min-width:44px;max-width:100%;padding:8px 14px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-card);font:600 14px/1.4 system-ui;color:var(--text-main);overflow-wrap:anywhere}
+.choice-options button:hover{border-color:var(--link)}
+.choice-bar button[aria-pressed=true]{background:#1654b7;border-color:#1654b7;color:white}
+.choice-bar button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+.choice-bar input[type=search]{width:100%;min-height:46px;margin-bottom:12px}
+.rt-header .choice-options button{min-height:48px;padding:6px 10px;flex:auto}
+.rt-study .choice-bar{margin:16px 0}
+.study-finder .study-finder-form{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.study-finder .study-finder-query{grid-column:1}
+.study-finder .study-finder-reset{grid-column:2;grid-row:1;align-self:end}
+@media(max-width:540px){.choice-bar .choice-options button{font-size:13px;padding:8px 10px;flex-grow:1}.choice-options{gap:6px}.study-finder .study-finder-form{display:flex;flex-direction:column;align-items:stretch}.study-finder .study-finder-reset{align-self:start}}

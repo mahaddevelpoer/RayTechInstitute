@@ -55,8 +55,8 @@ try{
   assert.equal(await page.locator('.rt-main-nav a:visible').count(),width>=1100?5:0);
   if(width>=1100){const tops=await page.locator('.rt-main-nav a').evaluateAll(items=>items.map(i=>i.getBoundingClientRect().top));assert.equal(new Set(tops).size,1);}
   assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('dark')),dark);
-  await menu.click();await header.getByLabel('Class or semester',{exact:true}).waitFor();assert.equal(await header.getByLabel('Class or semester',{exact:true}).evaluate(i=>i===document.activeElement),true);
-  await header.getByLabel('Class or semester',{exact:true}).selectOption('dit-intermediate');
+  await menu.click();await header.getByLabel('Class or semester',{exact:true}).waitFor();assert.equal(await header.getByLabel('Class or semester',{exact:true}).evaluate(i=>i.contains(document.activeElement)&&document.activeElement.getAttribute('aria-pressed')==='true'),true);
+  await header.getByLabel('Class or semester',{exact:true}).locator('[data-value="dit-intermediate"]').click();
   assert.equal(await header.locator('.rt-study-shortcut').count(),4);
   const direct=header.getByRole('link',{name:'Notes & PDFs Read and revise',exact:true});
   const directUrl=new URL(await direct.getAttribute('href'),base);assert.equal(directUrl.searchParams.get('class'),'dit-intermediate');assert.equal(directUrl.searchParams.get('resource'),'notes');
@@ -81,12 +81,12 @@ try{
   assert.deepEqual(errors,[]);checks.push({width,height,dark,headerHeight:closed.height,primaryLinks:5,secondaryLinks:7,overflow:false,menuWithinViewport:true,escapeFocusRestore:true,outsideDismiss:true,classResourceShortcuts:true,searchSubmitted:true,themePersistence:true,pageErrors:errors});await context.close();
  }
  const page=await browser.newPage({viewport:{width:1366,height:900}});await page.goto(base+'/');
- await page.getByRole('button',{name:'Toggle menu',exact:true}).click();await page.getByLabel('Class or semester',{exact:true}).selectOption('11th-class');
+ await page.getByRole('button',{name:'Toggle menu',exact:true}).click();await page.getByLabel('Class or semester',{exact:true}).locator('[data-value="11th-class"]').click();
  await page.locator('.rt-study-shortcut').filter({hasText:'MCQ practice'}).click();
  await page.waitForURL(url=>url.pathname==='/classes/'&&url.searchParams.get('class')==='11th-class'&&url.searchParams.get('resource')==='mcqs');
  await page.waitForFunction(()=>document.querySelector('.rt-main-nav a[href*="resource=mcqs"]')?.getAttribute('aria-current')==='page');
- assert.equal(await page.locator('.study-finder select[name="class"]').inputValue(),'11th-class');assert.equal(await page.locator('.study-finder select[name="resource"]').inputValue(),'mcqs');
- await page.getByRole('button',{name:'Toggle menu',exact:true}).click();assert.equal(await page.getByLabel('Class or semester',{exact:true}).inputValue(),'11th-class');await page.keyboard.press('Escape');
+ assert.equal(await page.locator('.study-finder [aria-label="Class or program"] [aria-pressed=true]').getAttribute('data-value'),'11th-class');assert.equal(await page.locator('.study-finder [aria-label="Resource type"] [aria-pressed=true]').getAttribute('data-value'),'mcqs');
+ await page.getByRole('button',{name:'Toggle menu',exact:true}).click();assert.equal(await page.getByLabel('Class or semester',{exact:true}).locator('[aria-pressed=true]').getAttribute('data-value'),'11th-class');await page.keyboard.press('Escape');
  await page.goto(base+'/');await page.getByRole('button',{name:'Search study resources',exact:true}).click();await page.setViewportSize({width:360,height:900});await page.keyboard.press('Escape');assert.equal(await page.getByRole('button',{name:'Toggle menu',exact:true}).evaluate(b=>b===document.activeElement),true);
  await page.emulateMedia({reducedMotion:'reduce'});assert.ok(await page.locator('.site-header').evaluate(el=>parseFloat(getComputedStyle(el).transitionDuration)<=0.0001));await page.close();
 }finally{await browser.close();if(!process.argv.includes('--serve'))await new Promise(resolve=>server.close(resolve));}

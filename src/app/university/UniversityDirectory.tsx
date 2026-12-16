@@ -1,4 +1,5 @@
 "use client";
+import {ChoiceBar} from "@/components/ChoiceBar";
 import { useEffect, useState } from "react";
 import listings from "./iub.json";
 type Level = "undergraduate" | "masters";
@@ -52,8 +53,9 @@ export function UniversityDirectory() {
     [group, filter] = useState("");
   useEffect(() => {
     function sync() {
-      set(location.hash.slice(1));
-      setType("");
+      const [route, params] = location.hash.slice(1).split("?");
+      set(route);
+      setType(new URLSearchParams(params).get("degree") || "");
       search("");
       filter("");
       window.scrollTo(0, 0);
@@ -78,7 +80,11 @@ export function UniversityDirectory() {
       ? "ADP"
       : p.faculty === "ADP pathways"
       ? "ADP pathways"
-      : p.title.split(" ")[0];
+      : p.title.startsWith("Bachelor in Fine Arts")
+      ? "BFA"
+      : p.title.startsWith("BEd")
+      ? "B.Ed"
+      : p.title.split(" ")[0].replace(/\.$/, "");
   const groups = Array.from(
     new Set(
       rows.filter((p) => !type || type === category(p)).map((p) => p.faculty),
@@ -156,25 +162,9 @@ export function UniversityDirectory() {
               value={query}
               onChange={(e) => search(e.target.value)}
             />
-            <select
-              aria-label="Degree type"
-              value={type}
-              onChange={(e) => {
-                setType(e.target.value);
-                filter("");
-              }}
-            >
-              <option value="">All degree types</option>
-              {types.map((t) => <option key={t}>{t}</option>)}
-            </select>
-            <select
-              aria-label="Faculty or pathway"
-              value={group}
-              onChange={(e) => filter(e.target.value)}
-            >
-              <option value="">All faculties and pathways</option>
-              {groups.map((g) => <option key={g}>{g}</option>)}
-            </select>
+            <ChoiceBar label="Degree type" value={type} options={[{value:'',label:'All degrees'},...types.map(t=>({value:t,label:t}))]} onPick={v=>{setType(v);filter('')}}/>
+            <ChoiceBar key={level+type} label="Faculty or pathway" limit={4} value={group} options={[{value:'',label:'All faculties'},...groups.map(g=>({value:g,label:g.replace(/^Faculty of /,'')}))]} onPick={filter}/>
+            {(!visible.length||query||group||type)&&<button type="button" onClick={()=>{filter('');setType('');search('')}}>Clear filters</button>}
             <p role="status">{visible.length} programmes</p>
             {visible.map((p) => (
               <a

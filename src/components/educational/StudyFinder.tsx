@@ -1,4 +1,5 @@
 'use client';
+import {ChoiceBar} from "@/components/ChoiceBar";
 import {useEffect, useId, useState} from 'react';
 import Link from 'next/link';
 import {ArrowRight, BookOpen, Search} from 'lucide-react';
@@ -35,8 +36,8 @@ export function StudyFinder({classSlug = '',compact=false}: {classSlug?: string;
     <div className="study-finder-intro"><h2 id={id+'-title'}>Find your class, subject or topic</h2><p>Search published study material, then go straight to the notes or practice you need.</p></div>
     <form action="/classes/" method="get" role="search" className="study-finder-form" onSubmit={e=>e.preventDefault()}>
       <div className="study-finder-query"><label htmlFor={id+'-query'}>Subject or topic</label><input id={id+'-query'} type="search" name="q" maxLength={180} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Try ICT, networking, algebra or a chapter title"/></div>
-      <div><label htmlFor={id+'-class'}>Class or program</label><select id={id+'-class'} name="class" value={grade} onChange={e=>setGrade(e.target.value)} disabled={!!classSlug}><option value="">All classes</option>{navigation.classes.filter(c=>navigation.directory.some(s=>s.classSlug===c.slug)).map(c=><option key={c.slug} value={c.slug}>{c.title}</option>)}</select></div>
-      <div><label htmlFor={id+'-resource'}>Resource type</label><select id={id+'-resource'} name="resource" value={resource} onChange={e=>setResource(e.target.value as StudyResource)}><option value="all">All resources</option><option value="notes">Notes & PDFs</option><option value="mcqs">MCQ practice</option><option value="papers">Past papers</option></select></div>
+      {!classSlug&&<ChoiceBar label="Class or program" value={grade} onPick={setGrade} options={[{value:'',label:'All classes'},...navigation.classes.filter(c=>navigation.directory.some(s=>s.classSlug===c.slug)).map(c=>({value:c.slug,label:({ '11th-class':'11th Class','12th-class':'12th Class','dit-intermediate':'DIT Semester 1','dit-semester-2':'DIT Semester 2'} as Record<string,string>)[c.slug]||c.title}))]}/>}
+      <ChoiceBar label="Resource type" value={resource} onPick={v=>setResource(v as StudyResource)} options={[{value:'all',label:'All resources'},{value:'notes',label:'Notes & PDFs'},{value:'mcqs',label:'MCQ practice'},{value:'papers',label:'Past papers'}]}/>
       <button type="button" className="study-finder-reset" onClick={reset}>Clear filters</button>
     </form>
     <p className="study-finder-status" role="status">{showResults?`${matches.length} ${matches.length===1?'subject':'subjects'} with available ${resource==='all'?'study resources':resource==='mcqs'?'MCQ practice':resource==='notes'?'notes':'past papers'}${query?` matching “${query}”`:''}.`:'Search for a subject or topic to see matching resources.'}</p>

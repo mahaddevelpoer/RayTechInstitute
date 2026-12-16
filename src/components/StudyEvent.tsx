@@ -1,82 +1,110 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { BookOpen, GraduationCap, School, X } from "lucide-react";
+import { NoticeStrip } from "./NoticeStrip";
 const key = "raytech:study-event:day";
 const today = () =>
   new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });
+function degrees(level: string, types: string[]) {
+  return types.map((label) => ({
+    label,
+    href: "/university/#" + level + "?degree=" + encodeURIComponent(label),
+  }));
+}
+const groups = [
+  {
+    title: "Masters",
+    icon: GraduationCap,
+    links: degrees("masters", [
+      "MS",
+      "MPhil",
+      "MBA",
+      "MA",
+      "MSc",
+      "MCS",
+      "M.Com",
+      "M.Ed",
+      "MFA",
+    ]),
+  },
+  {
+    title: "Undergraduate",
+    icon: BookOpen,
+    links: degrees("undergraduate", [
+      "BS",
+      "ADP",
+      "BS (5th semester entry)",
+      "BBA",
+      "B.Com",
+      "B.Ed",
+      "BSc",
+      "BFA",
+      "ADP pathways",
+    ]),
+  },
+  {
+    title: "Intermediate",
+    icon: School,
+    links: [["11th Class", "11th-class"], ["12th Class", "12th-class"], [
+      "DIT Semester 1",
+      "dit-intermediate",
+    ], ["DIT Semester 2", "dit-semester-2"]].map(([label, slug]) => ({
+      label,
+      href: "/classes/" + slug + "/",
+    })),
+  },
+];
 export function StudyEvent() {
   const ref = useRef<HTMLDialogElement>(null);
-  const [inter, setInter] = useState(false);
+  const [opened, setOpen] = useState(false);
   useEffect(() => {
     const el = ref.current!;
     try {
       if (localStorage.getItem(key) === today()) return;
     } catch {}
-    if (!location.hash) el.showModal();
+    if (!location.hash) {
+      el.showModal();
+      setOpen(true);
+    }
     return () => el.close();
   }, []);
   return (
     <dialog
-      className="rt-event rt-study"
       ref={ref}
+      className="rt-event rt-study"
       aria-labelledby="event-heading"
+      onClose={() => {
+        if (!ref.current?.open) setOpen(false);
+      }}
     >
-      <button
-        className="rt-close"
-        aria-label="Close"
-        onClick={() => ref.current?.close()}
-      >
-        ×
-      </button>
-      <small>Exam preparation</small>
-      <h2 id="event-heading">
-        {inter ? "Intermediate" : "What are you studying?"}
-      </h2>
-      {inter
-        ? (
-          <>
-            {[["11th Class", "11th-class"], ["12th Class", "12th-class"], [
-              "DIT · Semester 1",
-              "dit-intermediate",
-            ], ["DIT · Semester 2", "dit-semester-2"]].map(([title, path]) => (
-              <a
-                className="rt-choice"
-                key={path}
-                href={"/classes/" + path + "/"}
-              >
-                {title}
-                <strong>→</strong>
-              </a>
+      <div className="event-title">
+        <div>
+          <small>Exam preparation</small>
+          <h2 id="event-heading">Choose your programme</h2>
+        </div>
+        <button
+          type="button"
+          className="rt-close"
+          aria-label="Close"
+          onClick={() => ref.current?.close()}
+        >
+          <X size={21} />
+        </button>
+      </div>
+      {opened && <NoticeStrip />}
+      {groups.map(({ title, icon: Icon, links }) => (
+        <section className="event-level" key={title} aria-label={title}>
+          <h3>
+            <Icon size={20} aria-hidden />
+            {title}
+          </h3>
+          <div>
+            {links.map(({ label, href }) => (
+              <a href={href} key={label}>{label}</a>
             ))}
-            <button onClick={() => setInter(false)}>← All levels</button>
-          </>
-        )
-        : (
-          <>
-            <a className="rt-choice" href="/university/#masters">
-              <div>
-                <h3>Masters</h3>
-                <p>IUB · MS, MPhil, MSc and more</p>
-              </div>
-              <strong>→</strong>
-            </a>
-            <a className="rt-choice" href="/university/#undergraduate">
-              <div>
-                <h3>Undergraduate</h3>
-                <p>IUB · BS and ADP pathways</p>
-              </div>
-              <strong>→</strong>
-            </a>
-            <button className="rt-choice" onClick={() => setInter(true)}>
-              <span>
-                Intermediate<br />
-                <span className="font-normal text-sm">
-                  11th Class, 12th Class and DIT
-                </span>
-              </span>
-              <strong>→</strong>
-            </button>
-          </>
-        )}
+          </div>
+        </section>
+      ))}
       <label>
         <input
           type="checkbox"
@@ -86,8 +114,7 @@ export function StudyEvent() {
               else localStorage.removeItem(key);
             } catch {}
           }}
-        />{" "}
-        Never show again today
+        />Never show again today
       </label>
     </dialog>
   );

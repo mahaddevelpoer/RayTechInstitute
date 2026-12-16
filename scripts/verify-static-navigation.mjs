@@ -29,9 +29,9 @@ try{
    results.push({reproduced:true,url:page.url(),failedPayloadRequests:payloads});
   }else{
    await page.waitForURL(u=>u.pathname===notes&&u.search==='');
-   const chapter=page.getByRole('combobox',{name:/^Chapter/});await chapter.selectOption('5');
-   await page.waitForFunction(()=>document.querySelector('main select')?.value==='5');
-   assert.equal(await chapter.inputValue(),'5');
+   const chapter=page.getByRole('group',{name:'Chapter',exact:true});
+   await chapter.getByRole('button',{name:'Chapter 5',exact:true}).click();
+   await chapter.locator('[data-value="5"][aria-pressed=true]').waitFor();
    assert.equal(await page.locator('main article.edu-card').count(),1);
    assert.match(await page.locator('main article.edu-card h2').innerText(),/Data Analytics/);
    assert.equal(payloads.length,0,'A page click must not wait for an RSC request');
@@ -40,11 +40,11 @@ try{
    await page.screenshot({path:dir+`/${width}-${theme}-chapter5.png`});
    await page.goBack({waitUntil:'domcontentloaded'});await page.waitForURL(base+hub);
    await page.locator(`a[href="${notes}"]`).last().click();await page.waitForURL(base+notes);
-   await page.getByRole('combobox',{name:/^Chapter/}).selectOption('2');
-   await page.waitForFunction(()=>document.querySelector('main select')?.value==='2');assert.equal(await page.getByRole('combobox',{name:/^Chapter/}).inputValue(),'2');
+   await chapter.getByRole('button',{name:'Chapter 2',exact:true}).click();
+   await chapter.locator('[data-value="2"][aria-pressed=true]').waitFor();
    await go(page,base+notes+'index.txt?chapter=5');
    assert.equal(new URL(page.url()).pathname,notes);assert.equal(new URL(page.url()).searchParams.get('chapter'),'5');
-   await page.waitForFunction(()=>document.querySelector('select')?.value==='5');
+   await chapter.locator('[data-value="5"][aria-pressed=true]').waitFor();
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   }
   await context.close();

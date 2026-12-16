@@ -1,5 +1,6 @@
 "use client";
 
+import {ChoiceBar} from "@/components/ChoiceBar";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -113,7 +114,7 @@ export function NotesClientView({
         {bookLayout ? "Choose a book and chapter to find chapter notes and MCQ revision notes. Open a document to read its guide, preview the PDF or revise offline." : "Choose a chapter, read the study guide and open the available document for offline revision."}
       </p>
       <div className="my-6 grid gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
-        {notes.some(note => note.resourceKind === 'exercises') && <label className="text-sm font-semibold text-slate-700">Resource type<select aria-label="Resource type" className="study-input mt-2" value={resourceKind} onChange={event => setResourceKind(event.target.value)}><option value="all">Notes and exercises</option><option value="notes">Chapter notes</option><option value="exercises">Solved textbook exercises</option></select></label>}
+        {notes.some(note=>note.resourceKind==='exercises')&&<ChoiceBar label="Resource type" value={resourceKind} onPick={setResourceKind} options={[{value:'all',label:'Notes and exercises'},{value:'notes',label:'Chapter notes'},{value:'exercises',label:'Solved textbook exercises'}]}/>}
         <label className="text-sm font-semibold text-slate-700">
           Search notes
           <input
@@ -124,22 +125,8 @@ export function NotesClientView({
             placeholder="Chapter name or topic"
           />
         </label>
-        {bookLayout && <label className="text-sm font-semibold text-slate-700">Book<select aria-label="Book" className="study-input mt-2" value={book} onChange={event => { setBook(event.target.value); setChapter('all'); }}><option value="all">All books</option>{books.map(item => <option key={item!.bookId} value={item!.bookId}>{item!.bookTitle}</option>)}</select></label>}
-        <label className="text-sm font-semibold text-slate-700">
-          Chapter
-          <select
-            className="study-input mt-2"
-            value={chapter}
-            onChange={(e) => setChapter(e.target.value)}
-          >
-            <option value="all">All chapters</option>
-            {chapters.filter(number => book === 'all' || directoryChapters.some(item => item.chapterNumber === number && chapterPlacement(item)?.bookId === book)).map((n) => (
-              <option key={n} value={n}>
-                {bookLayout ? chapterDisplayLabel(directoryChapters.find(item => item.chapterNumber === n)!) : `Chapter ${n}`}
-              </option>
-            ))}
-          </select>
-        </label>
+        {bookLayout&&<ChoiceBar label="Book" value={book} onPick={v=>{setBook(v);setChapter('all')}} options={[{value:'all',label:'All books'},...books.map(item=>({value:item!.bookId,label:item!.bookTitle}))]}/>}
+        <ChoiceBar key={book} label="Chapter" value={chapter} onPick={setChapter} options={[{value:'all',label:'All chapters'},...chapters.filter(number=>book==='all'||directoryChapters.some(item=>item.chapterNumber===number&&chapterPlacement(item)?.bookId===book)).map(n=>({value:String(n),label:bookLayout?chapterDisplayLabel(directoryChapters.find(item=>item.chapterNumber===n)!):'Chapter '+n}))]}/>
       </div>
       <p role="status" className="mb-4 text-sm text-slate-600">
         {filtered.length} study{" "}

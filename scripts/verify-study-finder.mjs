@@ -24,7 +24,7 @@ try{
   await page.waitForFunction(()=>document.querySelectorAll('.study-result').length===1);
   assert.ok((await finder.innerText()).includes('Network Topology'));
   await finder.getByRole('button',{name:'Clear filters',exact:true}).click();
-  await finder.getByLabel('Class or program',{exact:true}).selectOption('12th-class');
+  await finder.getByRole('button',{name:'12th Class',exact:true}).click();
   await finder.getByRole('heading',{name:'No published resources match these filters',exact:true}).waitFor();
   assert.equal(await page.locator('.study-result a').count(),0);
   await finder.getByRole('button',{name:'Clear filters',exact:true}).click();
@@ -34,7 +34,7 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   await finder.scrollIntoViewIfNeeded();await page.screenshot({path:`artifacts/study-finder-review/classes-${width}-${dark?'dark':'light'}.png`});
   const link=finder.locator('a[href="/classes/dit-intermediate/dit-ict/mcqs/"]');assert.equal(await link.count(),1);
-  await page.goto(origin+'/',{waitUntil:'domcontentloaded'});await page.locator('.study-quick-find').getByLabel('What are you studying?',{exact:true}).fill('DIT ICT');
+  await page.goto(origin+'/',{waitUntil:'domcontentloaded'});await page.locator('dialog.rt-event[open] .rt-close').click();await page.locator('.study-quick-find').getByLabel('What are you studying?',{exact:true}).fill('DIT ICT');
   await page.waitForFunction(()=>Array.from(document.querySelectorAll('.home-hero-copy,.home-course-preview')).every(node=>Number(getComputedStyle(node).opacity)>.99));
   await page.screenshot({path:`artifacts/study-finder-review/home-${width}-${dark?'dark':'light'}.png`});
   await Promise.all([page.waitForURL('**/classes/?q=DIT+ICT'),page.locator('.study-quick-find').getByRole('button',{name:'Find resources',exact:true}).click()]);
