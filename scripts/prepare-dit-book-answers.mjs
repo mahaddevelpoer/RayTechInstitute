@@ -1,3 +1,4 @@
+import {revisionFor} from '../content/dit/book-answers/revision.mjs';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -21,6 +22,9 @@ for(const key of keys){
   return {printedPage,image:photo.file,imageSha256:photo.sha256,pdfPage:index+1,
    url:`https://raytechinstitute.com/documents/dit/textbook-pages/${doc.file}#page=${index+1}`};
  });
+ const longPath=path.resolve(dir,'long',`${key}.mjs`);
+ let longBank;
+ try{await fs.access(longPath);longBank=(await import(pathToFileURL(longPath).href)).default;}catch(error){if(error.code!=='ENOENT')throw error;}
  const seen=new Set();
  const rows=bank.answers.map(([number,page,question,text])=>{
   if(seen.has(number)||number!==seen.size+1)throw Error(`Exercise numbering: ${key}/${number}`);
@@ -29,16 +33,23 @@ for(const key of keys){
   const sourcePages=key==='python-2'&&number===30?[76,77]:[page];
   const references=referencesFor(sourcePages);
   const notes=(bank.sourceNotes??[]).filter(n=>n.question===number||n.questions?.includes(number)).map(n=>n.text);
-  return {number,question,text,status:text===null?'needs-complete-source':'visually-transcribed',references,notes,
+  const revision=revisionFor(key,number,longBank);
+  if((text===null)!==Boolean(revision))throw Error('Check revision coverage '+key+'/'+number);
+  if(revision)for(const part of revision.parts){
+   part.references=referencesFor(part.pages);
+   part.textSha256=hash(part.text);
+  }
+  return {number,question,text,...(revision?{revision}:{}),status:text===null?'needs-complete-source':'visually-transcribed',references,notes,
    ...(text===null?{}:{textSha256:hash(text)})};
  });
  const ready=rows.filter(r=>r.text!==null).length;
+ const extra=rows.length-ready;
  const name=bank.book==='ict'?'ICT':'Python';
  const pdfUrl=`/documents/dit/book-answers/dit-${key}-textbook-answers.pdf`;
  const sourceUrl=`https://raytechinstitute.com/documents/dit/textbook-pages/${doc.file}`;
  const lines=[
   '## Quick summary: textbook answers',
-  `Study ${ready} English short answers transcribed from the supplied DIT ${name} Chapter ${bank.chapter} textbook photographs. Each answer links to its printed book page. The wording is kept separate from RayTech explanations. Unreadable or missing text is marked pending, with no guessed completions.`,
+  extra?'Revise all '+rows.length+' listed short questions with '+ready+' full exercise answers and '+extra+' sets of selected textbook excerpts or key terms. Follow the page links to check the original wording.':`Study ${ready} English short answers transcribed from the supplied DIT ${name} Chapter ${bank.chapter} textbook photographs. Each answer links to its printed book page. The wording is kept separate from RayTech explanations. Unreadable or missing text is marked pending, with no guessed completions.`,
   `[Download typed textbook answers](https://raytechinstitute.com${pdfUrl}) | [Read the photographed chapter](${sourceUrl})`,
   `**Transcription checked:** 30 November 2026. **Coverage:** ${ready} complete answers; ${rows.length-ready} listed answers need a complete source${bank.missingPages?.length?'; more exercise questions may be on missing pages 35-39':''}. This is an English transcription of the supplied edition, not an official board answer key. Printed spelling and grammar are retained; only line wrapping and whitespace are normalised. Urdu remains available in the source photographs.`,
   '**Remaining source review:** full long-answer passages remain under review. The printed MCQ key below is a transcription and can contain source errors.',
@@ -46,7 +57,13 @@ for(const key of keys){
  ];
  for(const row of rows){
   lines.push(`### Book Q${row.number}. ${row.question}`);
-  lines.push(row.text===null?'**Exact answer pending:** the complete wording is not readable or not supplied.':`> ${row.text}`);
+  if(row.revision){
+   lines.push('**'+row.revision.label+'**');
+   for(const part of row.revision.parts)lines.push('> '+part.text);
+   const refs=new Map(row.revision.parts.flatMap(p=>p.references).map(r=>[r.printedPage,r.url]));
+   lines.push([...refs].map(([n,url])=>'[Revision page '+n+']('+url+')').join(' | '));
+  }
+  lines.push(row.text===null?'**Exercise source:** The full printed answer is incomplete in the photo.':`> ${row.text}`);
   lines.push(row.references.map(r=>`[Book page ${r.printedPage}](${r.url})`).join(' | '));
   for(const note of row.notes)lines.push(`**Source/editorial note, outside the quotation:** ${note}`);
  }
@@ -81,9 +98,6 @@ for(const key of keys){
   const index=doc.pages.indexOf(page);if(index<0)throw Error('Missing examination page');
   return {number,page,question,related,url:`${sourceUrl}#page=${index+1}`};
  });
- const longPath=path.resolve(dir,'long',`${key}.mjs`);
- let longBank;
- try{await fs.access(longPath);longBank=(await import(pathToFileURL(longPath).href)).default;}catch(error){if(error.code!=='ENOENT')throw error;}
  const longAnswers=[];
  if(longBank)for(const [number,ids] of Object.entries(longBank.answers)){
   const exam=examination.find(e=>e.number===Number(number));if(!exam)throw Error(`Unknown long question: ${key}/${number}`);
@@ -125,10 +139,11 @@ for(const key of keys){
   }
  }
  const noteId=bank.book==='ict'?`dit-ict-chapter-${bank.chapter}-${ictSlugs[bank.chapter-1]}`:`dit-complete-python-${bank.chapter}-study-guide`;
- const item={key,noteId,book:bank.book,chapter:bank.chapter,title:bank.title,language:bank.language,reviewedOn:'2026-12-01',shortAnswersReviewedOn:bank.reviewedOn,mcqsReviewedOn:'2026-12-01',
+ const item={key,noteId,book:bank.book,chapter:bank.chapter,title:bank.title,language:bank.language,reviewedOn:extra?'2026-12-16':longBank?.reviewedOn??'2026-12-01',shortAnswersReviewedOn:bank.reviewedOn,mcqsReviewedOn:'2026-12-01',
   bankSha256:hash((await fs.readFile(`${dir}/${key}.mjs`,'utf8')).replace(/\r\n/g,'\n')),sourcePdfSha256:doc.sha256,
   mcqSourceSha256:hash((await fs.readFile(`${dir}/mcqs/${key}.mjs`,'utf8')).replace(/\r\n/g,'\n')),
   ...(longBank?{longSourceSha256:hash((await fs.readFile(longPath,'utf8')).replace(/\r\n/g,'\n'))}:{}),
+  ...(longBank?.examinationStartsNewPage===false?{examinationStartsNewPage:false}:{}),
   sourceUrl,pdfUrl,ready,pending:rows.length-ready,missingPages:bank.missingPages??[],rows,mcqs,missingMcqNumbers,longAnswers,examination,
   content:lines.join('\n\n')};
  chapters.push(item);

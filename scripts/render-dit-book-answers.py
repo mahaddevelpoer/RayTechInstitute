@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 import json
 import shutil
+from datetime import date
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether, PageBreak, Table, TableStyle
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
@@ -32,12 +33,14 @@ def footer(canvas, document):
     canvas.line(48, 40, A4[0]-48, 40)
     canvas.setFont('Helvetica', 8)
     canvas.setFillColor(colors.HexColor('#475569'))
-    canvas.drawString(48, 27, 'raytechinstitute.com | Supplied textbook transcription | 1 December 2026')
+    canvas.drawString(48, 27, 'raytechinstitute.com | Supplied textbook transcription | '+document.review_label)
     canvas.drawRightString(A4[0]-48, 27, f'Page {document.page}')
     canvas.restoreState()
 
 receipt = []
 for chapter in chapters:
+    review_label = date.fromisoformat(chapter['reviewedOn']).strftime('%d %B %Y').lstrip('0')
+    excerpt_review = 'MCQs and mapped excerpts checked on 1 December 2026.' if chapter['reviewedOn'] == '2026-12-01' else f'MCQs checked on 1 December 2026. Mapped excerpts checked on {review_label}.'
     name = 'ICT' if chapter['book'] == 'ict' else 'Python'
     story = [para(f'DIT {name} Chapter {chapter["chapter"]}', 'Title'),
              para(chapter['title'], 'Heading1'),
@@ -45,12 +48,20 @@ for chapter in chapters:
              para(f'{chapter["ready"]} complete short answers; {chapter["pending"]} listed short answers pending. Short-answer wording checked against supplied photographs on 30 November 2026.'),
              para('The quotations retain the supplied book wording, spelling and grammar. Only whitespace and line wrapping are normalised. This is not an official PBTE answer key. Urdu text remains in the photographed source PDF. A transcription is not an independent factual endorsement.'),
              link('Read the photographed chapter and Urdu text', chapter['sourceUrl']),
-             para(f'{len(chapter["mcqs"])} printed MCQs follow the short answers. The printed key is transcribed, not independently validated. {len(chapter["longAnswers"])} long questions have mapped textbook excerpts, including {sum(a["coverage"] == "partial-source" for a in chapter["longAnswers"])} with partial source coverage. MCQs and mapped excerpts checked on 1 December 2026. Other body passages remain under review. Original RayTech explanations are separate.', 'Source')]
+             para(f'{len(chapter["mcqs"])} printed MCQs follow the short answers. The printed key is transcribed, not independently validated. {len(chapter["longAnswers"])} long questions have mapped textbook excerpts, including {sum(a["coverage"] == "partial-source" for a in chapter["longAnswers"])} with partial source coverage. {excerpt_review} Other body passages remain under review. Original RayTech explanations are separate.', 'Source')]
+    if chapter['pending']:
+        story[3] = para(f"All {len(chapter['rows'])} listed questions have revision material. {chapter['ready']} complete exercise answers and {chapter['pending']} selections of textbook passages or key terms are included.")
     if chapter['missingPages']:
         story.append(para('Incomplete exercise: printed pages 35-39 are missing. Additional questions and the continuation of Q4 are not reconstructed.', 'Source'))
     for row in chapter['rows']:
         elements = [para(f'Book Q{row["number"]}. {row["question"]}', 'Question')]
-        elements.append(para(row['text'] if row['text'] is not None else 'Exact answer pending: a complete readable source is required.'))
+        if 'revision' in row:
+            revision = row['revision']
+            elements.append(para(revision['label'], 'Source'))
+            elements.extend(para(part['text']) for part in revision['parts'])
+            refs = {r['printedPage']:r['url'] for part in revision['parts'] for r in part['references']}
+            elements.extend(link(f'Revision page {n}', url) for n,url in refs.items())
+        elements.append(para(row['text'] if row['text'] is not None else 'The original exercise answer is only partly visible.'))
         elements.extend(link(f'Source: printed book page {r["printedPage"]}', r['url']) for r in row['references'])
         elements.extend(para('Source/editorial note (outside the quotation): '+n, 'Source') for n in row['notes'])
         story.append(KeepTogether(elements))
@@ -82,7 +93,8 @@ for chapter in chapters:
                     *[link(f'Source: printed book page {r["printedPage"]}',r['url']) for r in section['references']],
                     *[para('Source/editorial note: '+n,'Source') for n in section['notes']]]))
     if chapter['examination']:
-        story.append(PageBreak())
+        if chapter.get('examinationStartsNewPage', True):
+            story.append(PageBreak())
         intro = [para('Printed examination questions', 'Heading1'),
                  para('Related short answers are revision pointers. Mapped excerpts, where available, appear in the preceding long-answer section. Other full passages remain under review. This is not an official marking scheme.')]
         for index, e in enumerate(chapter['examination']):
@@ -98,14 +110,18 @@ for chapter in chapters:
             story.append(KeepTogether((intro if index == 0 else [])+elements))
     file = ROOT / ('public'+chapter['pdfUrl'])
     file.parent.mkdir(parents=True, exist_ok=True)
-    SimpleDocTemplate(str(file), pagesize=A4, leftMargin=48, rightMargin=48, topMargin=45, bottomMargin=54,
+    document = SimpleDocTemplate(str(file), pagesize=A4, leftMargin=48, rightMargin=48, topMargin=45, bottomMargin=54,
                       title=f'DIT {name} Chapter {chapter["chapter"]}: Textbook Answers', author='RayTech Institute',
-                      invariant=1).build(story, onFirstPage=footer, onLaterPages=footer)
+                      invariant=1)
+    document.review_label = review_label
+    document.build(story, onFirstPage=footer, onLaterPages=footer)
     pdf = PdfReader(file)
     for index, page in enumerate(pdf.pages):
         assert len(page.extract_text().split()) > 25, f'Blank or nearly empty PDF page: {chapter["key"]}/{index+1}'
     text = ' '.join(' '.join(p.extract_text().split()) for p in pdf.pages)
     for row in chapter['rows']:
+        for part in row.get('revision', {}).get('parts', []):
+            assert ' '.join(part['text'].split()) in text, part
         if row['text'] is not None:
             assert ' '.join(row['text'].split()) in text, f'PDF quotation differs: {chapter["key"]}/Q{row["number"]}'
     for q in chapter['mcqs']:

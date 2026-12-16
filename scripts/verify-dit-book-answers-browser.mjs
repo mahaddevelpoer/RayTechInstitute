@@ -25,7 +25,7 @@ const server=http.createServer(async(req,res)=>{try{
  res.setHeader('content-type','text/html');res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/styles.css"><div id="root"></div><script src="/app.js"></script></html>');
 }catch{res.statusCode=404;res.end('Not found');}});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const base='http://127.0.0.1:'+server.address().port;
-const browser=await chromium.launch({...(process.platform==='win32'?{channel:'msedge'}:{}),headless:true});
+const browser=await chromium.launch({...(process.platform==='win32'?{channel:process.env.DIT_BROWSER_CHANNEL||'msedge'}:{}),headless:true});
 const checks=[];const checkedDownloads=new Set();
 try{for(const width of [360,1366])for(const theme of ['light','dark']){
  const page=await browser.newPage({viewport:{width,height:960},colorScheme:theme});const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -36,8 +36,9 @@ try{for(const width of [360,1366])for(const theme of ['light','dark']){
   await page.getByRole('heading',{name:'Textbook short questions and printed answers',exact:true}).waitFor();
   assert.equal(await page.locator('h1').count(),1);
   const quotes=await page.locator('.markdown-article blockquote').allTextContents();
-  assert.deepEqual(quotes.slice(0,bank.ready).map(t=>t.trim()),bank.rows.filter(r=>r.text!==null).map(r=>r.text));
-  assert.deepEqual(quotes.slice(bank.ready).map(t=>t.trim()),bank.longAnswers.flatMap(a=>a.sections.map(s=>s.text)));
+  const short=bank.rows.flatMap(r=>r.text?[r.text]:r.revision.parts.map(p=>p.text));
+  assert.deepEqual(quotes.slice(0,short.length).map(t=>t.trim()),short);
+  assert.deepEqual(quotes.slice(short.length).map(t=>t.trim()),bank.longAnswers.flatMap(a=>a.sections.map(s=>s.text)));
   await page.getByRole('heading',{name:'Printed MCQs and textbook key',exact:true}).waitFor();
   assert.equal(await page.locator('.markdown-article h3').filter({hasText:/^Book MCQ \d+\./}).count(),bank.mcqs.length);
   const articleText=await page.locator('.markdown-article').textContent();
@@ -51,7 +52,7 @@ try{for(const width of [360,1366])for(const theme of ['light','dark']){
    if(!checkedDownloads.has(local)){const response=await page.request.get(local);assert.equal(response.status(),200);checkedDownloads.add(local);await response.dispose();}
   }
   const anchors=await page.locator('.markdown-article a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
-  for(const row of bank.rows)for(const r of row.references)assert.ok(anchors.includes(r.url));
+  for(const row of bank.rows)for(const r of [...row.references,...(row.revision?.parts.flatMap(p=>p.references)??[])])assert.ok(anchors.includes(r.url));
   for(const answer of bank.longAnswers){
    for(const section of answer.sections)for(const r of section.references)assert.ok(anchors.includes(r.url));
    for(const note of answer.notes)assert.ok(articleText.includes(note));
