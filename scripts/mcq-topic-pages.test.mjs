@@ -51,6 +51,7 @@ test('five DIT book destinations preserve every source question and separate Off
  const source=catalog.INITIAL_MCQS.filter(q=>q.classSlug==='dit-intermediate');
  assert.equal(assigned.length,source.length);assert.equal(new Set(assigned).size,source.length);assert.equal(JSON.stringify(subjects),original);
  const mocks={
+  './ChapterCards':{ChapterCards:()=>null}, // Metadata and static params do not render the chapter list.
   '@/data/staticCatalog':catalog,'@/utils/student-subjects':student,'@/utils/mcq-topics':helpers,
   '@/utils/seo':await loadTypescript('src/utils/seo.ts'),'@/utils/social-metadata':await loadTypescript('src/utils/social-metadata.ts'),
   '@/lib/site':{siteUrl:path=>'https://raytechinstitute.com'+path},
