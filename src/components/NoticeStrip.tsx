@@ -10,7 +10,7 @@ export type Notice = {
 };
 export function NoticeStrip() {
   const path = usePathname();
-  const [rows, set] = useState<Notice[]>([]);
+  const [rows, set] = useState<Pick<Notice, "id" | "message" | "breaking">[]>([]);
   const [index, change] = useState(0);
   const [paused, pause] = useState(false);
   const admin = path.startsWith("/admin");
@@ -19,13 +19,13 @@ export function NoticeStrip() {
     let active = true;
     async function refresh() {
       try {
-        const { supabase } = await import("@/lib/supabase");
-        const { data, error } = await supabase.from("site_notices").select("*")
-          .eq("published", true).order("breaking", { ascending: false }).order(
-            "updated_at",
-            { ascending: false },
-          );
-        if (active && !error && data) set(data);
+        const base = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://btxrkhwyugzliswznkpx.supabase.co';
+        const response = await fetch(new URL('/functions/v1/public-notices', base), {
+          credentials: 'omit', signal: AbortSignal.timeout(10000),
+        });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (active && Array.isArray(data)) set(data);
       } catch {}
     }
     void refresh();

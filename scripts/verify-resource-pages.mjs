@@ -18,6 +18,7 @@ try{
   await page.setViewportSize({width,height:900});
   for(const route of routes){
    const response=await page.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,route);await page.locator('h1').waitFor();assert.equal(await page.locator('h1').count(),1,route);
+   if(route==='/')await page.locator('dialog.rt-event[open] .rt-close').click();
    await ensureTheme(page,dark);await page.waitForTimeout(route==='/'?800:200);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,`overflow: ${route} at ${width}`);
    const main=page.locator('#main-content').first();assert.ok((await main.innerText()).trim().length>70,route);
