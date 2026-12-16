@@ -32,6 +32,8 @@ try{
   assert.equal(await page.evaluate(()=>!!(document.querySelector('.lesson-opening').compareDocumentPosition(document.querySelector('.lesson-attached-videos'))&Node.DOCUMENT_POSITION_FOLLOWING)),true);
  }
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});await page.setViewportSize({width:1366,height:900});
+ await page.locator('dialog.rt-event[open] .rt-close').click();
+ await page.locator('dialog.rt-event').waitFor({state:'hidden'});
  const strip=page.getByRole('navigation',{name:'Class study shortcuts',exact:true});
  assert.doesNotMatch(await page.locator('.site-header').innerText(),/11th|12th|1st year|2nd year/i);
  assert.equal(await strip.locator('.study-strip-group').count(),1);
