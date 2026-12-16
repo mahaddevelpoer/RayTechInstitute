@@ -76,6 +76,7 @@ export default function Notices() {
         </label>
         <nav>
           <button
+            type="submit"
             disabled={busy || !/[ء-ی]/.test(draft.message) ||
               /[a-zA-Z]/.test(draft.message)}
           >
