@@ -1,0 +1,62 @@
+name: Redirect legacy Firebase Hosting to RayTech Pages
+on:
+  push:
+    branches: [codex/firebase-redirect-20261217]
+permissions:
+  contents: read
+jobs:
+  redirect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Confirm Cloudflare is serving the target
+        run: |
+          curl -fsS -D headers https://raytechinstitute.com/deployment.json > manifest
+          grep -iq '^x-raytech-hosting: cloudflare-pages' headers
+          grep -q '1543805acab08866a3646dfd1b69d6366a1eb6a5' manifest
+          npm install -g firebase-tools@15.0.0 --no-audit --no-fund
+      - name: Configure only the old hosting site
+        run: |
+          mkdir redirect
+          echo 'Visit https://raytechinstitute.com/' > redirect/index.html
+          cat > firebase.json <<'JSON'
+          {"hosting":{"site":"raytechinstitute","public":"redirect","redirects":[
+            {"source":"/","destination":"https://raytechinstitute.com/","type":301},
+            {"source":"/:path*","destination":"https://raytechinstitute.com/:path","type":301}
+          ]}}
+          JSON
+          cat > verify.sh <<'SH'
+          set -eu
+          for path in / /classes/ /classes/11th-class/computer-science/notes/; do
+            got=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 15 "$1$path")
+            echo "$got"
+            test "$got" = "301 https://raytechinstitute.com$path"
+          done
+          test "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$1/__/auth/handler")" = 200
+          SH
+      - name: Validate redirect on an expiring preview before publishing
+        env:
+          HOSTING_CREDENTIAL: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_RAYTECHINSTITUTE }}
+        run: |
+          set -eu
+          umask 077
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/hosting.json"
+          printf '%s' "$HOSTING_CREDENTIAL" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          unset HOSTING_CREDENTIAL
+          firebase hosting:channel:deploy redirect-check --expires 1d --no-authorized-domains --project raytechinstitute --non-interactive --json > result.json || { jq -r '.error' result.json; exit 1; }
+          url=$(jq -er '.result.raytechinstitute.url' result.json)
+          [[ "$url" == https://raytechinstitute--redirect-check-*.web.app ]]
+          for i in 1 2 3 4; do
+            if bash verify.sh "$url"; then exit 0; fi
+            sleep 6
+          done
+          exit 1
+      - name: Release only the two default Firebase Hosting addresses
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/hosting.json
+        run: |
+          firebase deploy --only hosting --project raytechinstitute --non-interactive
+          sleep 6
+          bash verify.sh https://raytechinstitute.web.app
+          bash verify.sh https://raytechinstitute.firebaseapp.com
+
