@@ -4,7 +4,7 @@ import {ChoiceBar} from "@/components/ChoiceBar";
 import React, { useState } from "react";
 import Link from "next/link";
 import { INITIAL_GAZETTES, INITIAL_CLASSES } from "@/data/academicResourceSnapshot";
-import { BOARDS } from "@/data/boards";
+
 import { BoardDirectory } from "./BoardDirectory";
 import { PdfResourceActions } from "./PdfResourceActions";
 import { sanitizeUrl } from "@/utils/security";
@@ -77,8 +77,8 @@ export function ResultsGazettesClientView() {
               placeholder="Board, title or year"
             />
           </label>
-          <ChoiceBar label="Board" limit={5} value={board} onPick={setBoard} options={[{value:'all',label:'All boards'},...BOARDS.map(b=>({value:b.name,label:b.name}))]}/>
-          <ChoiceBar label="Class" value={grade} onPick={setGrade} options={[{value:'all',label:'All classes'},...Array.from(new Set([...INITIAL_CLASSES.map(c=>c.slug),...INITIAL_GAZETTES.map(g=>g.classSlug)])).map(slug=>({value:slug,label:INITIAL_CLASSES.find(c=>c.slug===slug)?.title||slug.replace(/-/g,' ')}))]}/>
+          <ChoiceBar label="Board" limit={5} value={board} onPick={setBoard} options={[{value:'all',label:'All boards'},...Array.from(new Set(INITIAL_GAZETTES.map(g=>g.board))).sort().map(name=>({value:name,label:name}))]}/>
+          <ChoiceBar label="Class" value={grade} onPick={setGrade} options={[{value:'all',label:'All classes'},...Array.from(new Set(INITIAL_GAZETTES.map(g=>g.classSlug))).map(slug=>({value:slug,label:INITIAL_CLASSES.find(c=>c.slug===slug)?.title||slug.replace(/-/g,' ')}))]}/>
           <ChoiceBar label="Year" value={year} onPick={setYear} options={[{value:'all',label:'All years'},...years.map(y=>({value:String(y),label:String(y)}))]}/>
         </div>
         <div className="mb-4 flex items-center justify-between gap-3">
@@ -134,7 +134,7 @@ export function ResultsGazettesClientView() {
           </div>
         )}
       </section>
-      <BoardDirectory />
+      <div id="board-directory" className="scroll-mt-24"><BoardDirectory /></div>
     </>
   );
 }

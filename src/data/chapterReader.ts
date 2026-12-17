@@ -54,6 +54,7 @@ export const reader = studentSubjects(INITIAL_SUBJECTS).flatMap((book) => {
       new Map(sections.map((s) => [s.title, s])).values(),
     ).map((s) => ({
       ...s,
+      questions: undefined as typeof quizzes[number]["questions"] | undefined,
       slug: topicSlug(s.title),
       quiz: practice.find((q) =>
         q.title.toLowerCase() ===
@@ -68,14 +69,12 @@ export const reader = studentSubjects(INITIAL_SUBJECTS).flatMap((book) => {
         same.quiz = q.href;
         continue;
       }
-      const explanations = Array.from(
-        new Set(q.questions.map((v) => v.explanation?.trim()).filter(Boolean)),
-      );
       const slug = "practice-" + q.slug;
       topics.push({
         title: q.title,
         slug,
-        body: explanations.map((t) => "- " + t).join("\n"),
+        body: "Choose an answer and press OK to see the explanation. Use Previous to review your answers.",
+        questions: q.questions,
         source: "",
         quiz: q.href,
       });

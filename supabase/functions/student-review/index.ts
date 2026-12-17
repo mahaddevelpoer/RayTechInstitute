@@ -1,3 +1,4 @@
+import {protectPosts} from '../_shared/traffic-guard.ts';
 import { createStudentReviewHandler } from '../_shared/student-review-handler.ts';
 import type { LearningTopic } from '../_shared/learning-types.ts';
 import { topicFromRow } from '../_shared/learning-records.ts';
@@ -16,8 +17,9 @@ async function database(path: string, body?: unknown) {
   return response.json();
 }
 
-Deno.serve(createStudentReviewHandler({
-  origins: (Deno.env.get('ALLOWED_ORIGINS') || 'https://raytechinstitute.web.app,https://raytechinstitute.firebaseapp.com,http://localhost:3000,http://127.0.0.1:3000').split(',').map(s => s.trim()).filter(Boolean),
+const origins = (Deno.env.get('ALLOWED_ORIGINS') || 'https://raytechinstitute.web.app,https://raytechinstitute.firebaseapp.com,http://localhost:3000,http://127.0.0.1:3000').split(',').map(s => s.trim()).filter(Boolean);
+Deno.serve(protectPosts(createStudentReviewHandler({
+  origins,
   firebase: { projectId: 'raytechinstitute', webApiKey: Deno.env.get('FIREBASE_WEB_API_KEY') || '' },
   openRouterKey: studentReviewKey(name => Deno.env.get(name)),
   async reserveQuota(uid) {
@@ -30,4 +32,4 @@ Deno.serve(createStudentReviewHandler({
     if (!r) return null;
     return topicFromRow(r);
   },
-}));
+}), origins, 90));

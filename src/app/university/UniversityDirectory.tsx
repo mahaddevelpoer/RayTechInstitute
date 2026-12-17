@@ -100,7 +100,7 @@ export function UniversityDirectory() {
   return (
     <>
       <small>{uni.name}</small>
-      <h1>{node?.title || "University programmes"}</h1>
+      <h1>{node?.title || "IUB programme directory"}</h1>
       <nav>
         {(["masters", "undergraduate"] as const).map((k) => (
           <a
@@ -152,7 +152,7 @@ export function UniversityDirectory() {
         : (
           <>
             <p>
-              Browse study pathways and examination routes. Listings do not
+              Browse programme names and examination routes. Semester outlines are in preparation. Listings do not
               confirm current admissions.
             </p>
             <input

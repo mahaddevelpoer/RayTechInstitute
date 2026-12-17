@@ -1,3 +1,4 @@
+import { TopicMCQPractice } from "@/components/educational/TopicMCQPractice";
 import { reader } from "@/data/chapterReader";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -43,10 +44,15 @@ export default async function Reader(
             <>
               <nav>
                 {t.source && <a href={t.source}>Full notes</a>}
-                {t.quiz && <a href={t.quiz}>MCQ practice</a>}
+                {!t.questions && t.quiz && <a href={t.quiz}>MCQ practice</a>}
               </nav>
-              {!t.source && <h2>Review from practice answers</h2>}
-              {t.body && <MarkdownRenderer content={t.body} />}
+              {!t.source && <h2>Practice with explanations</h2>}
+              {t.questions ? (
+                <>
+                  <p>{t.body}</p>
+                  <TopicMCQPractice questions={t.questions} />
+                </>
+              ) : <MarkdownRenderer content={t.body} />}
               <nav>
                 {i > 0 && <a href={url(i - 1)}>← Previous topic</a>}
                 {i + 1 < c.topics.length && (

@@ -10,3 +10,14 @@ ALLOWED_ORIGINS = "https://raytechinstitute.com,https://raytechinstitute.web.app
 [triggers]
 # Every five minutes: maintenance followed by opted-in winner notifications.
 crons = ["*/5 * * * *"]
+
+# Per Cloudflare location, separate shared-network budgets for reads and writes.
+[[ratelimits]]
+name = "READ_BURST"
+namespace_id = "76101"
+simple = { limit = 900, period = 10 }
+
+[[ratelimits]]
+name = "WRITE_BURST"
+namespace_id = "76102"
+simple = { limit = 300, period = 10 }

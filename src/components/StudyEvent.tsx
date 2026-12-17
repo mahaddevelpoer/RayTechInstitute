@@ -57,18 +57,33 @@ const groups = [
 export function StudyEvent() {
   const ref = useRef<HTMLDialogElement>(null);
   const [opened, setOpen] = useState(false);
+  const show = () => {
+    if(ref.current && !ref.current.open){
+      ref.current.showModal();
+      setOpen(true);
+    }
+  };
   useEffect(() => {
     const el = ref.current!;
     try {
       if (localStorage.getItem(key) === today()) return;
     } catch {}
-    if (!location.hash) {
+    if (!location.hash && window.matchMedia("(min-width: 900px)").matches) {
       el.showModal();
       setOpen(true);
     }
     return () => el.close();
   }, []);
   return (
+    <>
+    <div className="programme-bar">
+      <button type="button" className="programme-open" aria-haspopup="dialog" onClick={show}>
+        <GraduationCap size={19} aria-hidden /> Choose programme
+      </button>
+      <a href="/classes/dit-intermediate/">DIT</a>
+      <a href="/classes/11th-class/">11th</a>
+      <a href="/university/#masters">IUB</a>
+    </div>
     <dialog
       ref={ref}
       className="rt-event rt-study"
@@ -105,7 +120,7 @@ export function StudyEvent() {
           </div>
         </section>
       ))}
-      <label>
+      <label className="programme-day">
         <input
           type="checkbox"
           onChange={(e) => {
@@ -117,5 +132,6 @@ export function StudyEvent() {
         />Never show again today
       </label>
     </dialog>
+    </>
   );
 }

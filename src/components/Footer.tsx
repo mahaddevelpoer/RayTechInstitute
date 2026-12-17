@@ -39,25 +39,27 @@ export const Footer: React.FC = () => {
             <ul className="space-y-1.5 text-xs text-slate-400">
               <li><Link href="/email-preferences/" className="hover:text-white transition-colors">Notification preferences</Link></li>
               <li><Link href="/courses/" className="hover:text-white transition-colors">Programming courses</Link></li>
+              <li><Link href="/competition/" className="hover:text-white transition-colors">MCQ challenges and rules</Link></li>
+              <li><Link href="/#contact" className="hover:text-white transition-colors">Report a correction</Link></li>
               <li><Link href="/quizzes/" className="hover:text-white transition-colors">Programming topic tests</Link></li>
               <li>
-                <Link href="/classes" className="hover:text-white transition-colors">
+                <Link href="/classes/" className="hover:text-white transition-colors">
                   Classes &amp; Study Notes
                 </Link>
               </li>
               <li>
-                <Link href="/classes/" className="hover:text-white transition-colors">
+                <Link href="/classes/?resource=mcqs#find-resources" className="hover:text-white transition-colors">
                   Online MCQs Test
                 </Link>
               </li>
               <li>
-                <Link href="/classes/" className="hover:text-white transition-colors">
+                <Link href="/classes/?resource=papers#find-resources" className="hover:text-white transition-colors">
                   Board Past Papers
                 </Link>
               </li>
               <li>
-                <Link href="/blogs" className="hover:text-white transition-colors">
-                  Date Sheets &amp; Alerts
+                <Link href="/blogs/" className="hover:text-white transition-colors">
+                  Education updates
                 </Link>
               </li>
             </ul>
@@ -69,26 +71,8 @@ export const Footer: React.FC = () => {
               Punjab Boards &amp; Gazettes
             </h2>
             <ul className="space-y-1.5 text-xs text-slate-400">
-              <li>
-                <Link href="/results-gazettes" className="footer-board-link font-medium transition-colors">
-                  BISE Lahore Gazettes
-                </Link>
-              </li>
-              <li>
-                <Link href="/results-gazettes" className="hover:text-white transition-colors">
-                  BISE Gujranwala Gazettes
-                </Link>
-              </li>
-              <li>
-                <Link href="/results-gazettes" className="hover:text-white transition-colors">
-                  BISE Rawalpindi &amp; Multan
-                </Link>
-              </li>
-              <li>
-                <Link href="/results-gazettes" className="hover:text-white transition-colors">
-                  FBISE Federal Board
-                </Link>
-              </li>
+              <li><Link href="/results-gazettes/" className="footer-board-link font-medium transition-colors">Available result gazettes</Link></li>
+              <li><Link href="/results-gazettes/#board-directory" className="hover:text-white transition-colors">Official board websites</Link></li>
             </ul>
           </div>
 

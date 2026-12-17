@@ -14,11 +14,12 @@ import {studentSubjects,studentSubjectChapters} from '@/utils/student-subjects';
 
 export function SubjectDirectory({grade,subjects,jsonLd}:{grade:ClassItem;subjects:SubjectItem[];jsonLd:unknown}){
  const choices=studentSubjects(subjects);
+ const published=[...INITIAL_NOTES,...INITIAL_MCQS,...INITIAL_PAST_PAPERS].some(row=>row.classSlug===grade.slug);
  return <div className="academic-page"><Header/><main id="main-content" className="page-main" tabIndex={-1}>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(jsonLd)}}/>
   <nav className="breadcrumb"><Link prefetch={false} href="/classes/">Classes</Link><span>/</span><span>{grade.title}</span></nav>
-  <div className="directory-intro"><h1>{grade.title}</h1><p>Choose your subject, or go straight to its notes, MCQs or papers.</p></div>
-  {grade.slug==='dit-intermediate'&&<p className="directory-syllabus-link"><Link prefetch={false} href="/classes/dit-intermediate/syllabus/">Syllabus and printable study banks</Link></p>}
+  <div className="directory-intro"><h1>{grade.title}</h1><p>{published?'Choose your subject, or go straight to its notes, MCQs or papers.':'Study materials for this class are in preparation.'}</p>{!published&&<Link prefetch={false} href="/classes/">Browse available classes</Link>}</div>
+  {grade.slug==='dit-intermediate'&&<p className="directory-syllabus-link"><Link prefetch={false} href="/classes/dit-intermediate/syllabus/">Syllabus and printable study banks</Link> <Link prefetch={false} href="/classes/dit-intermediate/dit-computer-science/notes/">Browse MS Office and Computer Networks notes</Link></p>}
   <div className="subject-directory">{choices.map(choice=>{
    const numbers=studentSubjectChapters(choice,INITIAL_CHAPTERS);
    const same=(r:{classSlug:string;subjectSlug:string})=>r.classSlug===choice.classSlug&&r.subjectSlug===choice.subjectSlug;
@@ -26,7 +27,9 @@ export function SubjectDirectory({grade,subjects,jsonLd}:{grade:ClassItem;subjec
    const mcqs=INITIAL_MCQS.filter(q=>same(q)&&(!choice.bookId||numbers.includes(q.chapterNumber))).length;
    const papers=choice.bookId?0:INITIAL_PAST_PAPERS.filter(same).length;
    const syllabus=subjectSyllabus(grade.numericGrade,choice.title);
-   return <section className="subject-directory-item" key={choice.id}><div className="directory-icon"><BookOpen size={25}/></div><div><h2><Link prefetch={false} href={choice.href}>{choice.title}</Link></h2><p>{choice.description}</p><div className="resource-quick-links">{mcqs>0&&<Link prefetch={false} href={choice.mcqsHref}>{mcqs} MCQs</Link>}{notes>0&&<Link prefetch={false} href={choice.notesHref}>{notes} notes</Link>}{papers>0&&choice.papersHref&&<Link prefetch={false} href={choice.papersHref}>{papers} past papers</Link>}{syllabus&&<Link prefetch={false} href={syllabusPath(syllabus)}>Smart syllabus</Link>}{!notes&&!mcqs&&!papers&&<span>Study resources are not published yet.</span>}</div></div><Link prefetch={false} className="directory-open" href={choice.href} aria-label={`Open ${choice.title}`}><ArrowRight size={21}/></Link></section>;
+   const ready=notes+mcqs+papers>0;
+   const coverage=new Set([...INITIAL_NOTES,...INITIAL_MCQS].filter(r=>same(r)&&(!choice.bookId||numbers.includes(r.chapterNumber))).map(r=>r.chapterNumber)).size;
+   return <section className="subject-directory-item"  key={choice.id}><div className="directory-icon"><BookOpen size={25}/></div><div><h2>{ready?<Link prefetch={false} href={choice.href}>{choice.title}</Link>:choice.title}</h2>{ready&&<p>{choice.description}</p>}{coverage>0&&<p>{coverage} {coverage===1?'chapter':'chapters'} with material</p>}<div className="resource-quick-links">{mcqs>0&&<Link prefetch={false} href={choice.mcqsHref}>{mcqs} MCQs</Link>}{notes>0&&<Link prefetch={false} href={choice.notesHref}>{notes} notes</Link>}{papers>0&&choice.papersHref&&<Link prefetch={false} href={choice.papersHref}>{papers} {papers===1?'past paper':'past papers'}</Link>}{syllabus&&<Link prefetch={false} href={syllabusPath(syllabus)}>Smart syllabus</Link>}{!notes&&!mcqs&&!papers&&<span>Study resources are not published yet.</span>}</div></div>{ready&&<Link prefetch={false} className="directory-open" href={choice.href} aria-label={`Open ${choice.title}`}><ArrowRight size={21}/></Link>}</section>;
   })}</div>
   {!choices.length&&<div className="directory-empty"><h2>No subjects published yet</h2><p>Choose another class while its subjects are prepared.</p><Link prefetch={false} className="learn-button" href="/classes/">All classes</Link></div>}
  </main><Footer/></div>;

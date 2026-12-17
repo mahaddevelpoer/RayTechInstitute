@@ -23,6 +23,8 @@ export const LectureArchive: React.FC<LectureArchiveProps> = ({
   onFilterChange,
 }) => {
   const [activeFilter, setActiveFilter] = useState<string>(selectedCategoryFilter);
+  const [limit, setLimit] = useState(3);
+  useEffect(() => { setLimit(3); }, [activeFilter]);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   useEffect(() => {
@@ -84,6 +86,7 @@ export const LectureArchive: React.FC<LectureArchiveProps> = ({
     });
   }, [lectures, activeFilter, searchQuery]);
 
+  const visible = filteredLectures.slice(0,limit);
   return (
     <section id="archive" className="py-12 bg-white border-b border-slate-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -99,7 +102,7 @@ export const LectureArchive: React.FC<LectureArchiveProps> = ({
             </p>
           </div>
           <span className="text-xs text-slate-500 font-medium" suppressHydrationWarning>
-            Showing {filteredLectures.length} of {lectures.length} lectures
+            Showing {visible.length} of {filteredLectures.length} lectures
           </span>
         </div>
 
@@ -128,7 +131,7 @@ export const LectureArchive: React.FC<LectureArchiveProps> = ({
               type="text"
               placeholder="Search lectures..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {setLimit(3);setSearchQuery(e.target.value);}}
               className="w-full text-xs bg-white border border-slate-300 rounded px-3 py-1.5 pl-8 focus:outline-none focus:border-navy-600 text-slate-800"
             />
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
@@ -142,9 +145,11 @@ export const LectureArchive: React.FC<LectureArchiveProps> = ({
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredLectures.map((lec) => (
+            {visible.map((lec) => (
               <div
                 key={lec.id}
+                role="button" tabIndex={0} aria-label={lec.title}
+                onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onOpenModal(lec.id);}}}
                 className="edu-card overflow-hidden flex flex-col justify-between group cursor-pointer"
                 onClick={() => onOpenModal(lec.id)}
               >
@@ -194,7 +199,8 @@ export const LectureArchive: React.FC<LectureArchiveProps> = ({
             ))}
           </div>
         )}
-
+        {visible.length < filteredLectures.length && <button type="button" className="btn-outline mt-5" onClick={()=>setLimit(n=>n+6)}>Show more lectures ({filteredLectures.length-visible.length} remaining)</button>}
+        {visible.length > 3 && <button type="button" className="btn-outline mt-5" onClick={()=>{setLimit(3);document.getElementById('archive')?.scrollIntoView();}}>Show fewer</button>}
       </div>
     </section>
   );

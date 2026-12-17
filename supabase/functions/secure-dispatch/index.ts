@@ -1,3 +1,4 @@
+import {burstGuard} from '../_shared/traffic-guard.ts';
 import {siteNotices} from '../_shared/site-notices.ts';
 import { validateArticleDraft, validateAiArticleSeo } from '../_shared/article-draft.ts';
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
@@ -566,12 +567,15 @@ async function subscribeNotifications(serviceRoleKey: string, payload: any) {
   return { success: true };
 }
 
+const dispatchBurst=burstGuard(100,10000);
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: getCorsHeaders(req) });
   }
 
-  // Response helper that always returns HTTP 200 so Supabase JS invoke() never throws
+  const retry=req.method==="POST"?dispatchBurst():0;
+  if(retry)return Response.json({success:false,error:"Service busy. Please try again shortly."},{status:429,headers:{...getCorsHeaders(req),"Retry-After":String(retry),"Cache-Control":"no-store"}});
+  // Respond without exposing provider details.
   // "Edge Function returned a non-2xx status code" and clients receive clean error objects.
   const respond = (data: any, status: number = 200) => {
     if (typeof data?.error === 'string' && (data.error.length > 600 || /schema cache|SQLSTATE|PostgREST|Supabase .*failed|returned \d{3}|fetch exception|github.*failed|github_pat_|sk-or-|AIza|Bearer |stack trace/i.test(data.error)))

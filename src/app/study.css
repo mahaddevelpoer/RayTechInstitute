@@ -12,7 +12,7 @@
   font-size: clamp(1.6rem,4vw,2.35rem);
   margin: 8px 0 22px;
 }
-.rt-study h2 {
+.rt-study h2:not(:where(.topic-practice *)) {
   font-size: 1.4rem;
   margin: 20px 0 12px;
 }
@@ -20,7 +20,7 @@
   font-size: 1.13rem;
   margin: 5px 0;
 }
-.rt-study p {
+.rt-study p:not(:where(.topic-practice *)) {
   color: var(--text-sub);
   line-height: 1.65;
 }
@@ -39,7 +39,7 @@
   margin: 16px 0;
 }
 .rt-study nav a,
-.rt-study button,
+.rt-study button:not(:where(.topic-practice *)),
 .rt-universities a {
   display: inline-flex;
   align-items: center;
@@ -102,7 +102,7 @@
   min-height: 110px;
   font-size: 21px;
 }
-.rt-study label {
+.rt-study label:not(:where(.topic-practice *)) {
   display: block;
   margin: 12px 0;
 }
@@ -328,3 +328,10 @@ body:has(.rt-event[open]) {
     flex: 1;
   }
 }
+
+.programme-bar{display:flex;align-items:center;justify-content:center;gap:clamp(4px,2vw,20px);background:var(--bg-soft);border-bottom:1px solid var(--border);padding:4px 8px;font-size:14px;font-weight:650}
+.programme-bar :is(button,a){display:inline-flex;min-height:44px;align-items:center;padding:0 8px;gap:6px;color:var(--link)}
+.programme-bar button{color:var(--text-main)}
+.programme-bar :is(button,a):hover{text-decoration:underline}
+@media(max-width:899px){.rt-event label.programme-day{display:none}}
+@media(max-width:380px){.programme-bar{font-size:13px;gap:2px}.programme-bar :is(button,a){padding:0 6px}}

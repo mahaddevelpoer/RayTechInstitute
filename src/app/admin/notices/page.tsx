@@ -26,7 +26,7 @@ export default function Notices() {
       set(data.rows);
       if (op !== "list") {
         edit(blank);
-        say("Saved. Published notices refresh within 90 seconds.");
+        say("Saved. Published notices may take up to two minutes to refresh.");
       }
     } catch {
       say(

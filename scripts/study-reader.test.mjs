@@ -33,6 +33,12 @@ test("Every topic has reading material and a unique URL in the right book", () =
       assert.ok(!paths.has(path), path);
       paths.add(path);
       assert.ok(t.body.trim().length, path);
+      if (!t.source) {
+        assert.ok(t.questions?.length, path);
+        assert.ok(t.questions.every(q=>q.question.trim() && q.options[q.correctIndex]),path);
+        assert.ok(t.quiz,path);
+        assert.ok(!t.body.includes(t.questions[0].question),path);
+      }
       if (t.quiz) assert.ok(questions.has(t.quiz), t.quiz);
       if (t.source) assert.ok(c.links.some((l) => l.href === t.source));
     }

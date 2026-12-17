@@ -17,6 +17,9 @@ import {
 } from "lucide-react";
 import { PdfResourceActions } from "@/components/educational/PdfResourceActions";
 
+const isLegacy = (paper: PastPaperItem) => paper.id.startsWith('class11-legacy-');
+const isGuide = (paper: PastPaperItem) => isLegacy(paper) || paper.resourceKind === 'study-guide';
+
 interface PastPapersClientViewProps {
   classSlug: string;
   subjectSlug: string;
@@ -140,7 +143,7 @@ export const PastPapersClientView: React.FC<PastPapersClientViewProps> = ({
 
                 <div className="mb-4">
                   <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-orange-700">
-                    {paper.session} paper
+                    {isLegacy(paper) ? 'Old syllabus archive' : paper.session + ' paper'}
                   </p>
                   <Link
                     href={`/classes/${classSlug}/${subjectSlug}/past-papers/${paper.id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
@@ -149,20 +152,21 @@ export const PastPapersClientView: React.FC<PastPapersClientViewProps> = ({
                     {paper.title || paper.board}
                   </Link>
                   <p className="text-xs leading-relaxed text-slate-500">
-                    {paper.resourceKind === 'study-guide'
-                      ? `Original worked study companion to the ${paper.board} paper. Includes the source scan and syllabus notes.`
-                      : `Official ${currentSubject?.title} question paper for ${currentClass?.title}, prepared for board exam practice.`}
+                    {isLegacy(paper)
+                      ? 'Old syllabus, 2024. The board attribution is unverified. Open details for the archive scan and use the RayTech guide for revision.'
+                      : paper.resourceKind === 'study-guide'
+                      ? 'RayTech worked solutions with syllabus notes. Open details for the original source.'
+                      : 'Check the source and syllabus in the paper details before revising.'}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
                   <span className="flex items-center gap-1.5">
-                    <BookOpen className="h-3.5 w-3.5 text-navy-600" /> Subject
-                    paper
+                    <BookOpen className="h-3.5 w-3.5 text-navy-600" /> {isGuide(paper) ? 'Study guide' : 'Subject paper'}
                   </span>
                   <span className="flex items-center gap-1.5">
                     <ClipboardList className="h-3.5 w-3.5 text-navy-600" />{" "}
-                    Board pattern
+                    {isLegacy(paper) ? 'Archive copy' : paper.session}
                   </span>
                 </div>
               </div>
@@ -171,15 +175,15 @@ export const PastPapersClientView: React.FC<PastPapersClientViewProps> = ({
                 <PdfResourceActions
                   detailHref={`/classes/${classSlug}/${subjectSlug}/past-papers/${paper.id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/`}
                   pdfUrl={paper.pdfUrl}
-                  title={`${paper.board} ${paper.year} ${paper.session} ${currentSubject?.title} past paper`}
-                  downloadLabel="Download paper"
+                  title={`${paper.board} ${paper.year} ${paper.session} ${currentSubject?.title} ${isGuide(paper) ? "study guide" : "past paper"}`}
+                  downloadLabel={isGuide(paper) ? 'Download study guide' : 'Download paper'}
                   className="w-full [&>*]:flex-1 [&>*]:justify-center"
                 />
                 <Link
                   href={`/classes/${classSlug}/${subjectSlug}/past-papers/${paper.id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                   className="mt-2 block text-center text-xs font-semibold text-navy-700 hover:underline"
                 >
-                  View full paper details
+                  {isGuide(paper) ? 'View details and original source' : 'View full paper details'}
                 </Link>
               </div>
             </article>

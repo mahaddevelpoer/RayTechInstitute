@@ -2,7 +2,8 @@
 import {createCompetitionTokenVerifier} from '../supabase/functions/_shared/competition-auth';
 const verifyGoogle=createCompetitionTokenVerifier('raytechinstitute');
 const verifyAdminIdentity=createCompetitionTokenVerifier('raytechinstitute',fetch,Date.now,false);
-interface Environment {COMPETITION_UPSTREAM:string;COMPETITION_PROXY_SECRET:string;ALLOWED_ORIGINS:string;COMPETITION_NOTIFICATION_JOB_SECRET?:string;}
+interface Limiter {limit(input:{key:string}):Promise<{success:boolean}>}
+interface Environment {READ_BURST:Limiter;WRITE_BURST:Limiter;COMPETITION_UPSTREAM:string;COMPETITION_PROXY_SECRET:string;ALLOWED_ORIGINS:string;COMPETITION_NOTIFICATION_JOB_SECRET?:string;}
 interface WorkerContext {waitUntil(promise:Promise<unknown>):void;}
 export default {scheduled(_event:unknown,env:Environment,context:WorkerContext){
  if(!env.COMPETITION_PROXY_SECRET)return;const url=new URL(env.COMPETITION_UPSTREAM);if(url.protocol!=='https:'||!url.hostname.endsWith('.supabase.co')||url.pathname!=='/functions/v1/competition')return;
@@ -13,6 +14,17 @@ export default {scheduled(_event:unknown,env:Environment,context:WorkerContext){
  const fail=(status:number,message:string)=>Response.json({success:false,error:message},{status,headers:{...cors,'Cache-Control':'no-store'}});
  if(origin&&!allowed.includes(origin))return fail(403,'This origin is not allowed.');if(request.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
  if(!['GET','POST'].includes(request.method))return fail(405,'Use GET or POST.');
+ // Cloudflare supplies this address. Shared campuses retain a generous burst allowance.
+ const network=request.headers.get('CF-Connecting-IP');
+ if(network){
+  const limiter=request.method==='GET'?env.READ_BURST:env.WRITE_BURST;
+  try{
+   if(!(await limiter.limit({key:network})).success){
+    return Response.json({success:false,error:'Busy network. Wait ten seconds and try again.'},
+     {status:429,headers:{...cors,'Cache-Control':'no-store','Retry-After':'10'}});
+   }
+  }catch{return fail(503,'Competition temporarily unavailable. Please try again shortly.');}
+ }
  let upstream:URL;try{upstream=new URL(env.COMPETITION_UPSTREAM);if(upstream.protocol!=='https:'||!upstream.hostname.endsWith('.supabase.co')||upstream.pathname!=='/functions/v1/competition'||upstream.username||upstream.password)throw 0;}catch{return fail(503,'Competition protection has not been configured.');}
  if(!env.COMPETITION_PROXY_SECRET)return fail(503,'Competition protection has not been configured.');
  if(request.method==='POST'&&(!request.headers.get('authorization')?.startsWith('Bearer ')||(request.headers.get('authorization')?.length||0)>12000))return fail(401,'Sign in with Google before entering the competition.');

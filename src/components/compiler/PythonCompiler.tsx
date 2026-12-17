@@ -17,11 +17,13 @@ import { loadRuntimeAssets } from "@/lib/learning/runtime-assets";
 interface PythonCompilerProps {
   initialCode?: string;
   autoOpen?: boolean;
+  placeLauncher?: (button: React.ReactElement) => React.ReactNode;
 }
 
 export const PythonCompiler: React.FC<PythonCompilerProps> = ({
   initialCode = '# Write or paste Python code here\nprint("Welcome to RayTech Python Compiler!")\n\nfor i in range(1, 6):\n    print(f"Step {i}: Square is {i**2}")\n',
   autoOpen = false,
+  placeLauncher,
 }) => {
   const { theme } = useTheme();
   const frameRef = useRef<HTMLIFrameElement | null>(null);
@@ -307,9 +309,8 @@ export const PythonCompiler: React.FC<PythonCompilerProps> = ({
 
   // Minimized Trigger Button
   if (isMinimized) {
-    return (
-      <>{sandbox}<div className="fixed bottom-6 right-6 z-50">
-        <button
+    const launcher = (
+        <button type="button"
           onClick={() => {
             setHasOpened(true);
             setIsMinimized(false);
@@ -322,8 +323,8 @@ export const PythonCompiler: React.FC<PythonCompilerProps> = ({
           <span>Python Compiler</span>
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
         </button>
-      </div></>
     );
+    return <>{sandbox}{placeLauncher ? placeLauncher(launcher) : <div className="fixed bottom-6 right-6 z-50">{launcher}</div>}</>;
   }
 
   // Expanded Window - Dynamic Theme Responsive

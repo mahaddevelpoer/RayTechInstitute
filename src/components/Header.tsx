@@ -72,6 +72,7 @@ export const Header: React.FC<{ scrollContainer?: React.RefObject<HTMLElement>; 
       </Link>
       <nav className="rt-main-nav" aria-label="Main Navigation">{mainLinks}</nav>
       <div className="rt-header-actions">
+        <div id="compiler-launcher-slot" />
         <button type="button" className="rt-icon-button rt-search-trigger" aria-label="Search study resources" aria-expanded={open} aria-controls={id} onClick={showSearch}><Search size={20} aria-hidden="true" /></button>
         <ThemeToggle className="rt-header-theme" />
         <button ref={menuTrigger} type="button" className="rt-icon-button rt-menu-trigger" aria-label="Toggle menu" aria-expanded={open} aria-controls={id} onClick={event => { trigger.current = event.currentTarget; reveal(); if(!open)setView('browse');setOpen(value => !value); }}>

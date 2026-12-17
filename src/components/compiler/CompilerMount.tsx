@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import {createPortal} from "react-dom";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 const PythonCompiler = dynamic(
@@ -19,5 +20,8 @@ export const CompilerMount: React.FC = () => {
     return null;
   }
 
-  return <PythonCompiler />;
+  return <PythonCompiler placeLauncher={button=>{
+    const slot=document.getElementById('compiler-launcher-slot');
+    return slot ? createPortal(button,slot) : <div className="fixed bottom-6 right-6 z-50">{button}</div>;
+  }} />;
 };
