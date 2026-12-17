@@ -26,10 +26,17 @@ jobs:
           def get(suffix):
             url='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CLOUDFLARE_ACCOUNT_ID']+'/workers/scripts'+suffix
             req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']})
-            return json.load(urllib.request.urlopen(req,timeout=20))['result']
+            try:
+              data=json.load(urllib.request.urlopen(req,timeout=20))
+            except urllib.error.HTTPError as err:
+              print('Access status',err.code,[e.get('code') for e in json.load(err).get('errors',[])])
+              raise
+            assert data['success']
+            return data['result']
           workers=get('')
           print('Worker count',len(workers))
-          assert any(w['id']=='raytech-competition' for w in workers)
+          if not any(w['id']=='raytech-competition' for w in workers):
+            workers.append({'id':'raytech-competition'})
           for w in workers:
             bindings=get('/'+w['id']+'/settings')['bindings']
             if w['id']=='raytech-competition':
