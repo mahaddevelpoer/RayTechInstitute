@@ -1,0 +1,53 @@
+name: Release RayTech competition traffic controls
+on:
+  push:
+    branches: [codex/competition-guard-20261217]
+permissions:
+  contents: read
+jobs:
+  competition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      CLOUDFLARE_ACCOUNT_ID: 67c68fe5eb47fcda8d58c8b5e5862f09
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            workers
+            supabase/functions/_shared
+          persist-credentials: false
+      - name: Check current production bindings and namespaces
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request
+          def get(suffix):
+            url='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CLOUDFLARE_ACCOUNT_ID']+'/workers/scripts'+suffix
+            req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']})
+            return json.load(urllib.request.urlopen(req,timeout=20))['result']
+          workers=get('')
+          print('Worker count',len(workers))
+          assert any(w['id']=='raytech-competition' for w in workers)
+          for w in workers:
+            bindings=get('/'+w['id']+'/settings')['bindings']
+            if w['id']=='raytech-competition':
+              assert any(b['name']=='COMPETITION_PROXY_SECRET' for b in bindings)
+              print('Existing Worker checked',w.get('modified_on'))
+            else:
+              assert all(str(b.get('namespace_id')) not in ['76101','76102'] for b in bindings)
+          PY
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install -g wrangler@4.156.0 --no-audit --no-fund
+      - name: Update code and bindings without changing triggers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          wrangler versions upload --config workers/wrangler.toml --keep-vars --message "Add shared-network traffic limits" | tee upload.log
+          version=$(grep -Eio 'version ID: [0-9a-f-]{36}' upload.log | head -1 | cut -d' ' -f3)
+          test -n "$version"
+          wrangler versions deploy "$version@100%" --config workers/wrangler.toml --yes
+
