@@ -22,12 +22,13 @@ jobs:
           cat > firebase.json <<'JSON'
           {"hosting":{"site":"raytechinstitute","public":"redirect","redirects":[
             {"source":"/","destination":"https://raytechinstitute.com/","type":301},
-            {"source":"/:path*","destination":"https://raytechinstitute.com/:path","type":301}
+            {"regex":"^/(?P<asset>.+[.][a-zA-Z0-9]{1,12})$","destination":"https://raytechinstitute.com/:asset","type":301},
+            {"regex":"^/(?P<page>.*[^/])/?$","destination":"https://raytechinstitute.com/:page/","type":301}
           ]}}
           JSON
           cat > verify.sh <<'SH'
           set -eu
-          for path in / /classes/ /classes/11th-class/computer-science/notes/; do
+          for path in / /ads.txt /classes/ /classes/11th-class/computer-science/notes/; do
             got=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 15 "$1$path")
             echo "$got"
             test "$got" = "301 https://raytechinstitute.com$path"
@@ -46,7 +47,7 @@ jobs:
           firebase hosting:channel:deploy redirect-check --expires 1d --no-authorized-domains --project raytechinstitute --non-interactive --json > result.json || { jq -r '.error' result.json; exit 1; }
           url=$(jq -er '.result.raytechinstitute.url' result.json)
           [[ "$url" == https://raytechinstitute--redirect-check-*.web.app ]]
-          for i in 1 2 3 4; do
+          for i in 1 2 3 4 5 6; do
             if bash verify.sh "$url"; then exit 0; fi
             sleep 6
           done
