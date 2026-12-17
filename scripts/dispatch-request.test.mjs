@@ -44,7 +44,8 @@ test('actual secure-dispatch handler preserves preflight and rejects invalid req
   const compiled = ts.transpileModule('exports.handler = ' + serve.expression.arguments[0].getText(parsed), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText;
   const exports = {};
   let authCalls = 0;
-  vm.runInNewContext(compiled, { exports, Request, Response, DispatchRequestError, readDispatchRequest, getCorsHeaders: () => ({ 'Access-Control-Allow-Methods': 'POST, OPTIONS' }), Deno: { env: { get: () => '' } }, verifyFirebaseAdmin: async () => { authCalls++; return { ok: false, status: 401, error: 'Unauthorized.' }; } });
+  const {burstGuard}=await loadTypescript('supabase/functions/_shared/traffic-guard.ts');
+  vm.runInNewContext(compiled, { exports, dispatchBurst:burstGuard(100,10000), Request, Response, DispatchRequestError, readDispatchRequest, getCorsHeaders: () => ({ 'Access-Control-Allow-Methods': 'POST, OPTIONS' }), Deno: { env: { get: () => '' } }, verifyFirebaseAdmin: async () => { authCalls++; return { ok: false, status: 401, error: 'Unauthorized.' }; } });
   const preflight = await exports.handler(new Request('https://local.test', { method: 'OPTIONS' }));
   assert.equal(preflight.status, 200);
   assert.equal(preflight.headers.get('Access-Control-Allow-Methods'), 'POST, OPTIONS');
