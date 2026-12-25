@@ -215,7 +215,7 @@ jobs:
         run: node scripts/verify-mcq-topic-pages.mjs
 
       - name: Audit the static topic directory with Lighthouse
-        run: npx --yes lighthouse@13.6.0 http://127.0.0.1:4178/classes/dit-intermediate/dit-ict/mcqs/ --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=artifacts/topic-mcq-redesign-20261202/lighthouse.json --quiet
+        run: node scripts/audit-topic-lighthouse.mjs
 
       - name: Retain topic navigation and practice review
         if: ${{ !cancelled() }}
