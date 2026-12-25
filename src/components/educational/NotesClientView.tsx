@@ -64,7 +64,7 @@ export function NotesClientView({
   const renderNote = (note: NoteItem) => {
     const href = `/classes/${classSlug}/${subjectSlug}/notes/${note.id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/`;
     return (
-      <article key={note.id} className="study-note">
+      <article key={note.id} className="edu-card study-note">
         {note.resourceKind === 'exercises' && <p className="mb-2 text-xs font-bold uppercase tracking-wide text-teal-800">Solved textbook exercises</p>}
         <p className="text-sm font-semibold text-navy-700">
           {chapterDisplayLabel(chapterForNote(note))}
