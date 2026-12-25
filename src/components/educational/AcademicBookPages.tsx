@@ -1,3 +1,5 @@
+import { chapterPlacement } from '@/utils/chapter-books';
+import { PdfResourceActions } from './PdfResourceActions';
 import {ChapterCards} from './ChapterCards';
 import Link from 'next/link';
 import {HelpCircle,BookOpen,ArrowRight} from 'lucide-react';
@@ -31,15 +33,28 @@ export function AcademicBookPage({params,mode}:{params:BookPageParams;mode:Mode}
  const book=getBook(params);if(!book)notFound();
  const numbers=studentSubjectChapters(book,INITIAL_CHAPTERS);
  const notes=INITIAL_NOTES.filter(n=>n.classSlug===book.classSlug&&n.subjectSlug===book.subjectSlug&&numbers.includes(n.chapterNumber));
+ function chapterNumber(n:typeof notes[number]){
+  const ch=INITIAL_CHAPTERS.find(c=>c.classSlug===n.classSlug&&c.subjectSlug===n.subjectSlug&&c.chapterNumber===n.chapterNumber);
+  return (ch&&chapterPlacement(ch)?.number)||n.chapterNumber;
+ }
+ notes.sort((a,b)=>chapterNumber(a)-chapterNumber(b));
  const questions=INITIAL_MCQS.filter(q=>q.classSlug===book.classSlug&&q.subjectSlug===book.subjectSlug&&numbers.includes(q.chapterNumber));
  const topics=buildMcqTopics(questions,INITIAL_CHAPTERS);
  const bank=banks.find(b=>b.id===(book.bookId==='computer-networking'?'computer-networks':book.bookId));
  const title=book.title+(mode==='mcqs'?' MCQs':mode==='notes'?' notes':'');
  const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,url:siteUrl(route(book,mode)),mainEntity:{'@type':'ItemList',itemListElement:mode==='mcqs'?topics.map((t,index)=>({'@type':'ListItem',position:index+1,name:t.title,url:siteUrl(t.href)})):mode==='notes'?notes.map((n,index)=>({'@type':'ListItem',position:index+1,name:n.title,url:siteUrl(`/classes/${book.classSlug}/${book.subjectSlug}/notes/${n.id}/`)})):[{'@type':'ListItem',position:1,name:'Topic MCQs',url:siteUrl(book.mcqsHref)},{'@type':'ListItem',position:2,name:'Chapter notes',url:siteUrl(book.notesHref)}]}};
- return <div className="academic-page"><Header/><main id="main-content" tabIndex={-1} className="page-main topic-index-page"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(schema)}}/><nav className="breadcrumb"><Link prefetch={false} href={`/classes/${book.classSlug}/`}>DIT subjects</Link><span>/</span>{mode==='overview'?<span>{book.title}</span>:<><Link prefetch={false} href={book.href}>{book.title}</Link><span>/</span><span>{mode==='mcqs'?'MCQs':'Notes'}</span></>}</nav><div className="topic-page-intro"><h1>{title}</h1><p>{mode==='mcqs'?'Choose a topic to open its question bank and practice test.':mode==='notes'?'Choose a chapter guide. Notes and MCQ practice are kept on separate pages.':book.description}</p></div>
+ return <div className="academic-page"><Header/><main id="main-content" tabIndex={-1} className="page-main topic-index-page"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(schema)}}/><nav className="breadcrumb"><Link prefetch={false} href={`/classes/${book.classSlug}/`}>DIT subjects</Link><span>/</span>{mode==='overview'?<span>{book.title}</span>:<><Link prefetch={false} href={book.href}>{book.title}</Link><span>/</span><span>{mode==='mcqs'?'MCQs':'Notes'}</span></>}</nav><div className="topic-page-intro"><h1>{title}</h1><p>{mode==='mcqs'?'Pick a chapter, then tap a topic to practise.':mode==='notes'?'Choose a chapter to read online or save its PDF.':book.description}</p></div>
   {mode==='overview'&&<ChapterCards book={book.href}/>}
   {mode==='overview'&&<section className="subject-resource-directory" aria-label="Choose a study resource"><Link prefetch={false} className="subject-resource-item" href={book.mcqsHref}><HelpCircle size={29} aria-hidden="true"/><div><h2>Topic MCQs</h2><p>{questions.length} questions across {topics.length} topics. Read answers or take a short test.</p></div><ArrowRight size={22} aria-hidden="true"/></Link><Link prefetch={false} className="subject-resource-item" href={book.notesHref}><BookOpen size={29} aria-hidden="true"/><div><h2>Chapter notes</h2><p>{notes.length} study guides with their own pages and PDF downloads.</p></div><ArrowRight size={22} aria-hidden="true"/></Link></section>}
   {mode==='mcqs'&&<>{bank&&<a href={bank.url} download className="learn-button">Download MCQ bank PDF</a>}<MCQTopicDirectory chapterPdfs={bank?.chapterPdfs} key={book.mcqsHref} topics={topics.map(t=>({chapterNumber:t.chapterNumber,displayChapterNumber:t.displayChapterNumber,bookTitle:t.bookTitle,chapterLabel:t.chapterLabel,title:t.title,href:t.href,count:t.questions.length}))}/></>}
-  {mode==='notes'&&<ol className="book-note-directory">{notes.map(note=><li key={note.id}><Link prefetch={false} href={`/classes/${book.classSlug}/${book.subjectSlug}/notes/${note.id}/`}><h2>{note.title}</h2><p>{note.description}</p><span>Open chapter notes</span></Link></li>)}</ol>}
+  {mode==='notes'&&<ol className="study-note-list">{notes.map(note=>{
+    const href=`/classes/${book.classSlug}/${book.subjectSlug}/notes/${note.id}/`;
+    return <li key={note.id} className="study-note">
+      <strong className="study-number">Chapter {chapterNumber(note)}</strong>
+      <h2><a href={href}>{note.title}</a></h2>
+      <p>{note.description}</p>
+      <PdfResourceActions title={note.title} detailHref={href} pdfUrl={note.pdfUrl}/>
+    </li>;
+  })}</ol>}
  </main><Footer/></div>;
 }

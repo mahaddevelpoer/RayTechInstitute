@@ -30,10 +30,10 @@ try{
   await page.screenshot({path:`artifacts/academic-cards/directory-${width}-${dark?'dark':'light'}.png`});
   await page.locator(`.class-subject-shortcuts a[href="${choice.href}"]`).click();await page.getByRole('heading',{name:choice.title,level:1,exact:true}).waitFor();
   assert.equal(await page.locator(`.breadcrumb a[href="/classes/${choice.classSlug}/"]`).count(),1);
-  await page.locator(`a.subject-resource-item[href="${choice.notesHref}"]`).click();await page.waitForURL(base+choice.notesHref);await page.locator('.book-note-directory a').first().waitFor();assert.ok(await page.locator('.book-note-directory a').count());
-  const note=page.locator('.book-note-directory a').first();const notePath=await note.getAttribute('href');assert.ok((await page.request.get(base+notePath,{timeout:120000})).ok());
+  await page.locator(`a.subject-resource-item[href="${choice.notesHref}"]`).click();await page.waitForURL(base+choice.notesHref);await page.locator('.study-note-list h2 a').first().waitFor();assert.ok(await page.locator('.study-note-list h2 a').count());
+  const note=page.locator('.study-note-list h2 a').first();const notePath=await note.getAttribute('href');assert.ok((await page.request.get(base+notePath,{timeout:120000})).ok());
   await page.goto(base+choice.mcqsHref,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('.topic-link-list a').count(),topics.length);
-  await page.locator(`.topic-link-list a[href="${topics[0].href}"]`).click();await page.getByRole('button',{name:'Clear saved progress',exact:true}).click();await page.getByRole('button',{name:/Start .*question test/}).click();await page.locator('.topic-test-options input').first().waitFor();assert.equal(await page.locator('.topic-test-options input').count(),4);
+  await page.locator(`.topic-link-list a[href="${topics[0].href}"]`).click();page.once('dialog',dialog=>dialog.accept());await page.getByRole('button',{name:'Clear saved progress',exact:true}).click();await page.getByRole('button',{name:/Start .*question test/}).click();await page.locator('.topic-test-options input').first().waitFor();assert.equal(await page.locator('.topic-test-options input').count(),4);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('.topic-interactive[data-ready="true"][data-mode="test"]').waitFor();assert.equal(await page.locator('.topic-test-options input').count(),4);assert.equal(new URL(page.url()).pathname,topics[0].href);assert.equal(await page.locator('h1').count(),1);
  }

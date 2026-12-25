@@ -121,6 +121,9 @@ export default async function NoteDetailPage({
       <PdfDetailClientView
         backHref={parentBook?`/classes/${classSlug}/${subjectSlug}/notes/books/${parentBook.bookId}/`:`/classes/${classSlug}/${subjectSlug}/notes/`}
         backLabel={parentBook?`Back to ${parentBook.bookTitle} notes`:'Back to notes'}
+        practiceHref={INITIAL_MCQS.some(q=>q.classSlug===classSlug&&q.subjectSlug===subjectSlug&&q.chapterNumber===note.chapterNumber)
+          ? `/classes/${classSlug}/${subjectSlug}/mcqs/${parentBook?'books/'+parentBook.bookId+'/':''}#chapter-${note.chapterNumber}`
+          : undefined}
         eyebrow={chapterDisplayLabel(sourceChapter)}
         title={note!.title}
         description={note!.description}

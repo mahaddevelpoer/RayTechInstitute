@@ -1,3 +1,5 @@
+import studyBooks from '../../../content/dit/completion/study-books.generated.json';
+import { Network, Monitor, Code2, PanelsTopLeft, Files, Download, ChevronRight } from 'lucide-react';
 import {ChapterCards} from './ChapterCards';
 import Link from 'next/link';
 import { subjectSyllabus, syllabusPath } from '@/lib/smart-syllabus';
@@ -18,9 +20,11 @@ export function SubjectDirectory({grade,subjects,jsonLd}:{grade:ClassItem;subjec
  return <div className="academic-page"><Header/><main id="main-content" className="page-main" tabIndex={-1}>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(jsonLd)}}/>
   <nav className="breadcrumb"><Link prefetch={false} href="/classes/">Classes</Link><span>/</span><span>{grade.title}</span></nav>
-  <div className="directory-intro"><h1>{grade.title}</h1><p>{published?'Choose your subject, or go straight to its notes, MCQs or papers.':'Study materials for this class are in preparation.'}</p>{!published&&<Link prefetch={false} href="/classes/">Browse available classes</Link>}</div>
-  {grade.slug==='dit-intermediate'&&<p className="directory-syllabus-link"><Link prefetch={false} href="/classes/dit-intermediate/syllabus/">Syllabus and printable study banks</Link> <Link prefetch={false} href="/classes/dit-intermediate/dit-computer-science/notes/">Browse MS Office and Computer Networks notes</Link></p>}
-  <div className="subject-directory">{choices.map(choice=>{
+  <div className="study-start">
+    <h1>{grade.title}</h1>
+    {published ? <p>Choose a subject or go straight to notes and MCQs.</p> : <p>Study materials are in preparation. <a href="/classes/">Browse classes</a></p>}
+  </div>
+  <div className="study-shelf">{choices.map(choice=>{
    const numbers=studentSubjectChapters(choice,INITIAL_CHAPTERS);
    const same=(r:{classSlug:string;subjectSlug:string})=>r.classSlug===choice.classSlug&&r.subjectSlug===choice.subjectSlug;
    const notes=INITIAL_NOTES.filter(n=>same(n)&&(!choice.bookId||numbers.includes(n.chapterNumber))).length;
@@ -29,8 +33,28 @@ export function SubjectDirectory({grade,subjects,jsonLd}:{grade:ClassItem;subjec
    const syllabus=subjectSyllabus(grade.numericGrade,choice.title);
    const ready=notes+mcqs+papers>0;
    const coverage=new Set([...INITIAL_NOTES,...INITIAL_MCQS].filter(r=>same(r)&&(!choice.bookId||numbers.includes(r.chapterNumber))).map(r=>r.chapterNumber)).size;
-   return <section className="subject-directory-item"  key={choice.id}><div className="directory-icon"><BookOpen size={25}/></div><div><h2>{ready?<Link prefetch={false} href={choice.href}>{choice.title}</Link>:choice.title}</h2>{ready&&<p>{choice.description}</p>}{coverage>0&&<p>{coverage} {coverage===1?'chapter':'chapters'} with material</p>}<div className="resource-quick-links">{mcqs>0&&<Link prefetch={false} href={choice.mcqsHref}>{mcqs} MCQs</Link>}{notes>0&&<Link prefetch={false} href={choice.notesHref}>{notes} notes</Link>}{papers>0&&choice.papersHref&&<Link prefetch={false} href={choice.papersHref}>{papers} {papers===1?'past paper':'past papers'}</Link>}{syllabus&&<Link prefetch={false} href={syllabusPath(syllabus)}>Smart syllabus</Link>}{!notes&&!mcqs&&!papers&&<span>Study resources are not published yet.</span>}</div></div>{ready&&<Link prefetch={false} className="directory-open" href={choice.href} aria-label={`Open ${choice.title}`}><ArrowRight size={21}/></Link>}</section>;
+   const key=choice.bookId==='computer-networking'?'computer-networks':choice.bookId||choice.subjectSlug;
+   const pdf=grade.slug==='dit-intermediate'?studyBooks.find(b=>b.id===key):undefined;
+   const Icon=({'computer-networks':Network,'ms-office':Files,'dit-ict':Monitor,'dit-python':Code2,'dit-operating-systems':PanelsTopLeft} as Record<string,typeof Network>)[key]||BookOpen;
+   const heading=<><Icon size={27} aria-hidden="true"/><div><h2>{choice.title}</h2>
+     {coverage>0&&<p>{coverage} {coverage===1?'chapter':'chapters'}{mcqs>0?' · '+mcqs+' MCQs':''}</p>}</div>
+     {ready&&<span>Chapters <ChevronRight size={18} aria-hidden="true"/></span>}</>;
+   return <section className="study-subject" key={choice.id}>
+     {ready?<a className="study-heading" href={choice.href}>{heading}</a>:<div className="study-heading">{heading}</div>}
+     <div className="study-actions">
+       {notes>0&&<a href={choice.notesHref} aria-label={'Read notes for '+choice.title}><BookOpen size={18}/>Read notes</a>}
+       {mcqs>0&&<a className="solve" href={choice.mcqsHref} aria-label={'Solve MCQs for '+choice.title}><HelpCircle size={18}/>Solve MCQs</a>}
+       {pdf&&<a className="file" href={pdf.url} download aria-label={'Download PDF for '+choice.title}><Download size={17}/>Download PDF <small>{pdf.pages} pages</small></a>}
+       {papers>0&&choice.papersHref&&<a href={choice.papersHref}>Past papers</a>}
+       {syllabus&&<a href={syllabusPath(syllabus)}>Smart syllabus</a>}
+       {!ready&&<span>Study material in preparation</span>}
+     </div>
+   </section>;
   })}</div>
+  {grade.slug==='dit-intermediate'&&<nav className="study-actions more-study" aria-label="More DIT resources">
+    <a href="/classes/dit-intermediate/syllabus/">Syllabus and printable study banks</a>
+    <a href="/classes/dit-intermediate/dit-computer-science/notes/">MS Office and Computer Networks notes</a>
+  </nav>}
   {!choices.length&&<div className="directory-empty"><h2>No subjects published yet</h2><p>Choose another class while its subjects are prepared.</p><Link prefetch={false} className="learn-button" href="/classes/">All classes</Link></div>}
  </main><Footer/></div>;
 }

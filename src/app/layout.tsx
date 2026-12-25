@@ -5,6 +5,7 @@ import "./globals.css";
 import "./catalog.css";
 import "./header.css";
 import "./study.css";
+import "./study-actions.css";
 import { channelData } from "@/data/channel";
 import { serializeJsonLd, buildSeoTitle } from "@/utils/seo";
 import { ThemeProvider } from "@/hooks/useTheme";

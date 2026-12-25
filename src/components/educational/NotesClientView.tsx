@@ -64,7 +64,7 @@ export function NotesClientView({
   const renderNote = (note: NoteItem) => {
     const href = `/classes/${classSlug}/${subjectSlug}/notes/${note.id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/`;
     return (
-      <article key={note.id} className="edu-card p-5 sm:p-6">
+      <article key={note.id} className="study-note">
         {note.resourceKind === 'exercises' && <p className="mb-2 text-xs font-bold uppercase tracking-wide text-teal-800">Solved textbook exercises</p>}
         <p className="text-sm font-semibold text-navy-700">
           {chapterDisplayLabel(chapterForNote(note))}
@@ -93,7 +93,7 @@ export function NotesClientView({
     );
   };
   return (
-    <main id="main-content" tabIndex={-1} className="page-main flex-1">
+    <main id="main-content" tabIndex={-1} className="page-main flex-1 notes-start">
       <nav className="breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Home</Link>
         <span>/</span>
@@ -108,12 +108,12 @@ export function NotesClientView({
         <span aria-current="page">Notes</span>
       </nav>
       <h1 className="text-3xl font-bold text-navy-900">
-        {currentClass?.title} {subject?.title} Chapter Notes
+        {subject?.title} Chapter Notes
       </h1>
       <p className="mt-3 text-base text-slate-600">
-        {bookLayout ? "Choose a book and chapter to find chapter notes and MCQ revision notes. Open a document to read its guide, preview the PDF or revise offline." : "Choose a chapter, read the study guide and open the available document for offline revision."}
+        {bookLayout ? "Choose a book and chapter to find chapter notes and MCQ revision notes. Open a document to read its guide, preview the PDF or revise offline." : "Choose a chapter to read online or save a PDF."}
       </p>
-      <div className="my-6 grid gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
+      <div className="notes-tools my-6 grid gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
         {notes.some(note=>note.resourceKind==='exercises')&&<ChoiceBar label="Resource type" value={resourceKind} onPick={setResourceKind} options={[{value:'all',label:'Notes and exercises'},{value:'notes',label:'Chapter notes'},{value:'exercises',label:'Solved textbook exercises'}]}/>}
         <label className="text-sm font-semibold text-slate-700">
           Search notes

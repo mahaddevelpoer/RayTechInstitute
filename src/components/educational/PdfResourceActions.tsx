@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, FileText } from "lucide-react";
+import { ExternalLink, BookOpen, Download } from "lucide-react";
 import { documentLinks } from "@/utils/documents";
 
 interface PdfResourceActionsProps {
@@ -20,23 +20,23 @@ export function PdfResourceActions({
   className = "",
 }: PdfResourceActionsProps) {
   const { href, isPdf } = documentLinks(pdfUrl);
+  const local = href.startsWith("https://raytechinstitute.com/documents/") && isPdf && new URL(href).pathname.toLowerCase().endsWith(".pdf");
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
+    <div className={`study-actions ${className}`}>
       {detailHref && (
         <a
           href={detailHref}
-          className="btn-outline text-xs"
-          aria-label={`Read details: ${title}`}
+          aria-label={`Read online: ${title}`}
         >
-          <FileText className="h-4 w-4" /> Read &amp; preview
+          <BookOpen size={18}/> Read online
         </a>
       )}
-      {href ? (
+      {local ? <a className="save-file" href={new URL(href).pathname} download aria-label={`Download PDF: ${title}`}><Download size={17}/> Download PDF</a> : href ? (
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-primary text-xs"
+          className="save-file"
         >
           {isPdf ? downloadLabel : "Open source website"}
           <ExternalLink className="h-4 w-4" />

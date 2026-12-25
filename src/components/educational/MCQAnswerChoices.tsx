@@ -23,7 +23,7 @@ export function MCQAnswerChoices({question,selectedIndex,confirmed,onSelect,onCo
     </label>;
    })}
   </fieldset>
-  <button type="button" className="learn-button topic-primary mcq-confirm" disabled={!ready||selectedIndex===undefined||confirmed} onClick={onConfirm}>OK</button>
+  <button hidden={confirmed} type="button" className="learn-button topic-primary mcq-confirm" disabled={!ready||selectedIndex===undefined||confirmed} onClick={onConfirm}>OK</button>
   {confirmed&&<div className="mcq-answer-feedback" id={id+'-feedback'}><p role="status" className={correct?'mcq-feedback-correct':'mcq-feedback-incorrect'}>{correct?'Correct.':'Incorrect.'} Correct answer: {'ABCD'[question.correctIndex]}.</p>{question.explanation&&<p><BilingualText text={question.explanation}/></p>}</div>}
  </div>;
 }

@@ -23,7 +23,7 @@ try{for(const width of [360,1366])for(const dark of [false,true]){
  for(const [label,resource] of [['Notes & PDFs','notes'],['Past papers','papers']])assert.equal(await page.getByRole('link',{name:label,exact:true}).getAttribute('href'),`/classes/?resource=${resource}#find-resources`);
  assert.equal(await page.locator('.site-header a[href*="/books/"]').count(),0);
  await page.screenshot({path:`${folder}/classes-${width}-${dark?'dark':'light'}.png`});
- await visit('/classes/dit-intermediate/');assert.equal(await page.locator('a[data-dit-note]').count(),0);assert.equal(await page.locator('.subject-directory-item').count(),5);
+ await visit('/classes/dit-intermediate/');assert.equal(await page.locator('a[data-dit-note]').count(),0);assert.equal(await page.locator('.study-subject').count(),5);assert.equal(await page.locator('.study-subject a.file[download]').count(),5);assert.equal(await page.locator('.study-subject a.solve').count(),5);
  await visit('/classes/dit-intermediate/dit-ict/');assert.equal(await page.locator('.study-chapter-hit').count(),0);assert.equal(await page.locator('.subject-resource-item[href$="/mcqs/"]').count(),1);
  await visit('/classes/dit-intermediate/dit-ict/mcqs/');assert.equal(await page.locator('.topic-link-list a').count(),topics.filter(t=>t.subjectSlug==='dit-ict').length);assert.equal(await page.locator('.mcq-topic-grid').count(),0);
  await page.getByLabel('Find a topic',{exact:true}).fill('Internet');assert.ok(await page.locator('.topic-link-list a').count());await page.getByLabel('Find a topic',{exact:true}).fill('');

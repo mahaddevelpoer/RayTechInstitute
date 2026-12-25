@@ -44,6 +44,10 @@ test('default practice shows one question, Previous restores feedback, and remou
   assert.match(d.querySelector('h2').textContent,/Your result: 1 \/ 2/);
   click(dom,button('Review answers'));await pause();
   assert.ok(d.querySelectorAll('input')[0].checked);assert.equal(d.querySelectorAll('[data-answer-state=incorrect]').length,1);
+  dom.window.confirm=()=>false;
+  click(dom,button('Clear saved progress'));await pause();
+  assert.equal(d.querySelectorAll('input:checked').length,1);
+  dom.window.confirm=()=>true;
   click(dom,button('Clear saved progress'));await pause();
   assert.equal(d.querySelectorAll('input:checked').length,0);assert.ok(button('Next question').disabled);
  }finally{dom.window.close();}
