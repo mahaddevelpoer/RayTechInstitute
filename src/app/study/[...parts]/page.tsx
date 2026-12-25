@@ -1,3 +1,4 @@
+import { DitChapterReader } from "@/components/educational/DitChapterReader";
 import { TopicMCQPractice } from "@/components/educational/TopicMCQPractice";
 import { reader } from "@/data/chapterReader";
 import { Header } from "@/components/Header";
@@ -28,6 +29,7 @@ export default async function Reader(
   if (!c) notFound();
   const i = c.topics.findIndex((t) => t.slug === parts[3]), t = c.topics[i];
   if (parts.length > 3 && !t) notFound();
+  if (c.isDit) return <DitChapterReader chapter={c} index={i}/>;
   const url = (n: number) => c.href + c.topics[n].slug + "/";
   return (
     <div className="academic-page">

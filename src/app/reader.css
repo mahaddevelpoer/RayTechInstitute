@@ -1,0 +1,71 @@
+.reader-books,.reader-page {color:var(--text-main);overflow-wrap:anywhere;--reader-blue:#194e99;--reader-teal:#066c62}
+.reader-books {margin:1.5rem 0}
+.reader-page.page-main {max-width:924px;margin-inline:auto;padding-top:1rem}
+.reader-books h2,.reader-page h2:not(.topic-practice *,.markdown-article *) {font-size:1.3rem;font-weight:750;line-height:1.35;margin:1.25rem 0 .8rem}
+.reader-books h2 span {font-size:.9rem;color:var(--text-muted);margin-left:.55rem;font-weight:500}
+.reader-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1rem}
+.reader-card,.reader-row,.reader-article,.reader-neighbours a {min-width:0;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;box-shadow:0 3px 10px #123d7210}
+.reader-card {display:flex;flex-direction:column;position:relative}
+.reader-cover,.reader-row {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;padding:1rem;flex:1;color:var(--text-main);text-decoration:none}
+.reader-cover::after {content:"";position:absolute;inset:0;border-radius:12px}
+.reader-card:has(.reader-cover:hover),.reader-row:hover,.reader-neighbours a:hover {border-color:var(--link);box-shadow:0 4px 14px #123d7220}
+.reader-card .reader-actions {margin:0 1rem 1rem}
+.reader-card .reader-actions a {position:relative;z-index:1}
+.reader-books small,.reader-page small {display:block;font-size:.82rem;color:var(--link);font-weight:700}
+.reader-number,.reader-symbol {display:grid;place-items:center;background:var(--primary-light);color:var(--link);font-size:1.15rem;font-weight:800;border-radius:10px;width:46px;height:50px}
+.reader-cover h3,.reader-row h3 {font-size:1.1rem;font-weight:750;line-height:1.38;margin:.15rem 0}
+.reader-count,.reader-status {font-size:.9rem;color:var(--text-muted)}
+.reader-go,.reader-practise,.reader-actions a,.reader-pager a {display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:48px;font-weight:700;border-radius:7px;color:white;background:var(--reader-blue);padding:.6rem .8rem;font-size:.93rem;text-decoration:none}
+.reader-cover .reader-go {background:none;color:var(--link);padding:0;gap:.15rem}
+.reader-actions,.reader-pager,.reader-groups,.reader-tools,.reader-back,.reader-status,.reader-position {display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+.reader-actions a {flex:1 1 auto;min-width:0}
+.reader-actions .reader-light {background:var(--bg-soft);border:1px solid var(--border);color:var(--link)}
+.reader-actions .reader-green,.reader-row[data-quiz=true] .reader-go,.reader-practise {background:var(--reader-teal)}
+.reader-back,.reader-status {justify-content:space-between}
+.reader-back a,.reader-status button,.reader-groups a,.reader-tools button {display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:48px;font-size:.95rem;font-weight:650;color:var(--link)}
+.reader-title {margin:.8rem 0 1.1rem}
+.reader-title h1 {font-size:clamp(1.45rem,3.3vw,2rem);line-height:1.25;letter-spacing:-.02em;font-weight:800;margin:.35rem 0}
+.reader-position {margin-top:.85rem;color:var(--text-muted);font-size:.87rem}
+.reader-position progress {flex:1;accent-color:var(--reader-teal);min-width:0;height:.6rem}
+.reader-topics,#resources {scroll-margin-top:100px}
+.reader-position progress {appearance:none;border:none;border-radius:4px;overflow:hidden;background:var(--bg-section)}
+.reader-position progress::-webkit-progress-bar {background:var(--bg-section)}
+.reader-position progress::-webkit-progress-value {background:#078275}
+.reader-tools label {display:flex;align-items:center;gap:.65rem;flex:1 1 17rem;padding:0 .85rem;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-muted)}
+.reader-tools input {background:transparent;color:var(--text-main);min-width:0;width:100%;font-size:1rem;min-height:48px}
+.reader-tools [role=group] {display:flex;gap:.4rem;flex-wrap:wrap}
+.reader-tools button,.reader-groups a {border:1px solid var(--border);border-radius:7px;padding:.45rem .95rem;background:var(--bg-soft)}
+.reader-tools button[aria-pressed=true],.reader-groups [aria-current=page] {background:var(--reader-blue);color:white;border-color:transparent}
+.reader-groups {margin-top:.8rem}
+.reader-status {min-height:48px}
+.reader-rows {display:grid;gap:.7rem}
+.reader-symbol {width:40px;height:40px}
+.reader-row[data-quiz=true] .reader-symbol {background:#dcf6ef;color:#066c62}
+.reader-row .reader-go {min-width:9rem}
+.reader-pager {margin-top:1rem}
+.reader-pager a:last-child {margin-left:auto}
+.reader-article {padding:clamp(1rem,3vw,2rem);margin:1rem 0;line-height:1.85;font-size:1.07rem}
+.reader-article :is(pre,table) {max-width:100%;overflow-x:auto}
+.reader-page .topic-practice {margin:1rem 0}
+.reader-neighbours {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.8rem;margin:1.5rem 0}
+.reader-neighbours a {display:grid;gap:.5rem;padding:1rem;color:var(--text-main)}
+.reader-neighbours a span {display:flex;align-items:center;gap:.5rem;color:var(--link);font-size:.92rem;font-weight:700}
+.reader-neighbours .forward,.reader-neighbours .forward span {color:white;background:var(--reader-blue)}
+.reader-files a {display:flex;align-items:center;gap:.7rem;min-height:52px;padding:.7rem 0;color:var(--link);font-weight:650;border-top:1px solid var(--border)}
+.reader-files span {flex:1}
+:is(.reader-books,.reader-page) :focus-visible {outline:3px solid var(--focus-ring);outline-offset:3px}
+:is(.reader-actions,.reader-files,.reader-back,.reader-groups) a:hover {text-decoration:underline}
+@media(max-width:650px){
+ .reader-cover,.reader-row {grid-template-columns:auto minmax(0,1fr);gap:.5rem .7rem;padding:.85rem}
+ .reader-cover .reader-go {grid-column:2;justify-content:start;min-height:26px}
+ .reader-number,.reader-symbol {align-self:start;width:36px;height:40px}
+ .reader-row .reader-go {grid-column:1/-1}
+ .reader-card .reader-actions {margin:0 .85rem .85rem}
+ .reader-actions {gap:.4rem}
+ .reader-actions a {font-size:.88rem;padding:.55rem .45rem}
+ .reader-tools [role=group] {width:100%}
+ .reader-tools button {flex:1}
+ .reader-groups a {font-size:.9rem;padding:.4rem .7rem}
+ .reader-pager a {font-size:.86rem;padding:.4rem .5rem}
+ .reader-cover h3,.reader-row h3 {font-size:1.04rem}
+}

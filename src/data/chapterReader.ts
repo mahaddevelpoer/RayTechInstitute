@@ -1,3 +1,4 @@
+import { documentLinks } from "@/utils/documents";
 import {
   INITIAL_CHAPTERS,
   INITIAL_MCQS,
@@ -14,6 +15,7 @@ import { buildMcqTopics, topicSlug } from "@/utils/mcq-topics";
 const quizzes = buildMcqTopics(INITIAL_MCQS, INITIAL_CHAPTERS);
 export const reader = studentSubjects(INITIAL_SUBJECTS).flatMap((book) => {
   const { classSlug, subjectSlug } = book;
+  const isDit = classSlug === "dit-intermediate" || /^dit-semester-\d+$/.test(classSlug);
   return studentSubjectChapters(book, INITIAL_CHAPTERS).map((number) => {
     const matches = (
       v: { classSlug: string; subjectSlug: string; chapterNumber: number },
@@ -26,6 +28,7 @@ export const reader = studentSubjects(INITIAL_SUBJECTS).flatMap((book) => {
     const href = "/study/" + parts.join("/") + "/";
     const notes = INITIAL_NOTES.filter(matches);
     const links = notes.map((n) => ({
+      ...(isDit ? { pdf: documentLinks(n.pdfUrl).href, kind: n.resourceKind || "notes" } : {}),
       label: n.resourceKind === "exercises" ? "Solved exercises" : n.title,
       href: "/classes/" + classSlug + "/" + subjectSlug + "/notes/" +
         n.id.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") +
@@ -81,9 +84,12 @@ export const reader = studentSubjects(INITIAL_SUBJECTS).flatMap((book) => {
     }
     return {
       book,
+      isDit,
       parts,
       href,
       links,
+      questions: isDit ? practice.reduce((total, q) => total + q.questions.length, 0) : 0,
+      practiceHref: isDit && practice.length ? book.mcqsHref + "#chapter-" + number : "",
       topics,
       number: info?.number || number,
       title: info?.title || ch.title,
