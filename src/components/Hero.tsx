@@ -5,6 +5,7 @@ import { ArrowRight, BookOpen, FileText, Award, Code2 } from 'lucide-react';
 import { channelData } from '@/data/channel';
 import directory from '@/data/learningDirectory.json';
 import { sanitizeUrl } from '@/utils/security';
+import {StudyDesk} from './educational/StudyDesk';
 import {StudyQuickFind} from './educational/StudyFinder';
 
 export function Hero() {
@@ -20,7 +21,12 @@ export function Hero() {
         <h1>Class 11 and DIT<br /><span>study resources</span></h1>
         <p className="home-hero-description">Read chapter notes, practise MCQs or find a past paper. Try programming lessons in your browser.</p>
         <StudyQuickFind/>
-        <div className="home-hero-actions"><Link href="/courses/" className="btn-primary">Explore courses<ArrowRight size={17}/></Link><Link href="/classes/" className="btn-outline"><BookOpen size={17}/>Class resources</Link></div>
+        <nav className="revision-shortcuts" aria-label="Study shortcuts">
+          <Link href="/classes/?resource=notes#find-resources"><BookOpen size={19}/>Study notes</Link>
+          <Link href="/classes/?resource=mcqs#find-resources"><Award size={19}/>Solve MCQs</Link>
+          <Link href="/classes/?resource=papers#find-resources"><FileText size={19}/>Past papers</Link>
+        </nav>
+        <StudyDesk/>
         <div className="home-channel"><img src={channelData.profileImage} alt="RayTech Institute" width={44} height={44}/><div><strong>{channelData.name}</strong><p>Learn. Understand. Apply.</p></div><a href={sanitizeUrl(channelData.youtubeUrl)} target="_blank" rel="noopener noreferrer">Watch lessons<ArrowRight size={14}/></a></div>
       </div>
       {first && <div className="home-course-preview">

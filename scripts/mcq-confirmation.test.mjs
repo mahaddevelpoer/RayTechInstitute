@@ -62,3 +62,27 @@ test('blocked device storage still allows single-question navigation in memory',
   assert.equal(d.querySelectorAll('[data-answer-state=correct]').length,1);
  }finally{dom.window.close();}
 });
+test('retry uses missed questions only and preserves the first score',async()=>{
+ const dom=await mount();
+ try{
+  dom.window.history.replaceState({},'', '/classes/sample/mcqs/topic/');
+  dom.window.renderTopic();await pause();
+  const d=dom.window.document;
+  const press=text=>click(dom,findButton(d,text));
+  press('Bookmark');
+  click(dom,d.querySelectorAll('input')[0]);press('OK');press('Next question');await pause();
+  click(dom,d.querySelectorAll('input')[1]);press('OK');press('View result');await pause();
+  assert.match(d.querySelector('.topic-result h2').textContent,/1 \/ 2/);
+  press('Retry incorrect questions');await pause();
+  assert.match(d.querySelector('.practice-meter').textContent,/Question 1 of 1/);
+  assert.equal(d.querySelectorAll('input:checked').length,0);
+  click(dom,d.querySelectorAll('input')[2]);press('OK');press('View result');await pause();
+  assert.match(d.querySelector('.revision-round h2').textContent,/1 \/ 1/);
+  press('Back to original practice');await pause();
+  assert.match(d.querySelector('.topic-result h2').textContent,/1 \/ 2/);
+  const rows=JSON.parse(dom.window.localStorage.getItem('raytech:revision:v1'));
+  assert.equal(rows.length,2);
+  assert.ok(rows.every(r=>r.right));
+  assert.equal(rows.filter(r=>r.marked).length,1);
+ }finally{dom.window.close();}
+});

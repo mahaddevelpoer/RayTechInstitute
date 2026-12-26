@@ -5,6 +5,7 @@ import { StudySummary } from '@/components/StudySummary';
 import { useState } from "react";
 import { documentLinks } from "@/utils/documents";
 import { ArrowLeft, Download, ExternalLink, FileText } from "lucide-react";
+import { ReadingView } from "@/components/educational/ReadingView";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 
 interface PdfDetailClientViewProps {
@@ -88,7 +89,7 @@ export function PdfDetailClientView({
             <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-navy-900">
               <FileText className="h-5 w-5 text-orange-600"/> {practiceHref?'Study notes':'Document details'}
             </h2>
-            <MarkdownRenderer content={content}/>
+            <ReadingView><MarkdownRenderer content={content}/></ReadingView>
           </section>}
         </article>
 

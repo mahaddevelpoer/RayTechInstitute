@@ -1,0 +1,54 @@
+.match-destination,.revision-round,#my-study {scroll-margin-top:105px}
+.match-destination:focus {outline:none}
+.match-destination>a {display:inline-flex;min-height:48px;align-items:center;color:var(--link);font-weight:700;text-decoration:underline}
+.quick-matches {background:var(--bg-card);border:1px solid var(--border);margin-top:.5rem;border-radius:8px;padding:0;list-style:none}
+.quick-matches a,.student-desk a,.student-desk summary,.my-errors summary {display:flex;align-items:center;min-height:48px;padding:.5rem .8rem;line-height:1.4;font-size:.96rem;color:var(--link);font-weight:700;cursor:pointer}
+.quick-matches li+li,.student-desk details a,.my-errors>div {border-top:1px solid var(--border)}
+.student-desk summary,.my-errors summary {display:list-item;list-style:revert;line-height:2}
+.student-desk {margin-top:1rem;color:var(--text-main);overflow-wrap:anywhere}
+.student-desk>details,.my-errors,.review-prompt,.revision-papers {background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:.5rem .9rem;margin:.8rem 0}
+.student-desk>details:not([open]) {padding-block:0}
+.student-desk label,.student-desk small {display:block;margin:.65rem 0}
+.student-desk input {min-height:48px;border-radius:6px;padding:.45rem;border:1px solid var(--border);background:var(--bg-card);max-width:100%;color:var(--text-main)}
+.student-desk progress {width:100%;accent-color:#067164}
+.student-desk .resume-link {color:white;background:#066c62;border-radius:8px}
+.revision-links,.revision-shortcuts,.revision-papers>div {display:flex;align-items:stretch;flex-wrap:wrap;gap:.55rem;margin:.85rem 0}
+.revision-links :is(a,button),.revision-shortcuts a,.revision-papers a {display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.55rem .85rem;min-height:48px;font-size:.94rem;line-height:1.3;font-weight:700;color:var(--link);background:var(--bg-card);border:1px solid var(--border);border-radius:7px}
+.revision-links :is(a,button):hover,.revision-shortcuts a:hover,.revision-papers a:hover,.quick-matches a:hover,.student-desk a:hover {text-decoration:underline}
+.revision-shortcuts a,.revision-papers a {flex:1 1 auto}
+.revision-shortcuts a:first-child,.revision-papers a,.revision-links button.retry-primary {background:#194e99;color:white}
+.revision-shortcuts a:nth-child(2),.revision-links button[aria-pressed=true] {background:#066c62;color:white}
+.revision-papers h3 {font-weight:750;font-size:1.12rem;margin:.5rem 0}
+.revision-papers p,.revision-tip,.student-desk p {font-size:1rem;line-height:1.65;color:var(--text-sub)}
+.revision-tip strong {display:block;margin:.6rem 0 .15rem;color:var(--link)}
+.topic-interactive .topic-result {padding:clamp(.85rem,3vw,1.6rem);background:var(--bg-card);border:1px solid var(--border);border-radius:12px;color:var(--text-main);overflow-wrap:anywhere;text-align:left}
+.result-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:1rem 0}
+.result-summary div {background:var(--bg-soft);border-radius:8px;text-align:center;font-size:.86rem;padding:.85rem .15rem;font-weight:600}
+.result-summary strong {display:block;font-size:1.55rem;color:var(--link)}
+.result-summary div:nth-child(2) strong {color:#047350}
+.result-summary div:nth-child(3) strong {color:#ba2626}
+.dark .result-summary div:nth-child(2) strong {color:#6ee7b7}
+.dark .result-summary div:nth-child(3) strong {color:#fca5a5}
+.my-errors>div {padding:1rem 0;text-align:left}
+.review-prompt strong {display:block;margin-bottom:.6rem}
+.revision-round .topic-test-panel>p {margin:.8rem 0}
+@media(max-width:600px){
+ .home-page .home-hero-grid {padding-top:1rem}
+ .home-page .home-hero-description {display:none}
+ .home-page .study-quick-find {margin:.7rem 0}
+ .home-page .study-quick-find nav {display:none}
+ .revision-shortcuts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.38rem}
+ .revision-shortcuts a {flex-direction:column;padding:.65rem .15rem;font-size:.85rem}
+ .revision-links :is(a,button) {flex:1 1 7rem}
+ .topic-interactive .topic-result .topic-test-controls {flex-wrap:wrap}
+ .result-summary div {font-size:.78rem}
+}
+.reading-window {margin:auto;width:min(100%,48rem);max-width:100%;height:94dvh;background:Canvas;color:CanvasText;border:0;padding:0 1rem 2rem;overscroll-behavior:contain;overflow-wrap:anywhere}
+.reading-window::backdrop {background:#041529bf}
+body:has(.reading-window[open]) {overflow:hidden}
+.reading-controls {display:flex;gap:.5rem;flex-wrap:wrap;padding:.7rem 0}
+.reading-window .reading-controls {position:sticky;top:0;z-index:2;background:Canvas}
+.reading-controls button {font-size:.95rem;min-height:44px;padding:0 .8rem;border-radius:.55rem;background:#164c99;color:white;font-weight:600}
+.reading-section[data-large=true] :is(p,li,td,th,blockquote,pre,code) {font-size:1.25rem!important;line-height:1.85!important}
+@media print {.reading-controls {display:none}}
+.reading-controls button:disabled {opacity:.55;cursor:wait}

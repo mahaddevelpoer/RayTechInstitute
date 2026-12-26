@@ -4,6 +4,7 @@ import { TopicMCQPractice } from "@/components/educational/TopicMCQPractice";
 import { reader } from "@/data/chapterReader";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ReadingView } from "@/components/educational/ReadingView";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { DitTopicList } from "./DitTopicList";
 
@@ -37,9 +38,9 @@ export function DitChapterReader({ chapter: c, index: i }: {
         <DitTopicList items={c.topics.map((v,n)=>({
           title:v.title, href:url(n), practice:!!v.questions, count:v.questions?.length || 0, quiz:v.quiz,
         }))}/>
-      </> : t.questions ? <TopicMCQPractice key={t.slug} questions={t.questions}/> : <>
+      </> : t.questions ? <TopicMCQPractice key={t.slug} questions={t.questions} chapter={c.book.title+' / Chapter '+c.number+': '+c.title} notesHref={c.links[0]?.href} nextHref={next?.href}/> : <>
         {t.quiz && <a className="reader-practise" href={t.quiz}>Solve this topic’s MCQs <ArrowRight size={18}/></a>}
-        <article className="reader-article"><MarkdownRenderer content={t.body}/></article>
+        <article className="reader-article"><ReadingView><MarkdownRenderer content={t.body}/></ReadingView></article>
       </>}
       <nav className="reader-neighbours" aria-label={t?"Topic navigation":"Chapter navigation"}>
         {previous && <a href={previous.href}><span><ArrowLeft size={17}/> Previous {t?"topic":"chapter"}</span><strong>{previous.title}</strong></a>}

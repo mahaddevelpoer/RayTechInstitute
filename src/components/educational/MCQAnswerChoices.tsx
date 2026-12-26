@@ -2,6 +2,7 @@
 
 import {useEffect,useId,useState} from 'react';
 import type {MCQItem} from '@/types/educational';
+import {revisionTip} from '@/utils/revision-tips';
 import {BilingualText} from './BilingualText';
 
 /** Shared public class-MCQ rule: select, confirm with OK, then reveal feedback. */
@@ -10,6 +11,7 @@ export function MCQAnswerChoices({question,selectedIndex,confirmed,onSelect,onCo
  onSelect:(index:number)=>void;onConfirm:()=>void;variant?:'bank'|'test';
 }){
  const id=useId();const [ready,setReady]=useState(false);useEffect(()=>setReady(true),[]);
+ const tip=confirmed?revisionTip(question.id,question.topic,question.explanation):null;
  const correct=selectedIndex===question.correctIndex;
  return <div className="mcq-answer-control">
   <fieldset className={`mcq-choice-options ${variant==='test'?'topic-test-options':'mcq-bank-choices'}`} data-question-id={question.id} disabled={!ready||confirmed} aria-describedby={confirmed?id+'-feedback':undefined}>
@@ -24,6 +26,6 @@ export function MCQAnswerChoices({question,selectedIndex,confirmed,onSelect,onCo
    })}
   </fieldset>
   <button hidden={confirmed} type="button" className="learn-button topic-primary mcq-confirm" disabled={!ready||selectedIndex===undefined||confirmed} onClick={onConfirm}>OK</button>
-  {confirmed&&<div className="mcq-answer-feedback" id={id+'-feedback'}><p role="status" className={correct?'mcq-feedback-correct':'mcq-feedback-incorrect'}>{correct?'Correct.':'Incorrect.'} Correct answer: {'ABCD'[question.correctIndex]}.</p>{question.explanation&&<p><BilingualText text={question.explanation}/></p>}</div>}
+  {confirmed&&<div className="mcq-answer-feedback" id={id+'-feedback'}><p role="status" className={correct?'mcq-feedback-correct':'mcq-feedback-incorrect'}>{correct?'Correct.':'Incorrect.'} Correct answer: {'ABCD'[question.correctIndex]}.</p>{question.explanation&&(!tip||!/^Correct answer/i.test(question.explanation))&&<p><BilingualText text={question.explanation}/></p>}{tip&&<p className="revision-tip"><strong>{tip.label}</strong> {tip.body}</p>}</div>}
  </div>;
 }

@@ -1,4 +1,5 @@
 "use client";
+import { LahorePapers } from './LahorePapers';
 import { ComingSoon } from "@/components/educational/ComingSoon";
 
 import React, { useState, useEffect } from "react";
@@ -93,6 +94,10 @@ export const PastPapersClientView: React.FC<PastPapersClientViewProps> = ({
           {pastPapers.length ? <p className="text-slate-600 text-sm">Check the board, examination year and session before downloading.</p> : <ComingSoon item="Board past papers"/>}
         </div>
 
+        {classSlug==="11th-class" && subjectSlug==="computer-science" && <>
+          {(selectedBoard==="all"||selectedBoard==="BISE Lahore")&&<LahorePapers/>}
+          <h2 className="text-xl font-bold mb-3">RayTech archive</h2>
+        </>}
         {/* Board Filter */}
         {boards.length > 1 && (
           <div className="flex flex-wrap gap-1.5 mb-6">

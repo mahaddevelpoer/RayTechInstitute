@@ -18,6 +18,12 @@ export const ContactSection: React.FC = () => {
     _gotcha: '',
   });
 
+  React.useEffect(()=>{
+    const id = new URLSearchParams(location.search).get("correction");
+    if (id && /^[a-zA-Z0-9._-]{1,160}$/.test(id)) {
+      setFields(old=>({...old, subject:"MCQ correction", message:"Question ID: "+id+"\nSuggested correction: "}));
+    }
+  },[]);
   const set = (key: keyof typeof fields) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       setFields((prev) => ({ ...prev, [key]: e.target.value }));

@@ -3,6 +3,7 @@ import { TopicMCQPractice } from "@/components/educational/TopicMCQPractice";
 import { reader } from "@/data/chapterReader";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ReadingView } from "@/components/educational/ReadingView";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { TopicList } from "@/components/educational/TopicList";
 import { notFound } from "next/navigation";
@@ -52,9 +53,9 @@ export default async function Reader(
               {t.questions ? (
                 <>
                   <p>{t.body}</p>
-                  <TopicMCQPractice questions={t.questions} />
+                  <TopicMCQPractice questions={t.questions} chapter={c.book.title+' / Chapter '+c.number+': '+c.title} notesHref={c.links[0]?.href} nextHref={i+1<c.topics.length?url(i+1):undefined} />
                 </>
-              ) : <MarkdownRenderer content={t.body} />}
+              ) : <ReadingView><MarkdownRenderer content={t.body} /></ReadingView>}
               <nav>
                 {i > 0 && <a href={url(i - 1)}>← Previous topic</a>}
                 {i + 1 < c.topics.length && (
