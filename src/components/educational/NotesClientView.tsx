@@ -1,4 +1,5 @@
 "use client";
+import { ComingSoon, partialBook } from "@/components/educational/ComingSoon";
 
 import {ChoiceBar} from "@/components/ChoiceBar";
 import React, { useEffect, useMemo, useState } from "react";
@@ -113,6 +114,7 @@ export function NotesClientView({
       <p className="mt-3 text-base text-slate-600">
         {bookLayout ? "Choose a book and chapter to find chapter notes and MCQ revision notes. Open a document to read its guide, preview the PDF or revise offline." : "Choose a chapter to read online or save a PDF."}
       </p>
+      {!!notes.length&&partialBook(classSlug,subjectSlug)&&<ComingSoon compact item="More chapter notes"/>}
       <div className="notes-tools my-6 grid gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
         {notes.some(note=>note.resourceKind==='exercises')&&<ChoiceBar label="Resource type" value={resourceKind} onPick={setResourceKind} options={[{value:'all',label:'Notes and exercises'},{value:'notes',label:'Chapter notes'},{value:'exercises',label:'Solved textbook exercises'}]}/>}
         <label className="text-sm font-semibold text-slate-700">
@@ -139,36 +141,27 @@ export function NotesClientView({
           renderNote={renderNote}
         /> : filtered.map(renderNote)}
       </div>
-      {!filtered.length && (
+      {!notes.length&&<ComingSoon item="Notes for this subject"/>}
+      {!!notes.length && !filtered.length && (
         <div className="rounded-lg border border-slate-200 p-8">
           <h2 className="text-lg font-bold text-navy-900">
-            {notes.length ? "No matching notes" : "Notes are not available yet"}
+            No matching notes
           </h2>
           <p className="my-3 text-sm text-slate-600">
-            {notes.length
-              ? "Try another chapter or a shorter search."
-              : "You can explore the subject hub for other study resources."}
+            Try another chapter or a shorter search.
           </p>
-          {notes.length ? (
-            <button
+          <button
               type="button"
               className="btn-outline"
               onClick={() => {
                 setQuery("");
                 setChapter("all");
                 setBook("all");
+                setResourceKind("all");
               }}
             >
               Clear filters
-            </button>
-          ) : (
-            <Link
-              className="btn-outline"
-              href={`/classes/${classSlug}/${subjectSlug}/`}
-            >
-              Open subject hub
-            </Link>
-          )}
+          </button>
         </div>
       )}
     </main>

@@ -1,4 +1,5 @@
 'use client';
+import { ComingSoon } from "@/components/educational/ComingSoon";
 import {ChoiceBar} from "@/components/ChoiceBar";
 import {useEffect, useId, useState} from 'react';
 import Link from 'next/link';
@@ -58,7 +59,7 @@ export function StudyFinder({classSlug = '',compact=false}: {classSlug?: string;
     <p className="study-finder-status" role="status">{showResults?`${matches.length} ${matches.length===1?'subject':'subjects'} with available ${resource==='all'?'study resources':resource==='mcqs'?'MCQ practice':resource==='notes'?'notes':'past papers'}${query?` matching “${query}”`:''}.`:'Search for a subject or topic to see matching resources.'}</p>
     {intent.ics&&<p>ICS subjects vary by college. Choose the subject on your timetable.</p>}
     {intent.exercises&&matches.length>0&&<p>Open Notes &amp; PDFs and choose solved exercises where available.</p>}
-    {showResults&&!matches.length && <div className="study-finder-empty"><BookOpen size={25}/><h3>No published resources match these filters</h3><p>{(grade||intent.grade)==='12th-class'?'12th Class study materials are in preparation. Check the class directory for updates.':'Try a broader topic or clear the resource filter. Subjects still being prepared are not shown as available.'}</p><button type="button" onClick={reset}>Show available subjects</button><Link href="/courses/">Browse programming courses<ArrowRight size={16}/></Link></div>}
+    {showResults&&!matches.length && <div className="study-finder-empty"><BookOpen size={25}/><h3>No published resources match these filters</h3>{(grade||intent.grade)&&!studentDirectory.some(s=>s.classSlug===(grade||intent.grade)&&(s.notes||s.mcqs||s.papers))?<ComingSoon item="Study material for this class"/>:<p>Try a broader topic or clear the resource filter.</p>}<button type="button" onClick={reset}>Show available subjects</button><Link href="/courses/">Browse programming courses<ArrowRight size={16}/></Link></div>}
     {showResults&&groups.map(c=><section className="study-result-group" key={c.slug} aria-labelledby={id+'-'+c.slug}><h3 id={id+'-'+c.slug}><Link prefetch={false} href={`/classes/${c.slug}/`}>{c.title}<ArrowRight size={18}/></Link></h3>
       {matches.filter(s=>s.classSlug===c.slug).map(s=>{
         const chapters=matchingStudyChapters(s,intent.terms).filter(ch=>intent.chapter===null||Number(ch.label.match(/\bchapter\s+(\d+)/i)?.[1]??ch.number)===intent.chapter);

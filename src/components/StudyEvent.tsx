@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, GraduationCap, School, X } from "lucide-react";
+import navigation from "@/data/studyNavigation.json";
 import { NoticeStrip } from "./NoticeStrip";
 const key = "raytech:study-event:day";
 const today = () =>
@@ -111,15 +112,18 @@ export function StudyEvent() {
         <section className="event-level" key={title} aria-label={title}>
           <h3>
             <Icon size={20} aria-hidden />
-            {title}
+            {title}{title!=="Intermediate"?" directory":""}
           </h3>
           <div>
             {links.map(({ label, href }) => (
-              <a href={href} key={label}>{label}</a>
+              <a href={href} key={label}>{label}
+                {title==="Intermediate"&&!navigation.directory.some(s=>href==="/classes/"+s.classSlug+"/"&&(s.notes||s.mcqs||s.papers))&&" · Coming soon"}
+              </a>
             ))}
           </div>
         </section>
       ))}
+      <a className="rt-availability-link" href="/blogs/#study-updates">Stay updated on new study material →</a>
       <label className="programme-day">
         <input
           type="checkbox"

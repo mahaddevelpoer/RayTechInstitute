@@ -1,3 +1,4 @@
+import { StudyUpdates } from "@/components/educational/StudyUpdates";
 import { siteUrl } from "@/lib/site";
 import { DEFAULT_SOCIAL_IMAGE } from '@/data/social';
 import React from "react";
@@ -57,6 +58,7 @@ export default function BlogsIndexPage() {
         />
 
         <BlogsClientView />
+        <StudyUpdates />
       </main>
 
       <Footer />

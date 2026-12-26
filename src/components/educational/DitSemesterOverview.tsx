@@ -1,3 +1,4 @@
+import { ComingSoon } from "@/components/educational/ComingSoon";
 import Link from 'next/link';
 import syllabus from '../../../content/dit/semester-one.json';
 import banks from '../../../content/dit/study-banks.generated.json';
@@ -51,7 +52,7 @@ export function DitSemesterOverview() {
               {module.practiceHref && <Link prefetch={false} className={linkStyle} href={module.practiceHref} aria-label={`Practise ${module.title} MCQs`}>Practise MCQs</Link>}
               {module.notes.filter(note => note.pdf).map(note => <a key={note.id} className={linkStyle} href={note.hosted ? new URL(note.pdf).pathname : note.pdf} {...(note.hosted ? {download:true} : {target:'_blank',rel:'noopener noreferrer'})} aria-label={`${note.hosted ? 'Download' : 'Open'} ${module.title} ${note.id === 'dit-ict-practical-workbook' ? 'practical workbook ' : ''}PDF`}>{note.id === 'dit-ict-practical-workbook' ? 'Download practical workbook' : note.hosted ? 'Download PDF' : 'Open PDF'}</a>)}
             </div>
-          </> : <p className="mt-2 text-base leading-7 text-slate-600">Study material not yet published for this module.</p>}
+          </> : <ComingSoon item="Study material for this module"/>}
         </li>)}</ol>
         {subject.papers.length > 0 && <Link prefetch={false} className={`${linkStyle} mt-4`} href={`/classes/dit-intermediate/${subject.slug}/past-papers/`}>Open published past papers</Link>}
       </details>;

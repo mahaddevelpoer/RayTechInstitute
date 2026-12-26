@@ -1,3 +1,4 @@
+import { ComingSoon } from "@/components/educational/ComingSoon";
 import { BookOpen, ChevronDown, FileText } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ChapterItem, NoteItem } from '@/types/educational';
@@ -18,7 +19,7 @@ export function BookNotesDirectory({ chapters, notes, renderNote }: {
           const resources = notes.filter(note => note.chapterNumber === chapter.chapterNumber);
           return <details className="notes-book-chapter" key={chapter.id} open>
             <summary><FileText size={18} aria-hidden="true" /><span><strong>Chapter {number}: {title}</strong><small>{resources.length} {resources.length === 1 ? 'document' : 'documents'}</small></span><ChevronDown size={18} aria-hidden="true" /></summary>
-            <div className="notes-book-documents">{resources.length ? resources.map(renderNote) : <p className="notes-book-empty">Chapter notes and MCQ revision notes will appear here when published.</p>}</div>
+            <div className="notes-book-documents">{resources.length ? resources.map(renderNote) : <ComingSoon item="Chapter notes"/>}</div>
           </details>;
         })}</div>
       </details>;

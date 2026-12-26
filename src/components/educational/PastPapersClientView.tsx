@@ -1,4 +1,5 @@
 "use client";
+import { ComingSoon } from "@/components/educational/ComingSoon";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -89,9 +90,7 @@ export const PastPapersClientView: React.FC<PastPapersClientViewProps> = ({
           <h1 className="text-2xl sm:text-3xl font-bold text-navy-900 mb-2">
             {currentClass?.title} {currentSubject?.title} Past Papers
           </h1>
-          <p className="text-slate-600 text-sm">
-            {pastPapers.length ? 'Browse the board papers listed below. Check each paper’s year and examination session before downloading.' : 'Past papers are being prepared. Return to the subject page to explore available study resources.'}
-          </p>
+          {pastPapers.length ? <p className="text-slate-600 text-sm">Check the board, examination year and session before downloading.</p> : <ComingSoon item="Board past papers"/>}
         </div>
 
         {/* Board Filter */}

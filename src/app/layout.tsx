@@ -7,6 +7,7 @@ import "./header.css";
 import "./study.css";
 import "./study-actions.css";
 import "./reader.css";
+import "./availability.css";
 import { channelData } from "@/data/channel";
 import { serializeJsonLd, buildSeoTitle } from "@/utils/seo";
 import { ThemeProvider } from "@/hooks/useTheme";

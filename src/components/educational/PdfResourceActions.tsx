@@ -1,4 +1,5 @@
 "use client";
+import { ComingSoon } from "@/components/educational/ComingSoon";
 
 import { ExternalLink, BookOpen, Download } from "lucide-react";
 import { documentLinks } from "@/utils/documents";
@@ -42,7 +43,7 @@ export function PdfResourceActions({
           <ExternalLink className="h-4 w-4" />
         </a>
       ) : (
-        <span className="text-sm text-slate-500">PDF not yet available</span>
+        <ComingSoon compact item="PDF download"/>
       )}
     </div>
   );

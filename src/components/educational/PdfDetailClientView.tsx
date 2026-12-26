@@ -1,4 +1,5 @@
 "use client";
+import { ComingSoon } from "@/components/educational/ComingSoon";
 
 import { StudySummary } from '@/components/StudySummary';
 import { useState } from "react";
@@ -128,7 +129,7 @@ export function PdfDetailClientView({
               ) : safePdfUrl ? (
                 "This source opens in a separate tab. Some boards do not allow embedded previews."
               ) : (
-                "No document link has been added yet."
+                <ComingSoon item="Document download"/>
               )}
             </div>
           )}

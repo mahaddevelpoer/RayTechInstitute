@@ -21,7 +21,7 @@ export const SubjectMap: React.FC<SubjectMapProps> = ({
       desc: grade.description,
       link: `/classes/${grade.slug}/`,
       icon: BookOpen,
-      tag: 'Class resources',
+      tag: navigation.directory.some(s=>s.classSlug===grade.slug&&(s.notes||s.mcqs||s.papers))?'Class resources':'Coming soon',
       catFilter: undefined as string | undefined,
     })),
     {

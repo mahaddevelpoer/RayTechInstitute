@@ -1,3 +1,4 @@
+import { ComingSoon, partialBook } from "@/components/educational/ComingSoon";
 import studyBooks from '../../../content/dit/completion/study-books.generated.json';
 import { Network, Monitor, Code2, PanelsTopLeft, Files, Download, ChevronRight } from 'lucide-react';
 import {ChapterCards} from './ChapterCards';
@@ -22,7 +23,7 @@ export function SubjectDirectory({grade,subjects,jsonLd}:{grade:ClassItem;subjec
   <nav className="breadcrumb"><Link prefetch={false} href="/classes/">Classes</Link><span>/</span><span>{grade.title}</span></nav>
   <div className="study-start">
     <h1>{grade.title}</h1>
-    {published ? <p>Choose a subject or go straight to notes and MCQs.</p> : <p>Study materials are in preparation. <a href="/classes/">Browse classes</a></p>}
+    {published ? <p>Choose a subject or go straight to notes and MCQs.</p> : <ComingSoon item={grade.title+" study material"}/>}
   </div>
   <div className="study-shelf">{choices.map(choice=>{
    const numbers=studentSubjectChapters(choice,INITIAL_CHAPTERS);
@@ -47,15 +48,19 @@ export function SubjectDirectory({grade,subjects,jsonLd}:{grade:ClassItem;subjec
        {pdf&&<a className="file" href={pdf.url} download aria-label={'Download PDF for '+choice.title}><Download size={17}/>Download PDF <small>{pdf.pages} pages</small></a>}
        {papers>0&&choice.papersHref&&<a href={choice.papersHref}>Past papers</a>}
        {syllabus&&<a href={syllabusPath(syllabus)}>Smart syllabus</a>}
-       {!ready&&<span>Study material in preparation</span>}
+       {!ready&&<span className="rt-soon-label">Coming soon</span>}
      </div>
+     {ready&&partialBook(grade.slug,choice.subjectSlug)&&<ComingSoon compact item="More chapters"/>}
    </section>;
   })}</div>
+  {!published&&<a href="/classes/" className="learn-button">Browse available classes</a>}
+  {grade.slug==='dit-semester-2'&&choices.length===1&&<ComingSoon item="More Semester 2 subjects"/>}
+  {grade.slug==='dit-intermediate'&&!INITIAL_PAST_PAPERS.some(p=>p.classSlug===grade.slug)&&<ComingSoon item="Verified DIT board past papers"/>}
   {grade.slug==='dit-intermediate'&&<nav className="study-actions more-study" aria-label="More DIT resources">
     <a href="/classes/dit-intermediate/syllabus/">Syllabus and printable study banks</a>
     <a href="/classes/dit-intermediate/dit-computer-science/notes/">MS Office and Computer Networks notes</a>
   </nav>}
-  {!choices.length&&<div className="directory-empty"><h2>No subjects published yet</h2><p>Choose another class while its subjects are prepared.</p><Link prefetch={false} className="learn-button" href="/classes/">All classes</Link></div>}
+
  </main><Footer/></div>;
 }
 export function SubjectResources({grade,subject,counts,jsonLd}:{grade:ClassItem;subject:SubjectItem;counts:{notes:number;mcqs:number;papers:number};jsonLd:unknown}){
@@ -69,12 +74,12 @@ export function SubjectResources({grade,subject,counts,jsonLd}:{grade:ClassItem;
  return <div className="academic-page"><Header/><main id="main-content" className="page-main" tabIndex={-1}><script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(jsonLd)}}/>
   <nav className="breadcrumb"><Link prefetch={false} href="/classes/">Classes</Link><span>/</span><Link prefetch={false} href={`/classes/${grade.slug}/`}>{grade.title}</Link><span>/</span><span>{subject.title}</span></nav>
   <div className="directory-intro"><p className="directory-kicker">{grade.title}</p><h1>{subject.title}</h1><p>{subject.description}</p></div>
-  {!!semesters.length && <nav className="study-semesters" aria-label="Subject semesters">{semesters.map(c => { const sibling = INITIAL_SUBJECTS.find(s => s.classSlug === c.slug && (s.slug === subject.slug || s.title.trim().toLowerCase() === subject.title.trim().toLowerCase())); return sibling ? <Link prefetch={false} key={c.id} aria-current={c.slug === grade.slug ? 'page' : undefined} href={`/classes/${c.slug}/${sibling.slug}/`}>Semester {c.semesterNumber}</Link> : <span key={c.id}>Semester {c.semesterNumber}: subject not published</span>; })}</nav>}
+  {!!semesters.length && <nav className="study-semesters" aria-label="Subject semesters">{semesters.map(c => { const sibling = INITIAL_SUBJECTS.find(s => s.classSlug === c.slug && (s.slug === subject.slug || s.title.trim().toLowerCase() === subject.title.trim().toLowerCase())); return sibling ? <Link prefetch={false} key={c.id} aria-current={c.slug === grade.slug ? 'page' : undefined} href={`/classes/${c.slug}/${sibling.slug}/`}>Semester {c.semesterNumber}</Link> : <span key={c.id}>Semester {c.semesterNumber} · Coming soon</span>; })}</nav>}
 
   {!books.length&&<ChapterCards book={base+'/'} />}
   {syllabus && <Link prefetch={false} className="subject-resource-item" href={syllabusPath(syllabus)}><FileText size={29}/><div><h2>Smart syllabus</h2><p>Read the exam syllabus, check the notification and preview or download your subject PDF.</p><span className="directory-count">{syllabus.pages} pages</span></div><ArrowRight size={22}/></Link>}
   <section aria-label="Choose a study resource" className="subject-resource-directory">{books.length?books.map(book=><section key={book.id} className="subject-resource-item resource-book-choice"><BookOpen size={29}/><div><h2><Link prefetch={false} href={book.href}>{book.title}</Link></h2><p>{book.description}</p><div className="resource-quick-links"><Link prefetch={false} href={book.mcqsHref}>Topic MCQs</Link><Link prefetch={false} href={book.notesHref}>Chapter notes</Link></div></div></section>):resources.filter(r=>r.count>0).map(({slug,title,description,count,unit,Icon})=><Link prefetch={false} key={slug} className="subject-resource-item" href={`${base}/${slug}/`}><Icon size={29}/><div><h2>{title}</h2><p>{description}</p><span className="directory-count">{count} {unit} available</span></div><ArrowRight size={22}/></Link>)}</section>
-  {!books.length&&!resources.some(r=>r.count>0)&&<p className="directory-empty">Notes, MCQs and past papers have not been published for this subject yet.</p>}
+  {!books.length&&(resources.some(r=>!r.count)||partialBook(grade.slug,subject.slug))&&<ComingSoon item={[...(partialBook(grade.slug,subject.slug)?["More chapters"]:[]),...resources.filter(r=>!r.count).map(r=>r.title)].join(" · ")}/>}
 
  </main><Footer/></div>;
 }

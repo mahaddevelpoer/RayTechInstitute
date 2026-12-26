@@ -1,4 +1,5 @@
 "use client";
+import { ComingSoon } from "@/components/educational/ComingSoon";
 import {ChoiceBar} from "@/components/ChoiceBar";
 import { useEffect, useState } from "react";
 import listings from "./iub.json";
@@ -141,20 +142,15 @@ export function UniversityDirectory() {
               : (
                 <section>
                   <h2>{labels[path.length]} outline</h2>
-                  <p>
-                    The verified outline for this programme is not yet available
-                    here.
-                  </p>
+                  <ComingSoon item={"Verified outline for "+chosen.title}/>
                 </section>
               )}
           </>
         )
         : (
           <>
-            <p>
-              Browse programme names and examination routes. Semester outlines are in preparation. Listings do not
-              confirm current admissions.
-            </p>
+            <p>Browse programme names and examination routes. Listings do not confirm current admissions.</p>
+            {rows.some(p=>!p.semesters?.length)&&<ComingSoon item={rows.some(p=>p.semesters?.length)?"More semester outlines":"Semester outlines, books and study notes"}/>}
             <input
               type="search"
               aria-label="Search programmes"
