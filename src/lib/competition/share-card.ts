@@ -4,7 +4,7 @@ import qr from './join-qr.json';
 export const joinUrl='https://raytechinstitute.com/competition/play/';
 export const inviteKey='raytech:last-finished-round';
 export function rememberResult(result:CompetitionStanding){
- try{sessionStorage.setItem(inviteKey,result.resultId)}catch{/* Sharing remains available from the result. */}
+ try{sessionStorage.setItem(inviteKey,result.resultId);if(result.resultId!=='practice')sessionStorage.setItem('raytech:last-ranked',result.resultId)}catch{/* Sharing remains available from the result. */}
 }
 export async function resultCard(result:CompetitionStanding|null,name:string,preview=false){
  const canvas=document.createElement('canvas');

@@ -117,8 +117,6 @@
 .meet figcaption{font-size:12px;gap:4px;line-height:1.6}
 .meet figcaption button{padding:13px}
 .meet .invite-grid .lanes :is(button,a),.meet .lanes :is(a,button){padding:18px 2px;gap:12px;line-height:1.45}
-.meet .filters{display:grid;grid-template-columns:100%;gap:14px;margin:24px 0}
-.meet .filters label{margin:0}
 .meet .section-footer{gap:16px;font-size:14px}
 .meet .kickoff p{width:100%;margin-top:28px;font-size:16px}
 .meet .kickoff h1{font-size:clamp(32px,8.4vw,52px);margin-top:18px}
@@ -161,3 +159,50 @@
 .meet .arena-audio-settings summary::-webkit-details-marker{display:none}
 .meet .arena-entry-rules a{text-decoration:underline}
 @media(max-width:500px){.meet .arena-icon-button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+.meet .board{font-variant-numeric:tabular-nums}
+.meet .board-heading,.meet .board-meta,.meet .board-pages,.meet .board-pages form,.meet .board-pages label,.meet .board-heading a{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.meet .board-heading h1{font-size:clamp(30px,5vw,44px);margin:0}
+.meet .board-heading a{font-size:14px;min-height:44px}
+.meet .board .filters{display:block;margin:20px 0 10px}
+.meet .board-period{display:flex;border-bottom:1px solid var(--line);gap:24px}
+.meet .board-period button{padding:12px 4px;border-bottom:3px solid transparent;color:var(--muted)}
+.meet .board-period [aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+.meet .board-subjects{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:20px 0}
+.meet .board-subjects button,.meet .board-chapters button{display:grid;align-content:center;justify-items:center;border:1px solid var(--line);border-radius:12px;gap:8px;color:var(--ink);font-size:14px;line-height:1.35;background:var(--paper);padding:12px 5px}
+.meet .board-subjects svg{color:var(--blue)}
+.meet .board-chapters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.meet .board-chapters strong{margin-right:6px;font-size:15px}
+.meet .board-chapters button{min-width:44px;min-height:44px}
+.meet :is(.board-chapters,.board-subjects) button:hover{border-color:var(--blue)}
+.meet :is(.board-chapters,.board-subjects) [aria-pressed=true]{background:#123f9d;color:white;border-color:#123f9d}
+.meet .board-subjects [aria-pressed=true] svg{color:var(--sun)}
+.meet #board-title{scroll-margin-top:110px;font-size:23px;margin:28px 0 0;letter-spacing:-.025em}
+.meet .board-meta{gap:4px;margin-bottom:16px}
+.meet .board table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;margin:14px 0}
+.meet .board :is(th,td){padding:12px 8px;border-bottom:1px solid var(--line)}
+.meet .board th{background:var(--tint);font-size:14px}
+.meet .board :is(th,td):first-child{width:20%}
+.meet .board :is(th,td):last-child{width:26%;text-align:right;font-weight:750}
+.meet .board td:nth-child(2){padding:0 4px}
+.meet .board td a{display:block;padding:14px 0;line-height:1.45}
+.meet .board td a:hover{text-decoration:underline}
+.meet .board tr[data-place="1"] td:first-child span{background:var(--sun);color:#17294a;padding:5px 8px;border-radius:8px;font-weight:800}
+.meet .own-score{background:var(--tint)}
+.meet .board-pages{margin:18px 0;gap:6px}
+.meet .board-pages label{margin:0;font-size:14px}
+.meet .board-pages input[type=number]{width:76px;padding:8px;margin:0;font-size:16px}
+.meet .board-pages button{min-height:44px;min-width:44px}
+.meet .board-pages form button{background:var(--tint);border-radius:10px}
+.meet .board>small{margin:14px 0}
+@media(max-width:680px){
+.meet .board-subjects{grid-template-columns:repeat(3,1fr);gap:9px}
+.meet .board-subjects button{font-size:13px;min-height:90px;padding:10px 3px}
+.meet .board-chapters{display:grid;grid-template-columns:repeat(5,1fr)}
+.meet .board-chapters strong{grid-column:1/-1}
+.meet .board :is(th,td){font-size:14px;padding:12px 4px}
+.meet .board :is(th,td):last-child{width:30%}
+.meet .board-pages{font-size:14px}
+.meet .board-pages form{gap:4px}
+.meet .board-pages input[type=number]{width:60px;padding:6px 3px}
+.meet .board-pages label{gap:4px}
+}

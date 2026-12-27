@@ -3,14 +3,28 @@ import {useEffect,useState} from 'react';
 import type {CompetitionStanding} from '@/lib/competition/api';
 export const books=[['networks','Computer Networks',8],['office','MS Office',5],['ict','ICT',7],['python','Python',9],['os','Operating Systems',6]] as const;
 export const encouragement='Your first reward is the preparation you have earned. Take that confidence into your annual exams and let your marks show what you learned. Good luck and keep your spirits high!';
+import {Layers,Network,Files,Monitor,Code2,HardDrive} from 'lucide-react';
+const subjects=[['','Whole DIT',Layers],...books.map(([id,label],i)=>[id,label,[Network,Files,Monitor,Code2,HardDrive][i]] as const)] as const;
 export function Groups({value,change}:{value:string;change:(s:string)=>void}){
  const current=books.find(([id])=>id===value.split('-')[0]);
- return <section className="dit-groups" aria-label="Filter standings">
- <div className="filters"><label>Standings<select value={current?.[0]||value} onChange={e=>change(e.target.value)}><option value="">Whole DIT</option>{books.map(([id,label])=><option key={id} value={id}>{label}</option>)}<option value="season">Season totals</option></select></label>
- {current&&<label>Chapter<select value={value} onChange={e=>change(e.target.value)}><option value={current[0]}>Whole book</option>{Array.from({length:current[2]},(_,n)=><option key={n} value={current[0]+'-'+(n+1)}>Chapter {n+1}</option>)}</select></label>}</div>
-  <p>{value==='season'?'Cumulative points across completed rounds. More rounds break a points tie.':current?current[1]+(value.includes('-')?' · Chapter '+value.split('-')[1]:' · All chapters'):'All five books · 50 questions'}</p>
- <small>Prize distribution will begin after the exams. Date to be announced.</small>
- </section>
+ const season=value==='season';
+ const chapter=value.split('-')[1];
+ return <div className="filters">
+ <div className="board-period" role="group" aria-label="Ranking period">
+ <button aria-pressed={!season} onClick={()=>season&&change('')}>This week</button>
+ <button aria-pressed={season} onClick={()=>change('season')}>Season totals</button>
+ </div>
+ {season?<p>Points from all completed rounds. If points are equal, more rounds win the tie.</p>:<>
+ <div className="board-subjects" role="group" aria-label="Book rankings">
+ {subjects.map(([id,label,Icon])=><button key={id} aria-pressed={(current?.[0]||'')===id} onClick={()=>change(id)}><Icon size={22} aria-hidden="true"/>{label}</button>)}
+ </div>
+ {current&&<div className="board-chapters" role="group" aria-label={current[1]+' chapters'}>
+ <strong>Chapters</strong><button aria-pressed={!chapter} onClick={()=>change(current[0])}>All</button>
+ {Array.from({length:current[2]},(_,i)=><button key={i} aria-label={'Chapter '+(i+1)} aria-pressed={chapter===String(i+1)} onClick={()=>change(current[0]+'-'+(i+1))}>{i+1}</button>)}
+ </div>}
+ </>}
+ <h2 id="board-title" tabIndex={-1}>{season?'Season standings':current?current[1]+(chapter?' · Chapter '+chapter:' · All chapters'):'Whole DIT · 50 questions'}</h2>
+ </div>
 }
 export function Breakdown({result}:{result:CompetitionStanding}){
  const scores=result.breakdown;
