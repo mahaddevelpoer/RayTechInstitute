@@ -38,7 +38,7 @@ for(const [i,c] of chapters.entries()){
    const options=concepts.filter((_,n)=>n!==k%5&&n!==(k+(k<5?1:3))%5).map(x=>x[0]);
    const correctIndex=(j+3*k+i+Math.floor(k/3))%4;options.splice(correctIndex,0,answer);
    const question=k<5?'Which term matches this description? '+definition+'.':scenario+'. Which option best fits this situation?';
-   fresh.push({...base,topic,id:'dit-concept-'+c.key+'-'+(j+1)+'-'+(k+1),question,options,correctIndex,explanation:answer+' — '+definition+'. '+scenario+'. Study reference: '+c.title+', pp. '+pages[i].split(' ')[j]+'.'});
+   fresh.push({...base,topic,id:'dit-concept-'+c.key+'-'+(j+1)+'-'+(k+1),question,options,correctIndex,explanation:answer+' · '+definition+'. '+scenario+'. Study reference: '+c.title+', pp. '+pages[i].split(' ')[j]+'.'});
   }
  }
  for(const x of c.mcqs){
