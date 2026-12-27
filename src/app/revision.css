@@ -52,3 +52,10 @@ body:has(.reading-window[open]) {overflow:hidden}
 .reading-section[data-large=true] :is(p,li,td,th,blockquote,pre,code) {font-size:1.25rem!important;line-height:1.85!important}
 @media print {.reading-controls {display:none}}
 .reading-controls button:disabled {opacity:.55;cursor:wait}
+.dit-invite{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 1rem;min-height:48px;background:#103f82;color:white!important;padding:.45rem .5rem;font-size:clamp(.78rem,3.5vw,.95rem);text-decoration:none}
+.dit-invite span{color:#a8f5e2;font-weight:700}
+.dit-invite:hover span{text-decoration:underline}
+@media print{.dit-invite{display:none}}
+.practice-sources {display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.practice-sources button {min-height:48px;border:1px solid #829aba;padding:.5rem .85rem;border-radius:.55rem;font-size:.92rem;font-weight:600}
+.practice-sources button[aria-pressed=true]{background:#174e9f;color:white}

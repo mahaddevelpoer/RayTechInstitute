@@ -8,7 +8,7 @@ export interface CompetitionQuestion {
 }
 export interface CompetitionStanding {
  resultId: string; displayName: string; photoUrl: string|null; score: number; total: number;
- rank: number|null; completedAt: string; roundId?: string; endsAt?:string; resultsPending?:boolean; underReview?: boolean;
+ weeks?:number;breakdown?:Record<string,{score:number;total:number}>;rank: number|null; completedAt: string; roundId?: string; endsAt?:string; resultsPending?:boolean; underReview?: boolean;
 }
 export interface CompetitionAttemptView {
  id: string; roundId: string; status: 'active'|'completed'; position: number; total: number;

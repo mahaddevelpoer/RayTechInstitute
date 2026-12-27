@@ -1,0 +1,312 @@
+1.1
+First generation|Vacuum tubes formed the switching circuits|A museum computer fills a room with hot glass valves
+Second generation|Transistors replaced bulky tubes|A historian finds discrete transistors but no integrated circuits
+Third generation|Integrated circuits brought multiple components onto chips|A machine uses ICs but predates the single-chip CPU
+Fourth generation|Microprocessors placed the CPU on one chip|A student dates the first microprocessor-based personal computers
+Fifth generation|The textbook associates this generation with artificial intelligence|An exhibit groups language understanding and intelligent systems by textbook generation
+1.2
+Input|Captures data before processing|A barcode reader sends an item code to a till
+Processing|Transforms raw facts using instructions|The processor multiplies quantity by price
+Output|Presents results to a user|A receipt appears on the customer display
+Storage|Retains information for later retrieval|The shop saves a sales record to disk
+Communication|Transfers data between computers|A branch transmits its daily sales to headquarters
+1.3
+Operating system|Manages the hardware and running applications|Several applications need fair access to processor time
+Device driver|Translates system requests for specific hardware|A newly installed scanner needs its model-specific control software
+Application|Performs an end user's task|A student opens a program to design a poster
+Utility|Performs a focused maintenance task|A technician launches a disk cleanup tool
+Hardware|Includes physical parts of a device|A broken keyboard needs replacement rather than reinstallation
+1.4
+Problem analysis|Establishes required inputs and outputs|Before designing a fee calculator a student asks which discounts apply
+Algorithm design|Plans an ordered solution before coding|A learner draws a flowchart for averaging marks
+Coding|Expresses an algorithm in a programming language|A developer translates pseudocode into Python statements
+Testing|Compares actual results with expected values|A teacher enters a known set of marks to check a grade
+Debugging|Locates and corrects a fault|A programmer traces a wrong total to a missing pair of brackets and fixes it
+1.5
+Embedded computer|Controls a function within a larger product|A washing machine adjusts its wash cycle
+Thin client|Relies heavily on a central server for processing|A lab terminal runs almost all its applications remotely
+Mainframe|Handles large volumes of concurrent business transactions|A national bank processes thousands of account requests together
+Supercomputer|Performs extremely demanding numerical calculations|Meteorologists simulate the atmosphere across millions of grid cells
+Desktop computer|Is a personal computer intended for a fixed desk|A student buys a conventional tower with a separate screen for home study
+1.6
+Education|Supports teaching and assessment|An instructor marks quizzes through a learning portal
+Healthcare|Supports diagnosis and clinical care|A radiologist compares digital scans
+Banking|Processes deposits and account transfers|A customer withdraws funds at an ATM
+Manufacturing|Controls production lines and machinery|A factory robot assembles car doors
+Transport|Coordinates passenger journeys and vehicle routes|A railway updates seat reservations across stations
+2.1
+Motherboard|Provides the main circuit board linking components|A technician replaces the board carrying the processor socket and RAM slots
+CPU socket|Holds a compatible processor|A new processor has the wrong pin layout for its mounting point
+Memory slot|Accepts a RAM module|A student checks the notch before fitting a DIMM
+Expansion slot|Connects an add-in board to the system|A technician needs a free PCIe position for a graphics card
+System bus|Carries signals among internal components|Data moves along shared communication pathways inside a computer
+2.2
+Control unit|Coordinates processor operations|A CPU component sends timing and control signals to other units
+ALU|Performs arithmetic and logical comparisons|An instruction compares two integers for equality
+Register|Provides a tiny immediate working location in the processor|An intermediate sum must be held inside the CPU for the next instruction
+System clock|Provides regular timing pulses|A technician describes the source of the processor's ticking rhythm
+Machine cycle|Covers fetching, decoding and executing an instruction|A diagram follows one instruction from retrieval to execution and storage
+2.3
+RAM|Holds active programs in volatile main memory|Unsaved working data disappears when power fails
+ROM|Stores instructions intended mainly for reading|A textbook diagram labels permanent factory startup instructions
+Cache|Keeps frequently needed data near the processor|The processor avoids a slower main-memory access after a hit
+Bit|Represents one binary digit|A flag needs just one zero or one
+Byte|Groups eight binary digits|A file format reserves exactly eight bits for a field
+2.4
+Network interface card|Adds a network connection|A PC without Ethernet requires a wired LAN adapter
+Graphics card|Processes images for display|A designer adds a board to accelerate 3D rendering
+Sound card|Handles audio input and output|A recording workstation needs additional analogue audio jacks
+Drive bay|Provides physical space for a storage drive|A builder looks for a mounting area for an internal hard disk
+Expansion slot|Provides an electrical connection for an adapter card|A technician inspects a free PCIe connector on the board
+2.5
+USB|Connects common peripherals using a universal serial interface|A student inserts a standard rectangular Type-A flash drive
+eSATA|Extends a SATA interface to external storage|An external hard disk uses a dedicated external SATA socket
+Ethernet port|Accepts a standard wired LAN connection|A network cable with an RJ45 plug is ready to connect
+VGA|Carries an analogue video signal|An old projector uses a blue 15-pin display connector
+Audio port|Carries sound to or from audio devices|Headphones have a conventional 3.5 mm plug
+2.6
+Power supply unit|Converts mains AC into regulated DC for internal components|A desktop needs several low-voltage DC outputs from wall power
+UPS|Provides temporary backup power during an outage|A student needs time to save work when mains power stops
+Cooling fan|Moves air to remove heat|Airflow stops inside the power unit when a small motor fails
+Power connector|Delivers electrical power through a cable connection|A storage drive has a data lead but still needs its electrical feed
+Watt|Measures the rate of energy use|A technician reads the unit beside a desktop supply rating of 500
+3.1
+Data|Consists of raw facts entered for processing|A teacher enters individual marks before calculating the average
+Instruction|Tells a processor what operation to perform|A command directs the system to sort marks
+Input device|Captures signals for a computer|A scanner sends a photograph into an editing program
+Information|Gives meaning to processed facts|A report shows the class average and interprets the result
+Processing|Applies operations to turn inputs into results|A computer adds five marks and divides by five
+3.2
+Keyboard|Enters text using keys|A writer types a paragraph without using speech
+Mouse|Moves an on-screen pointer when slid across a surface|A desktop user drags a file by holding the left button and moving the device
+Trackball|Uses an exposed rotating ball in a stationary housing|A user rolls a ball with a thumb without moving the base
+Touchpad|Detects finger motion on a separate flat pad|A laptop user moves the pointer below the keyboard
+Joystick|Controls direction by tilting a lever|A flight simulator responds to a pilot moving a control stick
+3.3
+Touchscreen|Combines a display with direct touch input|A passenger selects a ticket by tapping the displayed fare
+Stylus|Provides a pen-shaped pointing tool|An artist needs a fine tip to sketch directly on a tablet
+Tap|Selects by briefly touching a surface once|A user touches an icon once and immediately lifts a finger
+Swipe|Uses a sliding gesture to move through content|A reader slides a finger left to reveal the next photo
+Pinch|Changes scale by adjusting the distance between two fingers|A map becomes smaller as two fingertips move together
+3.4
+Barcode reader|Decodes a printed pattern of bars|A cashier scans the stripes on a product label
+Microphone|Converts sound into an input signal|A learner records spoken answers
+Fingerprint reader|Recognises the ridge pattern on a finger|An attendance machine identifies a thumb impression
+Webcam|Captures live video images|A student sends a live picture during an online class
+Scanner|Digitises a flat paper document|An office converts a paper certificate into an image on a flatbed
+3.5
+Soft copy|Is a digital version viewed electronically|A student reads a report on a screen without printing
+Hard copy|Is a physical printed version|A teacher distributes paper copies of results
+Audio output|Presents information as sound|A navigation device speaks the next turn
+Video output|Presents a sequence of moving images|A screen shows an animation of a beating heart
+Tactile output|Communicates through the sense of touch|A phone vibrates silently to confirm a selection
+3.6
+CRT|Uses an electron beam and a phosphor-coated screen|An old bulky monitor contains a deep vacuum tube
+LCD|Uses liquid crystals to control transmitted light|A display changes crystal alignment between polarising layers
+LED backlight|Uses light-emitting diodes behind an LCD panel|A display replaces fluorescent backlight tubes with small diodes
+Pixel|Is an individually addressable picture element|A tiny single coloured dot stays stuck on the screen
+Resolution|Expresses the dimensions of a pixel grid|A buyer compares 1920 by 1080 with 1280 by 720
+3.7
+Dot matrix printer|Strikes an ink ribbon with pins|An office needs impact printing on multipart forms
+Inkjet printer|Sprays tiny droplets of liquid ink|A home printer uses liquid colour cartridges and nozzles
+Laser printer|Uses toner and a light-sensitive drum|A school orders powdered toner for its fast document printer
+Thermal printer|Uses heat to form a printed image|A till prints on heat-sensitive receipt paper
+Plotter|Produces large engineering drawings|An architect prepares a precise wide-format plan using a pen mechanism
+3.8
+Projector|Casts a large image onto a surface|A teacher displays slides on a classroom wall
+Speakers|Produce sound for a group|An entire classroom listens to a recording through a pair of boxes
+Headphones|Deliver sound privately at the ears|A student listens without disturbing nearby readers
+Interactive whiteboard|Supports control on a shared board display|A teacher annotates projected slides by touching the classroom board
+Braille display|Forms changing patterns of raised dots|A reader feels a line of digital text under the fingertips
+4.1
+Hard disk|Stores data on rotating magnetic platters|A drive uses moving heads above spinning surfaces
+RAID|Organises multiple disks into an array|A server combines drives into one managed array for redundancy
+NAS|Provides shared file storage over a network|Several computers save files to a dedicated storage appliance on their LAN
+External hard drive|Places a magnetic disk in a separate enclosure|A user carries a spinning disk in a USB case
+Disk mirroring|Maintains identical data on paired drives|Every write is duplicated on a second disk in RAID 1
+4.2
+SSD|Uses electronic storage without moving read heads|A laptop replaces its internal spinning system drive with a flash-based drive
+Memory card|Provides a small removable storage module|A camera saves pictures on an SD card
+USB flash drive|Combines flash storage with a direct USB plug|A student carries slides on a pen drive
+Flash memory|Retains data electrically without continuous power|A chip can be erased and programmed electrically and keeps its contents unplugged
+RAM|Provides volatile working space|An unsaved edit vanishes after a sudden shutdown
+4.3
+CD|Typically stores around 700 MB on a standard data disc|A learner chooses the smallest typical capacity among CD, DVD and Blu-ray
+DVD|Holds about 4.7 GB on a standard single layer|A video disc contains 4 GB on a single standard layer without using Blu-ray
+Blu-ray|Uses a blue-violet laser for high-density storage|A film requires a standard single-layer 25 GB optical disc
+Optical drive|Uses a laser to read compatible discs|A computer needs hardware to read the contents of a DVD
+Rewritable disc|Allows recorded optical data to be erased and replaced|A student wants to reuse the same DVD-RW for a new recording
+4.4
+Magnetic tape|Records data on a long magnetically coated strip|An archive stores backups in wound cartridges
+Sequential access|Reads through earlier positions before reaching later data|A drive winds past many records to reach the last file
+Direct access|Allows a requested block to be located without reading every earlier record|A database retrieves a chosen disk block without scanning the entire file
+Backup|Creates an additional copy for recovery|An operator makes a spare copy of a server before maintenance
+Restore|Returns saved data to usable storage|After disk loss an operator retrieves files from a tape copy
+4.5
+Cloud storage|Keeps files on provider-managed remote systems|A learner opens the same online folder from school and home
+Upload|Transfers local data to a remote service|A student sends a laptop document to an online drive
+Download|Transfers remote data to a local device|A learner saves an online lesson for offline reading
+Synchronisation|Propagates changes across connected copies|Editing a file on a phone automatically changes the laptop version
+Version history|Keeps earlier saved revisions accessible|A writer retrieves yesterday's text after accidentally replacing a paragraph
+5.1
+Operating system|Coordinates hardware and application resources|A computer needs software to manage memory across many running jobs
+Driver|Enables communication with a specific device|A printer model needs a compatible software interface
+Utility|Performs a specialised maintenance task|A system tool checks a disk for errors
+Application software|Helps the user complete a personal or business task|An accountant uses a spreadsheet to calculate payroll
+Firmware|Provides low-level instructions stored in a device|A motherboard uses built-in instructions before the main OS loads
+5.2
+Process management|Schedules running tasks on a processor|Several active programs compete for CPU time
+Memory management|Allocates and releases working storage|A closed application gives its RAM allocation back to the system
+File management|Organises named documents into folders|A user moves a report into a new directory
+Device management|Coordinates access to peripherals|The system queues jobs for the same physical printer
+Access control|Enforces permissions on resources|A guest account is blocked from opening a private folder
+5.3
+Windows|Is Microsoft's desktop operating system family|A college PC runs the Microsoft system with a Start menu
+Linux|Provides the kernel used by distributions such as Ubuntu|A student installs an open-source distribution called Debian
+Android|Is the mobile platform used on many non-Apple phones|A learner uses a mobile device with Google Play as its standard store
+macOS|Is Apple's operating system for Mac computers|An instructor uses the native desktop OS on a MacBook
+iOS|Is Apple's operating system for iPhones|A developer tests a phone app on an iPhone's native platform
+5.4
+Antivirus|Detects and isolates malicious software|A utility quarantines an infected attachment
+Disk cleanup|Removes unneeded files to free space|A drive gains space by deleting temporary system files
+Defragmentation|Rearranges scattered file fragments on a magnetic disk|A technician reduces head movement by placing HDD file pieces closer together
+Disc burning|Writes data to recordable optical media|A student records an archive on a blank DVD
+File compression|Encodes data to reduce storage requirements|A folder is packed into a smaller ZIP archive
+5.5
+Backup|Preserves a recoverable copy of important files|A student keeps a separate copy of coursework before servicing a PC
+Software update|Installs fixes or newer versions|A vendor releases a patch for a known program fault
+Physical cleaning|Removes accumulated dust from equipment|A technician clears blocked air vents after safely disconnecting power
+Ventilation|Allows cooling air to circulate|A student moves a laptop off bedding to prevent blocked air intake
+Surge protection|Helps limit damage from voltage spikes|A lab needs protection against brief rises in mains voltage
+6.1
+Word processor|Creates formatted text documents|A student prepares a formal application letter
+Spreadsheet|Calculates values in cells using formulas|An accountant needs monthly totals that update when prices change
+Database software|Manages structured records and queries|A library searches thousands of related member and loan records
+Presentation software|Organises a talk into slides|A speaker prepares a sequence of projected bullet points
+Educational software|Supports structured learning and assessment|A learner opens an interactive mathematics tutor with graded exercises
+6.2
+Open|Loads an existing file into an application|A student wants to read yesterday's saved report
+Save As|Writes a document under a new name or location|A writer wants a second file while retaining the original
+Undo|Reverses a recent operation|A user immediately reverses an accidental deletion
+Copy|Places a duplicate of selected content on the clipboard|A sentence must stay in place while being prepared for pasting elsewhere
+Print preview|Shows the expected printed layout|A student checks page breaks before sending a job to the printer
+6.3
+CAD software|Supports precise technical design|An engineer creates a dimensioned mechanical component
+Image editor|Modifies pixels in photographs|A photographer removes a spot from a scanned picture
+Video editor|Arranges recorded clips on a timeline|A student trims and joins several recordings into a film
+Media player|Plays recorded audio and video|A class watches a completed lesson using VLC
+Accounting software|Maintains financial transactions and ledgers|A shop records invoices and prepares profit statements in a dedicated package
+6.4
+Web browser|Displays and runs web pages on a client|A learner opens Firefox to access a portal
+Web application|Provides interactive software through a browser|Classmates edit an online document without installing a desktop editor
+Web server|Responds to requests for web resources|A remote computer sends a requested page back to a browser
+URL|Identifies the address of a web resource|A student pastes a complete page address into the browser
+Search engine|Finds indexed web resources using keywords|A learner enters a topic and receives a list of relevant sites
+6.5
+Spell checker|Flags words missing from its dictionary|An editor underlines a misspelling and offers alternatives
+Grammar checker|Examines sentence structure and agreement|A program flags a singular subject paired with the wrong verb
+AutoCorrect|Automatically substitutes configured text as a user types|An editor changes teh to the without waiting for a click
+Predictive text|Suggests likely words during entry|A phone offers the next word above the keyboard
+Typing tutor|Develops keyboard speed and accuracy|A learner practises home-row exercises and receives a words-per-minute score
+7.1
+LAN|Connects devices in a limited local area|Computers in a single school lab share a printer
+MAN|Spans a metropolitan area|A city links its public libraries through a city-wide network
+WAN|Connects networks across distant geographical areas|An organisation joins branches across several countries
+Router|Forwards packets between different networks|The lab needs a gateway to send traffic outside its local subnet
+Switch|Forwards frames to suitable ports within a LAN|A device learns local MAC addresses to connect classroom PCs
+7.2
+Web page|Is an individual document on the Web|A student opens one HTML lesson within a larger site
+Website|Collects related web pages under a common identity|A college groups its admission, contact and course pages together
+URL|Specifies where a web resource can be accessed|A friend shares the complete address of a particular PDF
+Web publishing|Makes prepared content available on the Web|A teacher uploads finished lessons to a publicly accessible site
+DNS|Resolves host names to network addresses|A browser needs the IP address corresponding to a typed domain
+7.3
+B2C|Describes a business selling directly to a consumer|A bookshop sells a textbook online to a student
+B2B|Describes online trade between businesses|A retailer orders stock from a wholesaler online
+C2C|Describes sales between individual consumers|One student sells a used calculator to another through a marketplace
+Shopping cart|Collects items before an online order is placed|A buyer changes the quantity of notebooks before checkout
+Payment gateway|Processes payment authorisation between a store and payment services|A store forwards a card payment for approval through a payment service
+7.4
+Email|Delivers messages to electronic mailboxes|A teacher sends an assignment as an attachment to an inbox
+Instant messaging|Supports rapid text conversations|Classmates exchange short messages in a live text chat
+VoIP|Carries voice calls over Internet protocols|A student makes an Internet audio call instead of a traditional telephone call
+FTP|Is a protocol for transferring files|An exercise asks for the protocol whose name expands to File Transfer Protocol
+Video conferencing|Connects participants with live picture and sound|A remote class meets with cameras and microphones switched on
+7.5
+Virus|Attaches to a host file or program|An infected program spreads its attached code when run
+Worm|Replicates itself independently across systems|Malware spreads automatically without needing a host file
+Trojan horse|Disguises itself as legitimate software|A seemingly useful game hides a harmful program
+Spyware|Secretly monitors user activity|An unwanted program quietly records browsing habits
+Phishing|Impersonates a trusted party to obtain sensitive information|A fake bank email asks a recipient to disclose private credentials
+7.6
+Privacy|Concerns control over personal information|A student chooses who can view a personal profile
+Consent|Means informed permission for a stated use|A classmate asks permission before sharing a group photo
+Data minimisation|Limits collection to necessary information|A quiz removes home address fields because scores do not need them
+Access control|Restricts resources to authorised people|Only assigned teachers can open a marks register
+Confidentiality|Keeps information from unauthorised disclosure|A school must keep private reports from becoming public
+7.7
+Plagiarism|Presents someone else's work as one's own|A student submits a copied article under a personal name
+Copyright|Protects the creator's rights in original expression|An author controls permission to reproduce a textbook
+Attribution|Acknowledges the source of borrowed material|A learner credits a photographer below a permitted image
+Software piracy|Involves unauthorised copying or distribution of software|A person distributes copies of a paid application without a licence
+Netiquette|Describes respectful online conduct|A participant disagrees politely in a class forum
+7.8
+Identity theft|Misuses another person's identifying details|Someone uses stolen personal details to impersonate a student
+Cyberbullying|Uses digital communication for repeated harassment|A classmate repeatedly sends humiliating messages online
+Online fraud|Uses deception online for unlawful gain|A fake seller takes payment for a nonexistent product
+Evidence preservation|Keeps records available for authorised investigation|A victim retains dated messages without altering them
+Incident reporting|Alerts the appropriate responsible authority|A learner informs the designated school officer about an online threat
+7.9
+Eye strain|Can cause tired eyes after extended screen use|A reader develops dry and tired eyes after staring at a monitor
+Repetitive strain injury|Can result from repeated hand motions|A typist develops wrist pain from prolonged repetitive movements
+Ergonomics|Adapts the workplace to the person|A lab adjusts desks, seats and monitors to fit individual users
+Glare|Occurs when distracting light reflects from a screen|A bright window reflection makes text difficult to see
+Posture|Describes the position of the body while working|A student corrects a slouch and supports the lower back
+P1.1
+Machine language|Expresses instructions directly in processor-specific binary form|A CPU receives native binary instructions without a source translator
+Assembly language|Uses symbolic mnemonics for machine operations|A learner writes instructions such as MOV and ADD for a particular processor
+High-level language|Uses abstractions that hide many hardware details|A programmer uses Python instead of encoding register operations
+Program|Consists of instructions that direct a computer to perform a task|A saved sequence of executable instructions calculates the class result
+Programmer|Is the person who writes computer instructions|A school employs a person to develop a fee calculator
+P1.3
+Input|Provides values needed to solve a problem|A calculator first reads the length and width entered by a user
+Processing|Performs the calculations in a solution|A rectangle algorithm multiplies length by width
+Output|Presents the result of a computation|The final area is displayed to the learner
+Decision|Chooses a path based on a condition|A solution selects Pass or Fail according to a comparison
+Repetition|Executes steps repeatedly|The same calculation runs once for each student in the class
+P1.4
+Compiler|Translates source into another representation before execution|A build step converts a complete source file into object code
+Interpreter|Executes program instructions through a language runtime|A learner evaluates Python statements interactively at a prompt
+Assembler|Translates assembly mnemonics into machine instructions|A developer converts a file of symbolic processor instructions into object code
+Source code|Is the original program text written by a developer|A teacher reviews the readable statements saved in a .py file
+Bytecode|Is an intermediate instruction form used by CPython|The Python virtual machine receives compiled intermediate instructions
+P1.5
+Guido van Rossum|Created the Python programming language|A history question asks which programmer introduced Python in 1991
+Readability|Describes how easily people can understand a program|A student can follow a solution because the statements are clear
+Portability|Allows code to run in more than one compatible environment|A script runs unchanged on Linux and Windows with suitable interpreters
+Open source|Makes source available under terms allowing inspection and modification|A licence permits users to examine and adapt the language implementation
+Standard library|Supplies modules distributed with Python|A learner imports math without installing a third-party package
+P2.1
+Interpreter|Runs Python instructions|A machine has a text editor but lacks the runtime needed to execute a script
+IDE|Combines editing, running and debugging in one environment|A student wants an integrated workspace with a source editor and debugger
+IDLE|Is Python's Integrated Development and Learning Environment|A learner opens the Python shell bundled with a standard Python desktop installation
+PATH|Lists locations searched for executable programs|A terminal cannot locate an installed interpreter by its command name
+.py|Is a common extension for Python source files|A student needs the suffix for a saved Python script named lesson
+P2.2
+print()|Displays values as text|A script must show a welcome message on the console
+input()|Reads a line of user input as text|A program pauses to collect a student's typed name
+Variable|Is a name bound to a value|A learner names the current exam mark so it can be reused later
+String literal|Represents text written directly inside quotes|The expression "Hello World" appears between parentheses in a greeting
+Assignment|Binds a value to a target with an equals sign|The statement score = 15 gives a name its initial value
+P2.4
+Comment|Provides an explanatory note ignored during normal execution|A programmer explains a formula on a line beginning with #
+Indentation|Uses leading whitespace to show block structure|The statements inside an if block are moved four spaces to the right
+Blank line|Visually separates sections without adding an instruction|A writer leaves an empty row between two groups of calculations
+Descriptive name|Makes the purpose of an identifier clearer|A programmer replaces x with total_marks
+Operator spacing|Improves legibility around arithmetic symbols|A student changes a+b to a + b without changing the operation
+P2.5
+Syntax error|Breaks the grammar required to parse a statement|A missing closing parenthesis stops the file from parsing
+Runtime error|Occurs during execution of a syntactically valid program|An ordinary Python division attempts to divide by zero
+Logical error|Produces an incorrect result without necessarily stopping execution|An area program adds the sides instead of multiplying them
+Testing|Checks behaviour against expected results|A learner runs known examples to see whether the output is correct
+Debugging|Traces and corrects the cause of a program fault|A learner isolates and repairs an incorrect formula after a test fails

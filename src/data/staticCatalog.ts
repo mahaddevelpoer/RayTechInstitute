@@ -1,3 +1,5 @@
+import decemberPractice from '../../content/dit/december-practice.json';
+import type {MCQItem} from '@/types/educational';
 import {
   INITIAL_BLOGS as SEED_BLOGS,
   INITIAL_CLASSES as SEED_CLASSES,
@@ -39,7 +41,7 @@ export const INITIAL_NOTES = mergeRelatedResources(appendClass11Resources(addRev
 // Keep the saved records intact; withhold them from public quizzes until their
 // textbook/edition and chapter association have been reviewed by an editor.
 const CHAPTER_REVIEW_PENDING = new Set(['mcq-1791959684546-sn62b','mcq-1791959685116-xidgz','mcq-1791959685379-8st80','mcq-1791959685663-b8b3q','mcq-1791959685796-p9mf4']);
-export const INITIAL_MCQS = mergeRelatedResources(appendClass11Resources(addReviewedResources((STATIC_OVERRIDES.mcqs ?? SEED_MCQS).filter(item=>!CHAPTER_REVIEW_PENDING.has(item.id)&&!CLASS11_EXCLUDED_MCQS.has(item.id)).map(completeClass11Mcq), [...DIT_ICT_ALL_MCQS, ...DIT_COMPLETION_MCQS]),CLASS11_COMPUTER_MCQS),RELATED_STUDIES_MCQS);
+export const INITIAL_MCQS = mergeRelatedResources(appendClass11Resources(addReviewedResources((STATIC_OVERRIDES.mcqs ?? SEED_MCQS).filter(item=>!CHAPTER_REVIEW_PENDING.has(item.id)&&!CLASS11_EXCLUDED_MCQS.has(item.id)).map(completeClass11Mcq), [...DIT_ICT_ALL_MCQS, ...DIT_COMPLETION_MCQS,...(decemberPractice as MCQItem[])]),CLASS11_COMPUTER_MCQS),RELATED_STUDIES_MCQS);
 export const INITIAL_PAST_PAPERS = mergeRelatedResources(appendClass11Resources(STATIC_OVERRIDES.pastPapers ?? SEED_PAST_PAPERS,CLASS11_COMPUTER_PAPERS),RELATED_STUDIES_PAPERS);
 export const INITIAL_GAZETTES = STATIC_OVERRIDES.gazettes ?? SEED_GAZETTES;
 // Identical 8-November duplicate retained in the database for editorial history.

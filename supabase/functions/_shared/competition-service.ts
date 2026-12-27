@@ -2,17 +2,17 @@ import type {CompetitionRound,CompetitionQuestion,CompetitionAttemptView,Competi
 
 export class CompetitionError extends Error { constructor(public status:number,message:string){super(message);} }
 
-export function competitionDatabaseError(error:unknown){const text=error&&typeof error==='object'&&'message'in error?String(error.message):'';if(text==='ROUND_LOCKED')return new CompetitionError(409,'This round already has attempts. Create a new weekly round instead of changing its questions.');if(text==='ROUND_CHANGED')return new CompetitionError(409,'This round changed before your attempt started. Reload it and try again.');if(text==='BANK_REUSED')return new CompetitionError(409,'This bank contains questions from a closed round. Import fresh private questions before opening it.');return new Error('Competition persistence could not complete the request.');}
+export function competitionDatabaseError(error:unknown){const text=error&&typeof error==='object'&&'message'in error?String(error.message):'';if(text==='DIT_USED')return new CompetitionError(409,'This network or browser has already entered this round. Resume the original session or request a review.');if(text==='ROUND_LOCKED')return new CompetitionError(409,'This round already has attempts. Create a new weekly round instead of changing its questions.');if(text==='ROUND_CHANGED')return new CompetitionError(409,'This round changed before your attempt started. Reload it and try again.');if(text==='BANK_REUSED')return new CompetitionError(409,'This bank contains questions from a closed round. Import fresh private questions before opening it.');return new Error('Competition persistence could not complete the request.');}
 
-export type PrivateQuestion=Omit<CompetitionQuestion,'seconds'> & {correctIndex:number;seconds?:number;explanation?:string};
+export type PrivateQuestion=Omit<CompetitionQuestion,'seconds'> & {correctIndex:number;scope?:string;seconds?:number;explanation?:string};
 
-type PaperQuestion=CompetitionQuestion & {correctIndex:number};
+type PaperQuestion=CompetitionQuestion & {correctIndex:number;scope?:string};
 
 export interface PrivateAttempt {
 
  id:string;roundId:string;roundRevision:string;displayName:string;photoUrl:string|null;status:'active'|'completed';
 
- paper:PaperQuestion[];position:number;score:number;deadline:number;endsAt:number;
+ shownAt?:number;fast?:number;breakdown?:Record<string,{score:number;total:number}>;paper:PaperQuestion[];position:number;score:number;deadline:number;endsAt:number;
 
  lastQuestionId:string|null;completedAt:string|null;endsAtIso:string;events:{type:string;at:number}[];underReview:boolean;
 
@@ -44,17 +44,17 @@ export function validateRound(input:any):CompetitionRound{
 
  const resultsAt=Date.parse(input.resultsAt||input.endsAt);if(!Number.isFinite(resultsAt)||resultsAt<end)throw new CompetitionError(400,'Results must be scheduled at or after the competition ends.');
 
- const blueprint={easy:6,medium:10,hard:4};const times={easy:15,medium:30,hard:60};
+ const dit=/^dit-\d{8}$/.test(input.id);const blueprint=dit?{easy:0,medium:50,hard:0}:{easy:6,medium:10,hard:4};const times={easy:15,medium:30,hard:60};
 
  for(const kind of ['easy','medium','hard'] as const){const time=input.times?.[kind]??times[kind];if(!Number.isInteger(time)||time<10||time>120)throw new CompetitionError(400,'Question time must be between 10 and 120 seconds.');times[kind]=time;}
 
- return{id:input.id,title:name,subject:input.subject.trim(),startsAt:new Date(start).toISOString(),endsAt:new Date(end).toISOString(),resultsAt:new Date(resultsAt).toISOString(),questionCount:20,blueprint,times};
+ return{id:input.id,title:name,subject:input.subject.trim(),startsAt:new Date(start).toISOString(),endsAt:new Date(end).toISOString(),resultsAt:new Date(resultsAt).toISOString(),questionCount:dit?50:20,blueprint,times};
 
 }
 
-export function validateBank(value:unknown):PrivateQuestion[]{
+export function validateBank(value:unknown,dit=false):PrivateQuestion[]{
 
- if(!Array.isArray(value)||value.length<20||value.length>2000)throw new CompetitionError(400,'Import 20 to 2,000 reviewed competition questions.');
+ if(!Array.isArray(value)||value.length<20||value.length>(dit?5000:2000))throw new CompetitionError(400,'Import 20 to 2,000 reviewed competition questions.');
 
  const ids=new Set<string>(),prompts=new Set<string>();
 
@@ -66,7 +66,7 @@ export function validateBank(value:unknown):PrivateQuestion[]{
 
   if(q.explanation!==undefined&&(typeof q.explanation!=='string'||q.explanation.length>3000))throw new CompetitionError(400,'Keep each optional explanation below 3,000 characters.');
 
-  ids.add(q.id);prompts.add(q.prompt.trim().toLowerCase());return{id:q.id,prompt:q.prompt.trim(),options:q.options.map((o:string)=>o.trim()),correctIndex:q.correctIndex,difficulty:q.difficulty,topic:q.topic.trim(),...(q.seconds?{seconds:q.seconds}:{}),...(q.explanation?{explanation:q.explanation}:{})};
+  ids.add(q.id);prompts.add(q.prompt.trim().toLowerCase());return{...(dit?{scope:q.scope}:{}),id:q.id,prompt:q.prompt.trim(),options:q.options.map((o:string)=>o.trim()),correctIndex:q.correctIndex,difficulty:q.difficulty,topic:q.topic.trim(),...(q.seconds?{seconds:q.seconds}:{}),...(q.explanation?{explanation:q.explanation}:{})};
 
  });
 
@@ -80,7 +80,7 @@ export function createCompetitionService(repo:CompetitionRepository,options:{now
 
  const finish=(state:PrivateAttempt,time:number)=>{state.status='completed';state.completedAt=new Date(time).toISOString();};
 
- const advance=(state:PrivateAttempt,time:number)=>{state.position++;if(state.position>=state.paper.length||time>=state.endsAt)finish(state,time);else state.deadline=Math.min(time+state.paper[state.position].seconds*1000,state.endsAt);};
+ const advance=(state:PrivateAttempt,time:number)=>{state.position++;if(state.breakdown)state.shownAt=time;if(state.position>=state.paper.length||time>=state.endsAt)finish(state,time);else state.deadline=Math.min(time+state.paper[state.position].seconds*1000,state.endsAt);};
 
  async function releasedResult(resultId:string){const result=await repo.call('result',null,{resultId});if(!result)return null;const round=await repo.call('round',null,{roundId:result.roundId});if(round&&now()<Date.parse(round.config.resultsAt||round.config.endsAt)){result.rank=null;result.resultsPending=true;}return result;}
  async function view(state:PrivateAttempt):Promise<CompetitionAttemptView>{const q=state.status==='active'?state.paper[state.position]:null;return{id:state.id,roundId:state.roundId,status:state.status,position:state.position,total:state.paper.length,displayName:state.displayName,photoUrl:state.photoUrl,serverNow:now(),deadline:q?state.deadline:null,question:q?{id:q.id,prompt:q.prompt,options:q.options,topic:q.topic,difficulty:q.difficulty,seconds:q.seconds}:null,result:state.status==='completed'?await releasedResult(state.id):null};}
@@ -103,21 +103,34 @@ export function createCompetitionService(repo:CompetitionRepository,options:{now
 
  return{
 
-  async overview(roundId?:string,offset=0){offset=Number.isSafeInteger(offset)&&offset>=0?Math.min(offset,100000):0;const rounds:CompetitionRound[]=await repo.call('catalog',null);const current=rounds.find(r=>r.id===roundId)||rounds.find(r=>Date.parse(r.startsAt)<=now()&&Date.parse(r.endsAt)>now())||rounds[0];return{rounds,leaderboard:current?await repo.call('leaderboard',null,{roundId:current.id,offset}):[],serverNow:now()};},
+  async overview(roundId?:string,offset=0,scope=''){offset=Number.isSafeInteger(offset)&&offset>=0?Math.min(offset,100000):0;const rounds:CompetitionRound[]=await repo.call('catalog',null);const current=rounds.find(r=>r.id===roundId)||rounds.find(r=>Date.parse(r.startsAt)<=now()&&Date.parse(r.endsAt)>now())||rounds[0];return{rounds,leaderboard:current?await repo.call('leaderboard',null,{roundId:current.id,offset,...(scope?{scope}:{})}):[],serverNow:now()};},
 
   async me(uid:string){const row:Versioned|null=await repo.call('attempt',uid);return row?this.state(uid):null;},
 
-  async start(uid:string,input:{roundId:string;displayName:unknown;photoUrl:unknown}){
+  async start(uid:string,input:{roundId:string;displayName:unknown;photoUrl:unknown},locks?:{device:string;network:string}){
 
    const existing:Versioned|null=await repo.call('attempt',uid);if(existing)return this.state(uid);
 
-   const record=await repo.call('round',null,{roundId:input.roundId});if(!record?.enabled)throw new CompetitionError(404,'This competition is not open.');
+   const record=await repo.call('round',null,{roundId:input.roundId,includeBank:'yes'});if(!record?.enabled)throw new CompetitionError(404,'This competition is not open.');
 
    const config=validateRound(record.config);const time=now();if(time<Date.parse(config.startsAt)||time>=Date.parse(config.endsAt))throw new CompetitionError(409,'This weekly round is not accepting attempts.');
 
-   const bank=validateBank(record.bank);const paper:PaperQuestion[]=[];
+   const dit=config.questionCount===50;
+   const bank=validateBank(record.bank,dit);const paper:PaperQuestion[]=[];
 
-   for(const kind of ['easy','medium','hard'] as const){const pool=bank.filter(q=>q.difficulty===kind);if(pool.length<config.blueprint[kind])throw new CompetitionError(503,'The reviewed question bank is not ready yet. Your weekly attempt was not used.');
+   if(dit){
+    if(!locks)throw new CompetitionError(400,'Browser and network verification required.');
+    for(const [book,count] of Object.entries({networks:8,office:5,ict:7,python:9,os:6})){
+     const rotation=Math.floor(Date.parse(config.startsAt)/604800000)%count;
+     for(let j=0;j<10;j++){
+      const scope=book+'-'+((j+rotation)%count+1);
+      const pool=bank.filter(q=>q.scope===scope&&!paper.some(x=>x.prompt===q.prompt||x.topic===q.topic&&x.scope===scope));
+      if(!pool.length)throw new CompetitionError(503,'Chapter bank unavailable. No attempt used.');
+      const q=pool[Math.floor(random()*pool.length)],order=shuffled([0,1,2,3],random);
+      paper.push({...q,id:uuid(),seconds:45,options:order.map(i=>q.options[i]),correctIndex:order.indexOf(q.correctIndex)});
+     }
+    }
+   }else for(const kind of ['easy','medium','hard'] as const){const pool=bank.filter(q=>q.difficulty===kind);if(pool.length<config.blueprint[kind])throw new CompetitionError(503,'The reviewed question bank is not ready yet. Your weekly attempt was not used.');
 
     const topics=Array.from(new Set(pool.map(q=>q.topic))).sort();const groups=topics.map(topic=>shuffled(pool.filter(q=>q.topic===topic),random));const chosen:PrivateQuestion[]=[];
 
@@ -129,7 +142,12 @@ export function createCompetitionService(repo:CompetitionRepository,options:{now
 
    const selected=shuffled(paper,random);const body:PrivateAttempt={id:uuid(),roundId:config.id,roundRevision:record.revision,displayName:displayName(input.displayName),photoUrl:publicPhoto(input.photoUrl),status:'active',paper:selected,position:0,score:0,deadline:Math.min(time+selected[0].seconds*1000,Date.parse(config.endsAt)),endsAt:Date.parse(config.endsAt),endsAtIso:config.endsAt,lastQuestionId:null,completedAt:null,events:[],underReview:false};
 
-   const saved:Versioned=await repo.call('insert',uid,{body});return view(saved.body);
+   if(dit){
+    const scores:Record<string,{score:number;total:number}>={};
+    for(const q of paper)for(const key of [q.scope!,q.scope!.split('-')[0]])(scores[key]??={score:0,total:0}).total++;
+    body.breakdown=scores;body.shownAt=time;body.fast=0;
+   }
+   const saved:Versioned=await repo.call('insert',uid,{body,...locks});return view(saved.body);
 
   },
 
@@ -143,7 +161,11 @@ export function createCompetitionService(repo:CompetitionRepository,options:{now
 
     const time=now();if(time>=state.endsAt){finish(state,time);return true;}
 
-    if(time<state.deadline&&input.option===q.correctIndex)state.score++;
+    if(state.shownAt&&time-state.shownAt<1500&&input.option!==null)state.fast=(state.fast||0)+1;
+    if(time<state.deadline&&input.option===q.correctIndex){
+     state.score++;
+     if(state.breakdown&&q.scope)for(const key of [q.scope,q.scope.split('-')[0]])state.breakdown[key].score++;
+    }
 
     state.lastQuestionId=q.id;advance(state,time);return true;
 
@@ -163,7 +185,7 @@ export function createCompetitionService(repo:CompetitionRepository,options:{now
 
   async setReview(uid:string,input:any){if(typeof input.attemptId!=='string'||!/^[a-f0-9-]{36}$/.test(input.attemptId)||typeof input.held!=='boolean'||typeof input.reason!=='string'||input.reason.trim().length<3||input.reason.length>300)throw new CompetitionError(400,'Provide the attempt, review decision and a short private reason.');return repo.call('set_review',uid,{attemptId:input.attemptId,held:input.held,reason:input.reason.trim()});},
 
-  async saveRound(input:any){const config=validateRound(input.config),bank=validateBank(input.bank);if(input.enabled&&(['easy','medium','hard'] as const).some(kind=>bank.filter(q=>q.difficulty===kind).length<config.blueprint[kind]))throw new CompetitionError(400,'Add at least 6 easy, 10 medium and 4 difficult questions before opening the round.');return repo.call('save_round',null,{config,bank,enabled:input.enabled===true});},
+  async saveRound(input:any){if(String(input.config?.id).startsWith('dit-'))throw new CompetitionError(400,'DIT weekly IDs are reserved.');const config=validateRound(input.config),bank=validateBank(input.bank);if(input.enabled&&(['easy','medium','hard'] as const).some(kind=>bank.filter(q=>q.difficulty===kind).length<config.blueprint[kind]))throw new CompetitionError(400,'Add at least 6 easy, 10 medium and 4 difficult questions before opening the round.');return repo.call('save_round',null,{config,bank,enabled:input.enabled===true});},
 
  };
 

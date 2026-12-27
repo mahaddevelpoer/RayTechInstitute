@@ -1,0 +1,396 @@
+0
+Kernel|Which core OS component runs privileged resource management?
+Shell|Which command interpreter accepts commands from the user?
+Scheduler|Which component chooses a ready task for CPU time?
+File system|What organises persistent data into named files and directories?
+Driver|What lets the OS control a particular model of peripheral?
+Boot loader|Which component loads the operating system kernel during startup?
+1
+Batch processing|Payroll records are collected and processed together without user interaction. Which method is this?
+Time sharing|Many interactive users take short turns on one processor. Which approach supports this?
+Multiprocessing|One system schedules work across several physical processors. Which term describes the hardware arrangement?
+Real-time processing|A controller must respond within a guaranteed deadline. Which approach is designed for this?
+2
+Android|Which major mobile platform uses a Linux kernel and is supplied by several phone manufacturers?
+iPadOS|Which operating system is designed specifically for modern Apple tablets?
+iOS|What is the native operating system of a modern iPhone?
+Windows 11|Which Microsoft desktop OS follows Windows 10 and also supports compatible touch devices?
+3
+System call|How does a user program formally request a kernel service?
+User mode|Which CPU execution mode restricts privileged operations in ordinary applications?
+Kernel mode|Which execution mode permits privileged hardware operations?
+GUI|Which interface uses windows and icons as its main interaction model?
+CLI|Which interface asks the user to type commands at a prompt?
+Microkernel|Which design aims to keep a small kernel and move many services to user space?
+4
+Paging|Which scheme divides virtual memory into fixed-size pages?
+Page fault|What event occurs when a referenced valid page is not resident in RAM?
+Context switch|What saves one task's processor state before restoring another's?
+Scheduler|What selects the next ready process to run?
+Virtual memory|Which abstraction gives a process a logical address space independent of physical placement?
+Frame|What is a fixed-size unit of physical memory that holds a page?
+5
+Authentication|A user proves who they are before opening a workspace. Which check is performed?
+Authorisation|The system decides whether the identified user may edit a file. Which check is this?
+Audit log|Where can an administrator review recorded access events?
+Directory|Which file-system object groups named entries?
+File handle|What reference to an opened file can a program pass to a read operation?
+Least privilege|Which principle gives a user only the rights needed for a task?
+6
+Circular wait|Each process waits for a resource held by the next in a closed chain. Which condition exists?
+Mutual exclusion|Only one process can hold a particular resource at a time. Which condition is this?
+Hold and wait|A task keeps its current resource while asking for another. Which condition does this illustrate?
+No preemption|A resource cannot be forcibly taken from its holder. Which deadlock condition is this?
+7
+Program|Which term describes a passive set of instructions stored on disk?
+Process|What is a running instance of a program with its own execution context?
+Program counter|What identifies the next instruction to execute?
+Stack|Which region typically holds active function call frames?
+Heap|Which region normally holds dynamically allocated objects?
+PID|Which numeric identifier distinguishes a running process from other current processes?
+8
+Ready|A task has everything except processor time. Which state is it in?
+Blocked|A task cannot continue until a disk read finishes. Which state applies?
+Running|A CPU is executing a task's instructions right now. Which state applies?
+Terminated|A task has finished execution and cannot be dispatched again. Which state applies?
+9
+PCB|Which OS record groups a process identifier, state and saved registers?
+Dispatch|What hands the processor to a selected ready task?
+Context save|Which step records outgoing register values before the next task runs?
+Context restore|Which step reloads register values when a suspended task resumes?
+Process creation|Which operation assigns a new process its initial execution record?
+Process termination|Which operation ends execution and permits the OS to reclaim resources?
+10
+Thread|What is an independently schedulable path of execution within a process?
+Thread stack|Which storage normally keeps one thread's function calls separate from those of its peers?
+Shared heap|Where can threads of one process normally access the same dynamically allocated data?
+Race condition|Which fault makes a result depend on the timing of conflicting unsynchronised operations?
+Mutex|Which ownership-based lock allows only one thread into a protected section at a time?
+Critical section|What is the portion of code that accesses shared data under protection?
+11
+Processor architecture|Which specification distinguishes x64 installation media from ARM64 media?
+RAM capacity|Which requirement concerns the amount of working memory physically installed?
+Free storage|Which check confirms there is space for the installed system and temporary setup data?
+Backup verification|What confirms that a saved copy of a student's documents can actually be restored?
+Hardware compatibility|Which check determines whether supported drivers exist for a lab machine's components?
+Licence|What establishes the right to use a particular edition of commercial software?
+Power continuity|Which planning measure prevents an interrupted installation during a mains outage?
+12
+ISO image|Which file format commonly represents a complete installation disc image?
+Rufus|Which utility is commonly used to prepare a bootable USB drive from an ISO?
+USB flash drive|Which removable solid-state device can hold a bootable installer without an optical reader?
+DVD|Which optical medium can hold a 4 GB installer on one standard layer?
+Boot menu|Which firmware feature lets a user choose a startup device for one boot?
+UEFI|Which modern firmware interface commonly replaces legacy BIOS?
+Checksum comparison|Which check can reveal whether a downloaded image differs from the publisher's known file?
+13
+Preflight check|Which stage checks requirements before any installation action?
+Edition selection|Which setup decision distinguishes Home from Pro?
+Language selection|Which setting determines the language displayed by setup?
+Destination selection|Which setup screen identifies the intended lab disk or partition?
+File deployment|Which stage copies operating system components onto the selected volume?
+Initial account setup|Which stage creates the first user profile after system files are installed?
+Post-install verification|Which stage checks that sound, display and networking work after installation?
+14
+Partition|What logical division separates portions of a physical disk?
+Formatting|Which operation prepares a volume with a file system and may destroy existing data?
+Unallocated space|Which space on a disk is not currently assigned to a partition?
+NTFS|Which common Windows file system supports per-file permissions?
+Drive letter|What distinguishes C: from D: in a Windows path?
+Volume label|Which friendly name might appear as Student Data beside a drive letter?
+Disk Management|Which Windows console provides a graphical view of disks and volumes?
+15
+Desktop|Which main workspace appears behind open application windows?
+Start menu|Which Windows menu lists applications and power options?
+Taskbar|Where are buttons for running and pinned applications normally displayed?
+Notification area|Which part of the taskbar typically contains clock and network status icons?
+Settings|Which Windows app groups configuration categories such as System and Personalisation?
+Recycle Bin|Where do normally deleted local desktop files usually go before permanent removal?
+File Explorer|Which Windows application lets students browse folders and drives?
+16
+Device Manager|Which Windows tool shows hardware categories and driver warning icons?
+Driver|Which software component enables a particular scanner to communicate with Windows?
+Application installer|Which package guides setup of a new word processor?
+Publisher signature|Which property helps confirm who signed a software package?
+Update|Which package typically supplies fixes for an existing program?
+Uninstaller|Which tool is intended to remove an installed application and its registered components?
+17
+Standard user|Which account type is suitable for routine student work without administrative privileges?
+Administrator|Which account role can approve system-wide configuration changes?
+User profile|What stores personal Windows settings and user-specific folders?
+System properties|Where can a learner inspect the device name and basic system details?
+User Account Control|Which Windows feature prompts for approval when elevation is requested?
+Restore point|What records a previous system configuration for recovery from a problematic change?
+Recovery environment|Which separate Windows environment provides startup repair tools when normal boot fails?
+18
+Virtual desktop|Which Windows feature creates another workspace for organising open windows without another account?
+Task View|Which screen shows open windows and available virtual desktops?
+Win + Tab|Which shortcut opens Task View directly?
+Win + Ctrl + D|Which shortcut creates another virtual desktop?
+Win + Ctrl + Right|Which shortcut moves to the next desktop on the right?
+Win + Ctrl + F4|Which shortcut closes the current virtual desktop without closing all its apps?
+Tablet mode|Which Windows 10 mode adapts the desktop interface for touch use?
+On-screen keyboard|Which accessibility tool lets a user enter text by selecting virtual keys?
+19
+Wi-Fi|Which common connection uses a wireless access point rather than an Ethernet cable?
+Ethernet|Which wired networking technology commonly uses a twisted-pair patch lead?
+Airplane mode|Which device setting is designed to turn off wireless radios together?
+Windows Update|Which Windows service distributes operating system fixes?
+Firewall|Which protection filters network traffic according to rules?
+Antivirus|Which protection scans files for known malicious software?
+Backup|What provides an independent copy of coursework if local storage fails?
+20
+Keyboard layout|Which setting maps physical keys to characters for Urdu typing?
+Win + Space|Which Windows shortcut cycles through installed input languages?
+Display language|Which preference changes the language of supported system menus?
+Default printer|Which device is proposed when no different printer is chosen?
+Print queue|Where can a student see pending print jobs?
+Paper orientation|Which page setting switches between portrait and landscape?
+Print preview|Which view shows likely page breaks before a document is sent to paper?
+21
+Workgroup|Which peer arrangement lets computers manage their own accounts without a central domain controller?
+Computer name|Which human-readable label distinguishes a workstation in a lab?
+Network discovery|Which Windows feature allows authorised nearby computers to appear in the network view?
+Private network profile|Which profile suits a trusted classroom network with authorised sharing?
+Public network profile|Which profile is appropriate for an unfamiliar public hotspot?
+File and printer sharing|Which Windows feature makes permitted folders and printers available to other computers?
+Local account|Which identity belongs to one computer instead of a central directory?
+22
+IP address|Which logical address identifies a host interface on an IP network?
+Subnet mask|Which value identifies the network portion of an IPv4 address?
+Default gateway|Which router receives ordinary traffic intended for another subnet?
+DNS server|Which configured server resolves a host name into an IP address?
+DHCP server|Which service automatically leases a compatible network configuration to a client?
+23
+Read|Which basic share permission allows viewing files without editing them?
+Change|Which share permission allows editing and deleting files without full administrative control?
+Full control|Which NTFS level additionally allows management of permissions and ownership?
+NTFS permissions|Which permissions still apply when a file is accessed locally on an NTFS drive?
+Share permissions|Which access layer applies specifically through a shared network path?
+Effective access|What describes the actual rights left after all applicable restrictions are considered?
+24
+Print server|Which network host manages shared printing for client computers?
+Printer driver|Which software prepares print output for a particular printer model?
+Print spooler|Which service temporarily stores and schedules print jobs?
+Print queue|Which list shows the documents waiting for a shared printer?
+Share name|Which label identifies a published printer after the server name in a network path?
+Print permission|Which right allows a student to submit jobs without managing the printer?
+Test page|Which sample output verifies the printer connection without opening a student document?
+25
+Read-only test|Which test should allow viewing a document but refuse a saved modification?
+Positive test|Which check confirms that an explicitly allowed action succeeds?
+Negative test|Which check confirms that a prohibited action is refused?
+Evidence log|What records the account role, expected action and observed result during a demonstration?
+Least privilege|What principle prevents granting administrator rights merely to read a shared handout?
+26
+Client|Which role requests a service from a remote computer?
+Server|Which role provides a shared service to other computers?
+Server role|Which Windows Server feature groups components needed to provide a particular service?
+Virtual machine|Which software-defined computer can run a separate guest operating system?
+Hypervisor|What manages virtual machines on a physical host?
+Isolated lab network|Which environment keeps experimental server services away from the production network?
+27
+Print Management|Which console centrally displays deployed printers, ports and print drivers?
+Print server|Which computer publishes and manages shared printer queues?
+Print driver|Which component translates a print job for a particular printer?
+Spool folder|Where can Windows temporarily store queued print files?
+Printer port|Which configuration identifies the path through which jobs reach the physical device?
+Queue status|Which indicator can show that a shared printer is paused?
+Manage documents|Which permission allows an operator to administer other users' queued documents?
+Manage printers|Which permission allows configuration of a printer's properties?
+28
+Domain controller|Which server hosts a domain directory and authenticates domain users?
+Organisational unit|Which directory container helps group objects for delegated management within a domain?
+Security group|What lets an administrator assign access rights to several users as one unit?
+Group Policy|Which facility distributes centrally defined settings to domain computers?
+Forest|What is the top-level logical collection of one or more Active Directory domains?
+Domain account|Which identity can a learner use across authorised machines joined to the same domain?
+29
+Scope|What DHCP configuration defines a range of addresses for a subnet?
+Lease|What is the time-limited assignment of an address to a DHCP client?
+Reservation|What gives a known client a consistent address through DHCP?
+Exclusion|What removes selected addresses from the dynamically assignable range?
+Renewal|Which process extends an existing address assignment before expiry?
+DHCP option|Which setting can supply a gateway or DNS server along with the address?
+30
+A record|Which DNS record associates a name with an IPv4 address?
+AAAA record|Which DNS record associates a name with an IPv6 address?
+CNAME record|Which record gives an alias for a canonical host name?
+MX record|Which record specifies a mail exchanger for a domain?
+PTR record|Which record supports a reverse lookup from an address to a name?
+NS record|Which record names an authoritative server for a DNS zone?
+31
+WINS|Which legacy Microsoft service resolves NetBIOS names centrally?
+DNS|Which naming service handles hierarchical Internet domain names?
+DHCP|Which service supplies temporary IP settings to clients?
+AD DS|Which Windows role provides central domain identities and directory objects?
+Print Services|Which role centrally manages shared printers and their queues?
+File Services|Which Windows Server role provides managed shared storage for documents?
+32
+7|After x = 4; y = x; x = 7, what is x?
+4|After x = 4; y = x; x = 7, what is y?
+11|After a, b = 4, 7, what is a + b?
+3|After a, b = 4, 7; a, b = b, a, what is a - b?
+33
+14|What is the value of 2 + 3 * 4 in Python?
+20|What is the value of (2 + 3) * 4 in Python?
+2|What is the remainder given by 14 % 4?
+8|What is the value of 2 ** 3 in Python?
+34
+'23'|The user types 2 into input(). What does appending the string '3' with + produce?
+5|If the user types 2, what is int(input()) + 3?
+2.5|What value is returned by float('2.5')?
+'5'|What is the value including its type of str(2 + 3)?
+2|What value is returned by int(2.9)?
+ValueError|Which exception does int('two') raise?
+35
+False|What Boolean value does 7 < 3 or 2 == 5 produce?
+True|What Boolean value does not (4 > 6) produce?
+and|Which logical operator requires both Boolean operands to be true for a true result?
+or|Which logical operator produces true if at least one Boolean operand is true?
+36
+P|Which character is returned by 'Python'[0]?
+n|Which character is returned by 'Python'[-1]?
+t|Which character is returned by 'Python'[2]?
+TypeError|If s = 'Python', what happens when Python executes s[0] = 'J'?
+37
+abab|What does print('ab' * 2) display?
+aabb|What does print('a' * 2 + 'b' * 2) display?
+ab2|What does print('ab' + str(2)) display?
+ab ab|What does print('ab', 'ab') display with the default separator?
+TypeError|What happens when Python evaluates 'ab' + 2?
+ba|What does print('b' + 'a') display?
+39
+11|Given a = [11, 22, 33, 44, 55], what is a[0]?
+22|Given a = [11, 22, 33, 44, 55], what is a[-4]?
+33|Given a = [11, 22, 33, 44, 55], what is a[2]?
+44|Given a = [11, 22, 33, 44, 55], what is a[-2]?
+55|Given a = [11, 22, 33, 44, 55], what is a[-1]?
+40
+append|Which list method adds one item at the end?
+insert|Which list method adds a new item at a specified position?
+remove|Which list method deletes the first occurrence of a specified value?
+copy|Which list method returns a shallow duplicate without changing the original?
+41
+[2, 3]|If a = [1, 2, 3, 4], what is a[1:3]?
+[4, 3, 2, 1]|If a = [1, 2, 3, 4], what is a[::-1]?
+[1, 3]|If a = [1, 2, 3, 4], what is a[::2]?
+[3, 4]|If a = [1, 2, 3, 4], what is a[-2:]?
+[1, 2]|If a = [1, 2, 3, 4], what is a[:2]?
+[]|If a = [1, 2, 3, 4], what is a[3:1]?
+42
+True|What Boolean value does 8 in [3, 8, 8] return?
+False|What Boolean value does 3 not in [3, 8, 8] return?
+1|What index is returned by [3, 8, 8].index(8)?
+2|What integer is returned by [3, 8, 8].count(8)?
+ValueError|Which exception does [3, 8, 8].index(5) raise?
+43
+False|What is bool([]) in Python?
+True|What is bool('0') in Python?
+>=|Which comparison means at least when checking a pass mark?
+==|Which operator checks two values for equality in a condition?
+!=|Which comparison checks that two values differ?
+44
+Pass|Which text is displayed by print('Pass' if 50 >= 50 else 'Fail')?
+Fail|Which text is displayed by print('Pass' if 49 >= 50 else 'Fail')?
+Even|What does print('Odd' if 6 % 2 else 'Even') display?
+Odd|What does print('Odd' if 7 % 2 else 'Even') display?
+Zero|What does print('Nonzero' if 0 else 'Zero') display?
+46
+[0, 1, 2]|What is list(range(3))?
+[1, 2, 3]|What is list(range(1, 4))?
+[1, 3, 5]|What is list(range(1, 6, 2))?
+[3, 2, 1]|What is list(range(3, 0, -1))?
+47
+0|With x = 5, how often does the body of while x < 5: x += 1 run?
+1|With x = 4, how often does the body of while x < 5: x += 1 run?
+3|With x = 0, how often does the body of while x < 5: x += 2 run?
+5|With x = 0, what final value follows while x < 5: x += 1?
+6|With x = 0, what final value follows while x < 5: x += 2?
+48
+break|Which statement terminates the nearest enclosing loop immediately?
+continue|Which statement skips the rest of the current iteration only?
+pass|Which Python statement is a placeholder that performs no operation?
+return|Which statement leaves the entire current function even inside a loop?
+6|How many times does a body run inside two nested loops of two and three iterations with no early exits?
+49
+0|What is sum(range(0))?
+6|What is sum(range(4))?
+10|What is sum(range(1, 5))?
+15|What is sum(range(1, 6))?
+9|What is sum(range(1, 6, 2))?
+12|What is sum(range(2, 8, 2))?
+50
+def|Which keyword begins a standard named function definition?
+Parameter|What is the name x inside the definition header def square(x) called?
+Argument|What is the supplied value 5 in the call square(5) called?
+return|Which keyword hands a calculated value back to the caller?
+25|For def square(x): return x*x, what is square(5)?
+51
+None|If def show(): print(4), what value does show() return?
+4|If def show(): print(4), what single number does calling show() display?
+8|If def twice(x): return x*2, what is twice(4)?
+No output|If def twice(x): return x*2, what appears on the console when a script only assigns y = twice(4)?
+TypeError|What happens when a program tries to add 1 to the return value of print(4)?
+9|For def twice(x): return x*2, what does print(twice(4) + 1) display?
+52
+Local|What scope normally applies to a new variable assigned inside a function?
+Global|What scope applies to a name defined at the top level of a module?
+nonlocal|Which keyword lets a nested function rebind an enclosing function variable?
+global keyword|Which declaration allows a function to rebind a module-level variable?
+NameError|Which exception occurs when code outside a function reads a name defined only inside that function and nowhere else?
+Built-in|Which scope supplies len when no user-defined len exists?
+53
+Default parameter|What kind of parameter is n in def repeat(n=2)?
+Positional argument|How is 5 passed in the call repeat(5)?
+Keyword argument|How is the value passed in repeat(n=5)?
+Tuple|What is the type of args inside def total(*args)?
+54
+East|Which direction does a standard Python turtle initially face in standard mode?
+North|A turtle starts facing east and turns left by 90 degrees. Where does it face?
+West|A turtle starts facing east and turns through 180 degrees. Where does it face?
+South|A turtle starts facing east and turns right by 90 degrees. Where does it face?
+55
+90 degrees|What exterior turn follows each equal side when a turtle draws a square?
+120 degrees|What exterior turn follows each side of an equilateral triangle?
+60 degrees|What exterior turn follows each side of a regular hexagon?
+45 degrees|What exterior turn follows each side of a regular octagon?
+56
+pd.read_excel()|Which pandas function reads an Excel workbook into a table with a supplied file path?
+df.to_excel()|Which DataFrame method writes a table to an Excel file with a supplied destination?
+df.head()|Which method previews the first five rows of a DataFrame by default?
+df.shape|Which DataFrame attribute gives the row and column counts together?
+57
+Kotlin|Which statically typed programming language here is widely used for Android development?
+pandas|Which Python library provides DataFrame objects for tabular data?
+NumPy|Which Python library specialises in multidimensional numerical arrays?
+turtle|Which Python module uses a moving pen for beginner graphics?
+58
+DSL modem|Which device interfaces with a provider's digital subscriber line?
+Splitter|What separates voice and DSL frequency bands on a shared telephone line?
+Ethernet port|Which socket normally connects the modem-router to a PC using a LAN patch cable?
+DSL indicator|Which panel light typically shows synchronisation with a DSL line?
+59
+Straight-through|What cable arrangement uses T568B at both ends?
+Crossover|What traditional Ethernet cable uses T568A at one end and T568B at the other?
+Crimping tool|Which tool secures a modular plug onto a prepared cable?
+Cable tester|What tool checks conductor continuity and the end-to-end pin map?
+Twisted pair|What conductor arrangement reduces electromagnetic interference in copper Ethernet cabling?
+8P8C plug|What eight-position modular plug is commonly called RJ45 in Ethernet labs?
+60
+1 to 3|In a traditional 10/100 crossover, how does pin 1 connect to the opposite end?
+2 to 6|In a traditional 10/100 crossover, how does pin 2 connect to the opposite end?
+3 to 1|In a traditional 10/100 crossover, how does pin 3 connect to the opposite end?
+6 to 2|In a traditional 10/100 crossover, how does pin 6 connect to the opposite end?
+4 to 4|In a traditional two-pair 10/100 crossover, how does pin 4 continue across a fully wired cable?
+5 to 5|In a traditional two-pair 10/100 crossover, how does pin 5 continue across a fully wired cable?
+61
+Physical link|Which layer is checked first by inspecting the lab PC's cable and link light?
+Address configuration|Which settings are checked by comparing the lab PC's IP address and subnet mask with its assigned plan?
+Name resolution|Which service area maps a classroom host name to its numerical address?
+Default gateway|Which configured next hop carries ordinary traffic off the local subnet?
+62
+Simulation mode|Which Packet Tracer mode lets a learner step through packet events?
+Real-time mode|Which Packet Tracer mode represents normal continuous operation?
+Logical workspace|Which Packet Tracer view emphasises device connections rather than physical locations?
+Physical workspace|Which Packet Tracer view models equipment placement within rooms and buildings?

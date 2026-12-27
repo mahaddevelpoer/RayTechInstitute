@@ -7,7 +7,22 @@ import {readRecords,updateRecord,clearRecords} from '@/utils/study-record';
 import {RevisionRound} from './RevisionRound';
 import {MCQAnswerChoices} from './MCQAnswerChoices';
 
-export function TopicMCQPractice({questions,chapter,notesHref,nextHref}:{questions:MCQItem[];chapter?:string;notesHref?:string;nextHref?:string}){
+type PracticeProps={questions:MCQItem[];chapter?:string;notesHref?:string;nextHref?:string};
+function origin(id:string){return id.startsWith('dit-guide-')?'Guide practice':id.startsWith('dit-print-')?'Exercise':id.startsWith('dit-concept-')?'New concepts':'Original practice'}
+export function TopicMCQPractice(props:PracticeProps){
+ const [filter,setFilter]=useState('All');
+ const selected=useMemo(()=>filter==='All'?props.questions:props.questions.filter(q=>origin(q.id)===filter),[filter,props.questions]);
+ if(!props.questions.some(q=>origin(q.id)!=='Original practice'))return <PracticeBank {...props}/>;
+ return <>
+  <div className="practice-sources" role="group" aria-label="Choose question source">
+  {['All','New concepts','Guide practice','Exercise','Original practice'].map(label=>{
+   const count=label==='All'?props.questions.length:props.questions.filter(x=>origin(x.id)===label).length;
+   return count?<button key={label} type="button" aria-pressed={label===filter} onClick={()=>setFilter(label)}>{label} · {count}</button>:null;
+  })}</div>
+  <PracticeBank {...props} key={filter} filterKey={filter==='All'?'':':'+filter} questions={selected}/>
+ </>;
+}
+function PracticeBank({questions,chapter,notesHref,nextHref,filterKey=""}:PracticeProps&{filterKey?:string}){
  const [round,setRound]=useState<{items:MCQItem[];timed:boolean}|null>(null);
  const [marks,setMarks]=useState<string[]>([]);
  const [review,setReview]=useState<MCQItem|null>(null);
@@ -25,7 +40,7 @@ export function TopicMCQPractice({questions,chapter,notesHref,nextHref}:{questio
  const [storageAvailable,setStorageAvailable]=useState(true);
  const [progress,setProgress]=useState(emptyTopicProgress);
  const focus=useRef<HTMLHeadingElement>(null);
- const storageKey=mcqProgressKey(questions);
+ const storageKey=mcqProgressKey(questions)+filterKey;
  useEffect(()=>{
   try{setProgress(restoreTopicProgress(localStorage.getItem(storageKey),questions));}
   catch{setStorageAvailable(false);}
@@ -65,7 +80,7 @@ export function TopicMCQPractice({questions,chapter,notesHref,nextHref}:{questio
  if(round)return <RevisionRound items={round.items} timed={round.timed} record={record} storageKey={round.items.length===1&&review?retryKey+':review':retryKey} onExit={()=>{setRound(null);focusQuestion()}}/>;
  const content=current&&state&&<>
   <div className="practice-meter">
-    <p role="status">{isTest?'Test':'Practice'} · Question {state.position+1} of {items.length}</p>
+    <p role="status">{current.id.startsWith('dit-')?origin(current.id)+' · ':''}{isTest?'Test':'Practice'} · Question {state.position+1} of {items.length}</p>
     <strong>{score} correct</strong>
     <progress value={answered} max={items.length} aria-label="Answers checked"/>
   </div>

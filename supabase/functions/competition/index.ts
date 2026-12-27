@@ -14,9 +14,15 @@ Deno.serve(createCompetitionHandler({
  async verifyAdmin(authorization){
   if(!authorization)return false;try{const r=await fetch(databaseUrl+'/functions/v1/secure-dispatch',{method:'POST',headers:{Authorization:authorization,apikey:Deno.env.get('SUPABASE_ANON_KEY')||'','Content-Type':'application/json'},body:JSON.stringify({action:'verify_admin',payload:{}}),signal:AbortSignal.timeout(8000)});const data=await r.json();return r.ok&&data.success===true&&typeof data.email==='string';}catch{return false;}
  },
+ async sendAppeal(details,email){
+  const key=Deno.env.get('RESEND_API_KEY')||Deno.env.get('resend_email');
+  if(!key)throw Error('Mail unavailable');
+  const res=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({from:Deno.env.get('COMPETITION_EMAIL_FROM')||'RayTech Institute <notifications@raytechinstitute.com>',to:['mahadb848@gmail.com'],subject:'DIT weekly entry appeal',reply_to:email,text:'Student appeal (unverified reply address)\n'+email+'\n'+details}),signal:AbortSignal.timeout(9000)});
+  if(!res.ok)throw Error('Mail unavailable');
+ },
  repo:{async call(action,uid,payload={}){
   if(!databaseUrl||!serviceKey)throw new Error('Competition persistence unavailable');
-  const r=await fetch(databaseUrl+'/rest/v1/rpc/competition_gateway',{method:'POST',headers:{apikey:serviceKey,Authorization:`Bearer ${serviceKey}`,'Content-Type':'application/json'},body:JSON.stringify({p_action:action,p_uid:uid,p_payload:payload}),signal:AbortSignal.timeout(8000)});
+  const r=await fetch(databaseUrl+'/rest/v1/rpc/dit_gateway',{method:'POST',headers:{apikey:serviceKey,Authorization:`Bearer ${serviceKey}`,'Content-Type':'application/json'},body:JSON.stringify({p_action:action,p_uid:uid,p_payload:payload}),signal:AbortSignal.timeout(8000)});
   if(!r.ok){let error;try{error=await r.json();}catch{}throw competitionDatabaseError(error);}return r.json();
  }},
 }));

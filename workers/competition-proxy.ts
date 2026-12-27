@@ -30,7 +30,8 @@ export default {scheduled(_event:unknown,env:Environment,context:WorkerContext){
  if(request.method==='POST'&&(!request.headers.get('authorization')?.startsWith('Bearer ')||(request.headers.get('authorization')?.length||0)>12000))return fail(401,'Sign in with Google before entering the competition.');
  if(request.method==='POST'){
   if(!origin)return fail(403,'Open the competition on RayTech Institute before submitting.');
-  try{await(new URL(request.url).pathname==='/admin'?verifyAdminIdentity:verifyGoogle)(request.headers.get('authorization'));}catch{return fail(401,'Your Google session could not be verified. Sign in again.');}
+  const guest=new URL(request.url).pathname==='/'&&/^Bearer guest\.[a-f0-9]{64}$/.test(request.headers.get('authorization')||'');
+  try{if(!guest)await(new URL(request.url).pathname==='/admin'?verifyAdminIdentity:verifyGoogle)(request.headers.get('authorization'));}catch{return fail(401,'Your Google session could not be verified. Sign in again.');}
  }
  const incoming=new URL(request.url);if(incoming.pathname==='/admin')upstream.pathname+='/admin';else if(incoming.pathname!=='/')return fail(404,'Competition route not found.');upstream.search=incoming.search;
  const isPublic=request.method==='GET'&&!request.headers.has('authorization')&&['overview','result'].includes(incoming.searchParams.get('action')||'overview');

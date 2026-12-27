@@ -64,7 +64,7 @@ export const Header: React.FC<{ scrollContainer?: React.RefObject<HTMLElement>; 
   };
   const mainLinks = MAIN_NAVIGATION.map(item => <Link key={item.key} href={item.href} prefetch={false} onClick={close} className="rt-nav-link" aria-current={active === item.key ? 'page' : undefined}>{item.label}</Link>);
 
-  return <header ref={root} className="site-header rt-header" data-scroll-hidden={autoHide && hidden} onFocusCapture={reveal}>
+  return <><header ref={root} className="site-header rt-header" data-scroll-hidden={autoHide && hidden} onFocusCapture={reveal}>
     <div className="rt-header-inner">
       <Link href="/" prefetch={false} className="rt-brand" onClick={close} aria-label="RayTech Institute home">
         <img src={channelData.profileImage} alt="RayTech Institute logo" width={44} height={44} className="object-contain" />
@@ -104,5 +104,5 @@ export const Header: React.FC<{ scrollContainer?: React.RefObject<HTMLElement>; 
       </nav>}
       </div>
     </div>}
-  </header>;
+  </header>{!location.pathname.startsWith("/competition/")&&!location.pathname.startsWith("/admin")&&<a className="dit-invite" href="/competition/play/"><strong>DIT weekly challenge</strong><span>50 MCQs · Enter →</span></a>}</>;
 };
