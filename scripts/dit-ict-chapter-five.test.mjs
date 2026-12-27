@@ -33,7 +33,7 @@ test('System Software covers five syllabus sections with twelve explained questi
 });
 
 test('five independent ICT banks preserve all four earlier guides and total 320 questions',async()=>{
- const all=catalog.INITIAL_MCQS.filter(q=>q.subjectSlug==='dit-ict'&&q.chapterNumber<=5);assert.equal(all.length,320);assert.equal(new Set(all.map(q=>q.id)).size,320);
+ const all=catalog.INITIAL_MCQS.filter(q=>!/^dit-(concept|print)-/.test(q.id)&&q.subjectSlug==='dit-ict'&&q.chapterNumber<=5);assert.equal(all.length,320);assert.equal(new Set(all.map(q=>q.id)).size,320);
  assert.deepEqual(all.filter(q=>q.chapterNumber===5),pack.questions);
  const slugs=['introduction-to-computers','system-unit-components','input-output-devices','digital-storage'];
  for(const n of [1,2,3,4]){

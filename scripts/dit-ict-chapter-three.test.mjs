@@ -30,7 +30,7 @@ test('Chapter 3 covers all eight PBTE sections with 80 distinct explained questi
 });
 
 test('all three chapters remain isolated and the two published packs remain intact',async()=>{
- const all=catalog.INITIAL_MCQS.filter(q=>q.subjectSlug==='dit-ict'&&q.chapterNumber<=3);assert.equal(all.length,200);assert.equal(new Set(all.map(q=>q.id)).size,200);
+ const all=catalog.INITIAL_MCQS.filter(q=>!/^dit-(concept|print)-/.test(q.id)&&q.subjectSlug==='dit-ict'&&q.chapterNumber<=3);assert.equal(all.length,200);assert.equal(new Set(all.map(q=>q.id)).size,200);
  assert.deepEqual(all.filter(q=>q.chapterNumber===3),pack.questions);
  for(const n of [1,2]){
   const prior=await read(`content/dit/ict-chapter-${n}.generated.json`);

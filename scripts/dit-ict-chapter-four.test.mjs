@@ -34,7 +34,7 @@ test('Digital Storage covers all five PBTE sections with twelve checked question
 });
 
 test('four ICT chapters keep isolated banks and preserve all three earlier public guides',async()=>{
- const all=catalog.INITIAL_MCQS.filter(q=>q.subjectSlug==='dit-ict'&&q.chapterNumber<=4);assert.equal(all.length,260);assert.equal(new Set(all.map(q=>q.id)).size,260);
+ const all=catalog.INITIAL_MCQS.filter(q=>!/^dit-(concept|print)-/.test(q.id)&&q.subjectSlug==='dit-ict'&&q.chapterNumber<=4);assert.equal(all.length,260);assert.equal(new Set(all.map(q=>q.id)).size,260);
  assert.deepEqual(all.filter(q=>q.chapterNumber===4),pack.questions);
  const slugs=['introduction-to-computers','system-unit-components','input-output-devices'];
  for(const n of [1,2,3]){

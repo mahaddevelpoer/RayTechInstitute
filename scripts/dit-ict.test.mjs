@@ -25,7 +25,7 @@ const class11=await bundled('src/data/class11Computer2027.ts');
 const {withDitBookAnswers}=await bundled('src/data/ditBookAnswers.ts');
 test('release tooling reads the same JSON-backed catalog as the website',async()=>{
  const loaded=await loadTypescript('src/data/staticCatalog.ts');
- assert.equal(loaded.INITIAL_MCQS.filter(q=>q.subjectSlug==='dit-ict'&&q.chapterNumber===1).length,60);
+ assert.equal(loaded.INITIAL_MCQS.filter(q=>!/^dit-(concept|print)-/.test(q.id)&&q.subjectSlug==='dit-ict'&&q.chapterNumber===1).length,60);
  assertIctBookGuide(loaded.INITIAL_NOTES.find(n=>n.id==='dit-ict-chapter-1-introduction-to-computers'),pack);
  assert.equal(JSON.stringify(loaded.INITIAL_CHAPTERS),JSON.stringify(catalog.INITIAL_CHAPTERS));
 });
@@ -47,7 +47,7 @@ test('new resources preserve every existing chapter, note and public MCQ',()=>{
   }
   assert.equal(new Set(list.map(r=>r.id)).size,list.length);
  }
- assert.equal(catalog.INITIAL_MCQS.filter(q=>q.subjectSlug==='dit-ict'&&q.chapterNumber===1).length,60);
+ assert.equal(catalog.INITIAL_MCQS.filter(q=>!/^dit-(concept|print)-/.test(q.id)&&q.subjectSlug==='dit-ict'&&q.chapterNumber===1).length,60);
  assert.throws(()=>additions.addReviewedResources([{id:'same'}],[{id:'same'}]),/collision/);
 });
 test('course information changes only the target class and legacy subject descriptions',()=>{

@@ -7,7 +7,7 @@ const chapters=JSON.parse(read(root+'book-answers/generated.json'));
 const images=JSON.parse(read(root+'photo-sources-20261130/manifest.json')).images;
 if(process.env.DIT_IMAGES)for(const x of images.filter(x=>x.selected))assert.equal(createHash('sha256').update(fs.readFileSync(process.env.DIT_IMAGES+'/'+x.file)).digest('hex'),x.sha256);
 const line=read('src/data/academicResourceSnapshot.ts').split('\n').find(l=>l.startsWith('export const INITIAL_MCQS'));
-const existing=JSON.parse(JSON.parse(line.split('JSON.parse(')[1].split(');')[0])).filter(x=>x.classSlug==='dit-intermediate');
+const existing=JSON.parse(JSON.parse(line.split('JSON.parse(')[1].split(');')[0])).filter(x=>x.classSlug==='dit-intermediate'&&!/^dit-(concept|print|guide)-/.test(x.id));
 const groups={},fresh=[],exercise=[],pending=[];
 let group;
 for(const row of read(root+'december-concepts.txt').trim().split(/\r?\n/)){

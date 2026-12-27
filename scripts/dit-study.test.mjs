@@ -20,7 +20,7 @@ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 
 test('DIT book positions resolve to the correct stored resources without crossing books',()=>{
  assert.deepEqual(Array.from(subjects,s=>s.available),[7,5,8,6,9]);
- assert.deepEqual(Array.from(subjects,s=>s.mcqCount),[488,490,740,132,188]);
+ assert.deepEqual(Array.from(subjects,s=>s.mcqCount),[1219,490,764,328,464]);
  const office=subjects.find(s=>s.id==='ms-office');
  const word=office.modules[1];
  assert.equal(word.chapter.chapterNumber,3);
@@ -54,7 +54,7 @@ test('download banks match every current published question and PDF bytes',async
   assert.equal(bank.sha256,hash(bytes));assert.equal(bank.bytes,bytes.length);
   assert.ok(bank.pages>0);
  }
- assert.equal(banks.reduce((n,b)=>n+b.questions,0),2038);
+ assert.equal(banks.reduce((n,b)=>n+b.questions,0),3265);
 });
 
 test('bank fingerprints detect answer changes but ignore unprinted metadata and property order',()=>{

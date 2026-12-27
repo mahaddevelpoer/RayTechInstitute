@@ -31,12 +31,12 @@ test('Internet and web pack covers nine sections with 108 explained questions',(
  assert.match(answerFor('In the stated example, what is 1,000 plus 150 delivery minus a 100 discount?'),/^1,050$/);
 });
 
-test('seven ICT banks total 488 and preserve earlier notes and exact PDF bytes',async()=>{
- const all=catalog.INITIAL_MCQS.filter(q=>q.subjectSlug==='dit-ict');assert.equal(all.length,488);assert.equal(new Set(all.map(q=>q.id)).size,488);
- assert.deepEqual(all.filter(q=>q.chapterNumber===7),pack.questions);
+test('seven ICT banks total 1219 and preserve earlier notes and exact PDF bytes',async()=>{
+ const all=catalog.INITIAL_MCQS.filter(q=>q.subjectSlug==='dit-ict');assert.equal(all.length,1219);assert.equal(new Set(all.map(q=>q.id)).size,1219);
+ assert.deepEqual(all.filter(q=>q.chapterNumber===7&&!/^dit-(concept|print)-/.test(q.id)),pack.questions);
  const slugs=['introduction-to-computers','system-unit-components','input-output-devices','digital-storage','system-software','application-software'];
  for(const n of [1,2,3,4,5,6]){
-  const prior=await read(`content/dit/ict-chapter-${n}.generated.json`);assert.deepEqual(all.filter(q=>q.chapterNumber===n),prior.questions);
+  const prior=await read(`content/dit/ict-chapter-${n}.generated.json`);assert.deepEqual(all.filter(q=>q.chapterNumber===n&&!/^dit-(concept|print)-/.test(q.id)),prior.questions);
   assertIctBookGuide(catalog.INITIAL_NOTES.find(note=>note.subjectSlug==='dit-ict'&&note.chapterNumber===n),prior);
   assert.equal(hash(await fs.readFile(`public/documents/dit/ict/ict-chapter-${n}-${slugs[n-1]}.pdf`)),prior.pdfSha256);
  }

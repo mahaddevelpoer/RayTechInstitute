@@ -33,7 +33,7 @@ test('Application Software covers five syllabus sections with checked variable-s
 });
 
 test('six independent ICT banks preserve all five earlier guides and total 380 questions',async()=>{
- const all=catalog.INITIAL_MCQS.filter(q=>q.subjectSlug==='dit-ict'&&q.chapterNumber<=6);assert.equal(all.length,380);assert.equal(new Set(all.map(q=>q.id)).size,380);
+ const all=catalog.INITIAL_MCQS.filter(q=>!/^dit-(concept|print)-/.test(q.id)&&q.subjectSlug==='dit-ict'&&q.chapterNumber<=6);assert.equal(all.length,380);assert.equal(new Set(all.map(q=>q.id)).size,380);
  assert.deepEqual(all.filter(q=>q.chapterNumber===6),pack.questions);
  const slugs=['introduction-to-computers','system-unit-components','input-output-devices','digital-storage','system-software'];
  for(const n of [1,2,3,4,5]){
