@@ -33,7 +33,7 @@ export function CompetitionArena({entry='ranked'}:{entry?:'ranked'|'practice'|'r
  const competitionPost=(action:string,payload:Record<string,unknown>={},preview=false)=>sendEntry(action,payload,preview,guest&&!user);
  const [time,setTime]=useState(0);
  useEffect(()=>{setTime(Date.now());const id=setInterval(()=>setTime(Date.now()),10000);return()=>clearInterval(id)},[]);
- const future=!!round&&time<Date.parse(round.startsAt);
+ const future=time<(round?Date.parse(round.startsAt):Date.parse('2026-12-27T15:00:00+05:00'));
  async function appealEntry(){
   if(!token){setError('Complete the security check again for the appeal.');return;}
   setBusy(true);setError('');
@@ -88,6 +88,7 @@ export function CompetitionArena({entry='ranked'}:{entry?:'ranked'|'practice'|'r
    {(user||demo||guest)&&!future&&overview?.turnstileSiteKey&&!local&&<TurnstileCheck key={securityRetry} siteKey={overview.turnstileSiteKey} onToken={setToken}/>}
    {!local&&overview&&!overview.turnstileSiteKey&&<p role="status">Ranked entry will open after competition protection is configured. Practice is available now.</p>}
    {overview&&!round&&<p role="status" className="arena-entry-availability">No competition is open yet. The next round will appear after the administrator publishes its questions and schedule. <a href="/competition/practice/">Try practice in the meantime.</a></p>}
+   {!round&&!error&&<p role="status">Loading the weekly schedule…</p>}
    {error&&<p className="dit-note" role="status">{error}</p>}
    {blocked?<div className="dit-appeal"><h2>Shared connection?</h2>{sent?<p role="status">Appeal sent. Watch your inbox for a reply.</p>:<>
     <p>One appeal per network per round. Tell us why you need a review. Do not include passwords or identity documents.</p>

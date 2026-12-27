@@ -11,13 +11,30 @@ type PracticeProps={questions:MCQItem[];chapter?:string;notesHref?:string;nextHr
 function origin(id:string){return id.startsWith('dit-guide-')?'Guide practice':id.startsWith('dit-print-')?'Exercise':id.startsWith('dit-concept-')?'New concepts':'Original practice'}
 export function TopicMCQPractice(props:PracticeProps){
  const [filter,setFilter]=useState('All');
+ const [active,setActive]=useState(false);
+ useEffect(()=>{
+  const params=new URLSearchParams(location.search);
+  const source=params.get('source');
+  const saved=params.get('review');
+  const match=props.questions.find(q=>saved?q.id===saved:origin(q.id)===source);
+  setFilter(match?origin(match.id):'All');
+  setActive(true);
+ },[props.questions]);
+ function choose(label:string){
+  const url=new URL(location.href);
+  url.searchParams.delete('review');
+  if(label==='All')url.searchParams.delete('source');
+  else url.searchParams.set('source',label);
+  window.history.replaceState(window.history.state,'',url);
+  setFilter(label);
+ }
  const selected=useMemo(()=>filter==='All'?props.questions:props.questions.filter(q=>origin(q.id)===filter),[filter,props.questions]);
  if(!props.questions.some(q=>origin(q.id)!=='Original practice'))return <PracticeBank {...props}/>;
  return <>
   <div className="practice-sources" role="group" aria-label="Choose question source">
   {['All','New concepts','Guide practice','Exercise','Original practice'].map(label=>{
    const count=label==='All'?props.questions.length:props.questions.filter(x=>origin(x.id)===label).length;
-   return count?<button key={label} type="button" aria-pressed={label===filter} onClick={()=>setFilter(label)}>{label} · {count}</button>:null;
+   return count?<button key={label} disabled={!active} type="button" aria-pressed={label===filter} onClick={()=>choose(label)}>{label} · {count}</button>:null;
   })}</div>
   <PracticeBank {...props} key={filter} filterKey={filter==='All'?'':':'+filter} questions={selected}/>
  </>;

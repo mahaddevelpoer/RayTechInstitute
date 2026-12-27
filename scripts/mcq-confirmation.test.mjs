@@ -10,6 +10,8 @@ const code=(await build({stdin:{resolveDir:process.cwd(),loader:'tsx',contents:`
  function Choices(){const[selected,setSelected]=useState();const[confirmed,setConfirmed]=useState(false);return <MCQAnswerChoices question={question} selectedIndex={selected} confirmed={confirmed} onSelect={setSelected} onConfirm={()=>setConfirmed(true)}/>;}
  window.flushUI=flushSync;window.renderQuiz=()=>flushSync(()=>root.render(<TopicMCQPractice questions={[question]}/>));
  const topicQuestions=[question,{...question,id:'second-question',question:'Second value',options:['One','Two','Three','Four'],correctIndex:1}];
+ const extra=[...topicQuestions,{...question,id:"dit-concept-ict-1-1-1",question:"New idea"}];
+ window.renderExtra=()=>flushSync(()=>root.render(<TopicMCQPractice questions={extra}/>));
  window.renderTopic=()=>flushSync(()=>root.render(<TopicMCQPractice questions={topicQuestions}/>));window.unmountUI=()=>flushSync(()=>root.render(null));
  const root=createRoot(document.getElementById('root'));flushSync(()=>root.render(<Choices/>));
  `},bundle:true,jsx:'automatic',format:'iife',platform:'browser',write:false,define:{'process.env.NODE_ENV':'"production"'}})).outputFiles[0].text;
@@ -84,5 +86,24 @@ test('retry uses missed questions only and preserves the first score',async()=>{
   assert.equal(rows.length,2);
   assert.ok(rows.every(r=>r.right));
   assert.equal(rows.filter(r=>r.marked).length,1);
+ }finally{dom.window.close();}
+});
+
+test('DIT source filter survives returning to the same URL with the checked choice',async()=>{
+ const dom=await mount();
+ try{
+  const w=dom.window,d=w.document;
+  w.history.replaceState({},'', '/classes/dit-intermediate/dit-ict/mcqs/topic/');
+  w.renderExtra();await pause();
+  const concept=d.querySelectorAll('.practice-sources button')[1];
+  assert.equal(concept.disabled,false);
+  click(dom,concept);await pause();
+  assert.equal(new URL(w.location.href).searchParams.get('source'),'New concepts');
+  assert.match(d.querySelector('.topic-question h2').textContent,/New idea/);
+  click(dom,d.querySelectorAll('input')[2]);click(dom,findButton(d,'OK'));await pause();
+  w.unmountUI();w.renderExtra();await pause();await pause();
+  assert.match(d.querySelector('.topic-question h2').textContent,/New idea/);
+  assert.ok(d.querySelectorAll('input')[2].checked);
+  assert.ok(d.querySelector('[data-answer-state=correct]'));
  }finally{dom.window.close();}
 });

@@ -59,3 +59,5 @@ body:has(.reading-window[open]) {overflow:hidden}
 .practice-sources {display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
 .practice-sources button {min-height:48px;border:1px solid #829aba;padding:.5rem .85rem;border-radius:.55rem;font-size:.92rem;font-weight:600}
 .practice-sources button[aria-pressed=true]{background:#174e9f;color:white}
+
+.practice-sources button:disabled{opacity:.6;cursor:wait}
