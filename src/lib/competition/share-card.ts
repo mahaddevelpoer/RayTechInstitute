@@ -1,28 +1,55 @@
 import type {CompetitionStanding} from './api';
-import {resultFeedback} from './result-feedback';
-export async function resultCard(result:CompetitionStanding,title:string,local:boolean){
- const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=800;
- const c=canvas.getContext('2d');if(!c)throw new Error('This browser cannot create a result image. Use the share link instead.');
- const feedback=resultFeedback(result.score,result.total,result.underReview);
- const box=(x:number,y:number,w:number,h:number,r:number,fill:string)=>{c.fillStyle=fill;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();};
- const text=(value:string,x:number,y:number,size:number,color='#192c43',weight=600)=>{c.fillStyle=color;c.font=`${weight} ${size}px Arial, sans-serif`;c.fillText(value,x,y);};
- c.fillStyle='#f4f1e8';c.fillRect(0,0,1200,800);
- box(35,35,1130,730,22,'#192c43');box(35,35,1130,722,22,'#fffdf7');
- box(35,35,1130,100,22,feedback.celebrate?'#ffd24c':'#2f5bd6');c.fillStyle=feedback.celebrate?'#ffd24c':'#2f5bd6';c.fillRect(35,100,1130,35);
- text('RAYTECH INSTITUTE',70,95,26,feedback.celebrate?'#192c43':'#ffffff',900);
- text(feedback.title,70,204,37,'#192c43',900);
- let size=30;while(size>18){c.font=`700 ${size}px Arial`;if(c.measureText(result.displayName).width<650)break;size--;}
- text(result.displayName,70,253,size,'#50647f',700);
- box(70,290,610,230,16,feedback.celebrate?'#fff1c3':'#e7eefc');
- text('CORRECT ANSWERS',95,328,15,'#4f6380',800);
- text(String(result.score),90,463,128,'#192c43',900);c.font='900 128px Arial';const width=c.measureText(String(result.score)).width;text(`/ ${result.total}`,100+width,458,53,'#61758f');
- box(720,290,400,230,16,'#e7eefc');text('ACCURACY',745,328,15,'#4f6380',800);text(`${feedback.percentage}%`,740,419,75,'#192c43',900);
- box(745,455,345,10,5,'#c4d0e3');if(feedback.percentage>0)box(745,455,345*feedback.percentage/100,10,5,'#2f5bd6');
- const final=result.endsAt&&Date.now()>=Date.parse(result.endsAt);
- text(result.underReview?'RESULT UNDER REVIEW':result.rank?`${final?'FINAL':'CURRENT'} RANK #${result.rank}`:'PRACTICE / NOT RANKED',70,564,18,'#345888',800);
- text(title.slice(0,62),70,604,21,'#53677f');
- text(feedback.celebrate?'Keep the momentum. Invite a friend to try.':'Practise. Build confidence. Try again.',70,660,24,'#192c43',800);
- text('raytechinstitute.com/competition/',70,698,21,'#2f5bd6',700);
- text(local?'Preview / practice card. Not a verified live ranking.':`Verify: raytechinstitute.com/competition/results/?result=${result.resultId}`,70,739,13,'#64758a',500);
- return new Promise<Blob>((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('The image could not be created.')),'image/png'));
+import qr from './join-qr.json';
+
+export const joinUrl='https://raytechinstitute.com/competition/play/';
+export const inviteKey='raytech:last-finished-round';
+export function rememberResult(result:CompetitionStanding){
+ try{sessionStorage.setItem(inviteKey,result.resultId)}catch{/* Sharing remains available from the result. */}
+}
+export async function resultCard(result:CompetitionStanding|null,name:string,preview=false){
+ const canvas=document.createElement('canvas');
+ canvas.width=1080;canvas.height=1920;
+ const c=canvas.getContext('2d');
+ if(!c)throw Error('Image export unavailable');
+ const ink='#0a2346',blue='#1346ac',paper='#fffdf4',gold='#ffd35d',mint='#9ff1da';
+ const rect=(x:number,y:number,w:number,h:number,fill:string,r=0)=>{
+  c.fillStyle=fill;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();
+ };
+ const text=(value:string,y:number,size:number,color:string,weight=800,width=884,x=540)=>{
+  c.fillStyle=color;c.font=weight+' '+size+'px Arial, sans-serif';c.textAlign='center';
+  c.fillText(value,x,y,width);
+ };
+ const disc=(x:number,y:number,r:number,col:string)=>{
+  c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill();
+ };
+ rect(0,0,1080,1920,blue);
+ for(let i=0;i<14;i++){
+  c.lineWidth=4;c.strokeStyle='#285ac2';c.beginPath();c.arc(1030,235,110+i*40,0,Math.PI*2);c.stroke();
+  c.beginPath();c.arc(0,1830,100+i*40,0,Math.PI*2);c.stroke();
+ }
+ text('RAYTECH   /   INSTITUTE',197,38,paper);
+ rect(70,315,940,1330,paper,52);
+ c.save();c.translate(540,327);c.rotate(-.14);
+ for(let i=0;i<28;i++){c.rotate(Math.PI/14);disc(0,88,18,gold)}
+ disc(0,0,92,gold);disc(0,0,81,ink);disc(0,0,76,gold);
+ text('DIT',23,63,ink,900,133,0);c.restore();
+ text('W E E K L Y   C H A L L E N G E',500,32,blue);
+ text(name.trim()||'A classmate',626,86,ink,800,828);
+ text(result?'Can you beat my score?':'Join me this week!',704,45,blue,600);
+ const practice=result?.resultId==='practice';
+ rect(126,767,828,353,ink,32);
+ text(result?preview?'SAMPLE SCORE':practice?'PRACTICE SCORE':result.underReview?'SCORE UNDER REVIEW':'MY LAST SCORE':'MIXED QUESTIONS',850,32,mint);
+ text(result?result.score+' / '+result.total:'50',1036,167,gold,900,737);
+ c.setLineDash([14,13]);c.strokeStyle='#a0b0bf';c.lineWidth=4;
+ c.beginPath();c.moveTo(84,1190);c.lineTo(996,1190);c.stroke();c.setLineDash([]);
+ disc(70,1190,29,blue);disc(1010,1190,29,blue);
+ const step=6,left=146,top=1260;
+ rect(left,top,qr.length*step,qr.length*step,'white');
+ qr.forEach((row,y)=>Array.from(row).forEach((bit,x)=>{if(bit==='1')rect(left+x*step,top+y*step,step,step,ink)}));
+ text('Your turn.',1352,76,ink,900,470,676);
+ text('Scan to enter the DIT round',1420,34,blue,700,497,676);
+ text('Every Sunday · 3 PM PKT',1476,32,ink,500,493,676);
+ text(joinUrl.replace('https://',''),1584,36,ink,700,800);
+ text('5 BOOKS     /     50 QUESTIONS     /     1 ATTEMPT',1746,29,paper,700,910);
+ return new Promise<Blob>((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image export unavailable')),'image/png'));
 }

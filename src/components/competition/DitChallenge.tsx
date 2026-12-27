@@ -5,12 +5,10 @@ export const books=[['networks','Computer Networks',8],['office','MS Office',5],
 export const encouragement='Your first reward is the preparation you have earned. Take that confidence into your annual exams and let your marks show what you learned. Good luck and keep your spirits high!';
 export function Groups({value,change}:{value:string;change:(s:string)=>void}){
  const current=books.find(([id])=>id===value.split('-')[0]);
- const option=(id:string,label:string)=><button key={id} type="button" aria-pressed={value===id} onClick={()=>change(id)}>{label}</button>;
  return <section className="dit-groups" aria-label="Filter standings">
- <h2>Choose a leaderboard</h2>
- <div>{option('','Whole DIT')}{books.map(([id,label])=>option(id,label))}{option('season','All weeks')}</div>
- {current&&<div>{Array.from({length:current[2]},(_,n)=>option(current[0]+'-'+(n+1),'Chapter '+(n+1)))}</div>}
- <p>{value==='season'?'Cumulative points across completed rounds. More rounds break a points tie.':current?current[1]+(value.includes('-')?' · Chapter '+value.split('-')[1]:' · All chapters'):'All five books · 50 questions'}</p>
+ <div className="filters"><label>Standings<select value={current?.[0]||value} onChange={e=>change(e.target.value)}><option value="">Whole DIT</option>{books.map(([id,label])=><option key={id} value={id}>{label}</option>)}<option value="season">Season totals</option></select></label>
+ {current&&<label>Chapter<select value={value} onChange={e=>change(e.target.value)}><option value={current[0]}>Whole book</option>{Array.from({length:current[2]},(_,n)=><option key={n} value={current[0]+'-'+(n+1)}>Chapter {n+1}</option>)}</select></label>}</div>
+  <p>{value==='season'?'Cumulative points across completed rounds. More rounds break a points tie.':current?current[1]+(value.includes('-')?' · Chapter '+value.split('-')[1]:' · All chapters'):'All five books · 50 questions'}</p>
  <small>Prize distribution will begin after the exams. Date to be announced.</small>
  </section>
 }
