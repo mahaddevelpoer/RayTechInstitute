@@ -60,7 +60,15 @@ try{for(const width of [360,1366])for(const dark of [false,true]){
  await page.screenshot({path:`${folder}/result-${width}-${dark?'dark':'light'}.png`});
  const nextLink=page.getByRole('link',{name:/^Next topic:/});const nextHref=await nextLink.getAttribute('href');const nextTopic=topics.find(t=>t.href===nextHref);assert.ok(nextTopic);await nextLink.click();await page.waitForURL(base+nextHref);await page.locator('.topic-question-bank>li').first().waitFor();assert.equal(await page.locator('.topic-question-bank>li').count(),1);assert.equal(await page.getByRole('heading',{name:/Your result:/}).count(),0);await page.goBack({waitUntil:'domcontentloaded'});await page.waitForURL(base+topic.href);
  await page.goBack({waitUntil:'domcontentloaded'});await page.locator('.topic-link-list a').first().waitFor();assert.equal(new URL(page.url()).pathname,'/classes/dit-intermediate/dit-ict/mcqs/');
- const small=topics.find(t=>t.subjectSlug==='dit-operating-systems'&&t.questions.length<10);await visit(small.href);assert.ok(await page.getByRole('button',{name:`Start ${small.questions.length}-question test`,exact:true}).count());
+ const dit=topics.filter(t=>t.classSlug==='dit-intermediate');
+ assert.ok(dit.length>=235&&dit.every(t=>t.questions.length>=10),'DIT topics have at least ten practice questions');
+ const expanded=dit.find(t=>t.subjectSlug==='dit-operating-systems'&&t.questions.some(q=>q.id.startsWith('dit-guide-')));
+ const small={href:expanded.href,questions:expanded.questions.filter(q=>!q.id.startsWith('dit-guide-'))};
+ assert.ok(small.questions.length>0&&small.questions.length<10);
+ await visit(small.href);
+ await page.locator('.topic-interactive[data-ready="true"]').waitFor();
+ await page.getByRole('button',{name:/^Original practice/}).click();
+ assert.ok(await page.getByRole('button',{name:`Start ${small.questions.length}-question test`,exact:true}).count());
  const smallResult=await completeTopicAttempt(page,small.questions);assert.equal(smallResult.count,small.questions.length);
  assert.equal(sandboxLoads,0,'MCQ browsing must not preload the closed Python execution frame');
  if(width===360&&!dark){await page.getByRole('button',{name:'Open Python Compiler',exact:true}).click();const compiler=page.getByRole('dialog',{name:'RayTech Python compiler',exact:true});await compiler.getByLabel('Python Code Input',{exact:true}).fill('print(2 + 3)');await compiler.getByRole('button',{name:'Run Code',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[role="dialog"] pre')?.textContent?.trim()==='5',null,{timeout:90000});await page.getByRole('button',{name:'Minimize Python compiler',exact:true}).click();assert.equal(await page.locator('iframe[title="Isolated Python execution sandbox"]').count(),1);assert.equal(sandboxLoads,1);}
