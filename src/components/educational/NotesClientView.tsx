@@ -1,5 +1,4 @@
 "use client";
-import { DitModelPapers } from "@/components/educational/DitModelPapers";
 import { ComingSoon, partialBook } from "@/components/educational/ComingSoon";
 
 import {ChoiceBar} from "@/components/ChoiceBar";
@@ -19,9 +18,11 @@ import { BookNotesDirectory } from './BookNotesDirectory';
 export function NotesClientView({
   classSlug,
   subjectSlug,
+  modelPapers,
 }: {
   classSlug: string;
   subjectSlug: string;
+  modelPapers?: React.ReactNode;
 }) {
   const [query, setQuery] = useState("");
   const [chapter, setChapter] = useState("all");
@@ -115,7 +116,7 @@ export function NotesClientView({
       <p className="mt-3 text-base text-slate-600">
         {bookLayout ? "Choose a book and chapter to find chapter notes and MCQ revision notes. Open a document to read its guide, preview the PDF or revise offline." : "Choose a chapter to read online or save a PDF."}
       </p>
-      {classSlug==="dit-intermediate"&&<DitModelPapers subject={subjectSlug}/>}
+      {modelPapers}
       {!!notes.length&&partialBook(classSlug,subjectSlug)&&<ComingSoon compact item="More chapter notes"/>}
       <div className="notes-tools my-6 grid gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
         {notes.some(note=>note.resourceKind==='exercises')&&<ChoiceBar label="Resource type" value={resourceKind} onPick={setResourceKind} options={[{value:'all',label:'Notes and exercises'},{value:'notes',label:'Chapter notes'},{value:'exercises',label:'Solved textbook exercises'}]}/>}

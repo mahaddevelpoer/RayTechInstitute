@@ -1,3 +1,4 @@
+import { DitModelPapers } from "@/components/educational/DitModelPapers";
 import { withSocialMetadata } from '@/utils/social-metadata';
 import { staticExportParams } from "@/utils/staticExport";
 import { siteUrl } from "@/lib/site";
@@ -101,7 +102,7 @@ export default async function SubjectNotesServerPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <NotesClientView key={`${classSlug}/${subjectSlug}`} classSlug={classSlug} subjectSlug={subjectSlug} />
+      <NotesClientView modelPapers={classSlug==='dit-intermediate'?<DitModelPapers subject={subjectSlug}/>:null} key={`${classSlug}/${subjectSlug}`} classSlug={classSlug} subjectSlug={subjectSlug} />
       <Footer />
     </div>
   );
