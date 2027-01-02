@@ -1,3 +1,4 @@
+import { DitModelPapers } from "@/components/educational/DitModelPapers";
 import {class11NoteSeo} from '@/data/class11Computer2027';
 import {relatedStudiesNoteSeo} from '@/data/relatedStudies2027';
 import { withSocialMetadata } from '@/utils/social-metadata';
@@ -119,7 +120,7 @@ export default async function NoteDetailPage({
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(noteStructuredData(note, currentClass.title, currentSubject.title, canonical, topics)) }} />
       <PdfDetailClientView
-        modelPaperSubject={classSlug==='dit-intermediate'?(parentBook?.bookId||subjectSlug):undefined}
+        modelPapers={classSlug==='dit-intermediate'?<DitModelPapers subject={parentBook?.bookId||subjectSlug}/>:null}
         backHref={parentBook?`/classes/${classSlug}/${subjectSlug}/notes/books/${parentBook.bookId}/`:`/classes/${classSlug}/${subjectSlug}/notes/`}
         backLabel={parentBook?`Back to ${parentBook.bookTitle} notes`:'Back to notes'}
         practiceHref={INITIAL_MCQS.some(q=>q.classSlug===classSlug&&q.subjectSlug===subjectSlug&&q.chapterNumber===note.chapterNumber)

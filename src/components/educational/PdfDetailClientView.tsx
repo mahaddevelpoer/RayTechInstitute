@@ -1,5 +1,4 @@
 "use client";
-import { DitModelPapers } from "@/components/educational/DitModelPapers";
 import { ComingSoon } from "@/components/educational/ComingSoon";
 
 import { StudySummary } from '@/components/StudySummary';
@@ -10,7 +9,7 @@ import { ReadingView } from "@/components/educational/ReadingView";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 
 interface PdfDetailClientViewProps {
-  modelPaperSubject?: string;
+  modelPapers?: React.ReactNode;
   practiceHref?: string;
   backHref: string;
   backLabel: string;
@@ -25,7 +24,7 @@ interface PdfDetailClientViewProps {
 }
 
 export function PdfDetailClientView({
-  modelPaperSubject,
+  modelPapers,
   practiceHref,
   backHref,
   backLabel,
@@ -68,6 +67,7 @@ export function PdfDetailClientView({
           <h1 className="text-3xl font-bold leading-tight text-navy-950 sm:text-4xl">
             {title}
           </h1>
+          {modelPapers}
           <nav className="study-actions document-nav" aria-label="Document actions">
             {content&&<a href="#read-notes"><FileText size={17}/> Read online</a>}
             {embed&&<a href="#pdf-preview" className="save-file" onClick={()=>setPreviewOpen(true)}>Preview PDF</a>}
@@ -76,7 +76,6 @@ export function PdfDetailClientView({
               : <a href={safePdfUrl} target="_blank" rel="noopener noreferrer" className="file">Open source <ExternalLink size={16}/></a>)}
             {practiceHref&&<a className="solve" href={practiceHref}>Solve chapter MCQs</a>}
           </nav>
-          {modelPaperSubject && <DitModelPapers subject={modelPaperSubject}/>}
           <StudySummary summary={description} lastUpdated={lastUpdated} />
           <div className="mt-6 flex flex-wrap gap-2">
             {metadata.map((item) => (
