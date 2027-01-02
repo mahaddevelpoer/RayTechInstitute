@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Disallow: /admin/*
-
-Sitemap: https://raytechinstitute.web.app/sitemap.xml
+Sitemap: https://raytechinstitute.com/sitemap.xml
