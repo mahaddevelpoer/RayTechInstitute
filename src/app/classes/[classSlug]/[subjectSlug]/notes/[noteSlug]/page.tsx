@@ -119,6 +119,7 @@ export default async function NoteDetailPage({
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(noteStructuredData(note, currentClass.title, currentSubject.title, canonical, topics)) }} />
       <PdfDetailClientView
+        modelPaperSubject={classSlug==='dit-intermediate'?(parentBook?.bookId||subjectSlug):undefined}
         backHref={parentBook?`/classes/${classSlug}/${subjectSlug}/notes/books/${parentBook.bookId}/`:`/classes/${classSlug}/${subjectSlug}/notes/`}
         backLabel={parentBook?`Back to ${parentBook.bookTitle} notes`:'Back to notes'}
         practiceHref={INITIAL_MCQS.some(q=>q.classSlug===classSlug&&q.subjectSlug===subjectSlug&&q.chapterNumber===note.chapterNumber)

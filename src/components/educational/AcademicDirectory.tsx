@@ -1,3 +1,4 @@
+import { DitModelPapers } from "@/components/educational/DitModelPapers";
 import { ComingSoon, partialBook } from "@/components/educational/ComingSoon";
 import studyBooks from '../../../content/dit/completion/study-books.generated.json';
 import { Network, Monitor, Code2, PanelsTopLeft, Files, Download, ChevronRight } from 'lucide-react';
@@ -25,6 +26,7 @@ export function SubjectDirectory({grade,subjects,jsonLd}:{grade:ClassItem;subjec
     <h1>{grade.title}</h1>
     {published ? <p>Choose a subject or go straight to notes and MCQs.</p> : <ComingSoon item={grade.title+" study material"}/>}
   </div>
+  {grade.slug==="dit-intermediate"&&<DitModelPapers/>}
   <div className="study-shelf">{choices.map(choice=>{
    const numbers=studentSubjectChapters(choice,INITIAL_CHAPTERS);
    const same=(r:{classSlug:string;subjectSlug:string})=>r.classSlug===choice.classSlug&&r.subjectSlug===choice.subjectSlug;
@@ -76,6 +78,7 @@ export function SubjectResources({grade,subject,counts,jsonLd}:{grade:ClassItem;
   <div className="directory-intro"><p className="directory-kicker">{grade.title}</p><h1>{subject.title}</h1><p>{subject.description}</p></div>
   {!!semesters.length && <nav className="study-semesters" aria-label="Subject semesters">{semesters.map(c => { const sibling = INITIAL_SUBJECTS.find(s => s.classSlug === c.slug && (s.slug === subject.slug || s.title.trim().toLowerCase() === subject.title.trim().toLowerCase())); return sibling ? <Link prefetch={false} key={c.id} aria-current={c.slug === grade.slug ? 'page' : undefined} href={`/classes/${c.slug}/${sibling.slug}/`}>Semester {c.semesterNumber}</Link> : <span key={c.id}>Semester {c.semesterNumber} · Coming soon</span>; })}</nav>}
 
+  {grade.slug==="dit-intermediate"&&<DitModelPapers subject={subject.slug}/>}
   {!books.length&&<ChapterCards book={base+'/'} />}
   {syllabus && <Link prefetch={false} className="subject-resource-item" href={syllabusPath(syllabus)}><FileText size={29}/><div><h2>Smart syllabus</h2><p>Read the exam syllabus, check the notification and preview or download your subject PDF.</p><span className="directory-count">{syllabus.pages} pages</span></div><ArrowRight size={22}/></Link>}
   <section aria-label="Choose a study resource" className="subject-resource-directory">{books.length?books.map(book=><section key={book.id} className="subject-resource-item resource-book-choice"><BookOpen size={29}/><div><h2><Link prefetch={false} href={book.href}>{book.title}</Link></h2><p>{book.description}</p><div className="resource-quick-links"><Link prefetch={false} href={book.mcqsHref}>Topic MCQs</Link><Link prefetch={false} href={book.notesHref}>Chapter notes</Link></div></div></section>):resources.filter(r=>r.count>0).map(({slug,title,description,count,unit,Icon})=><Link prefetch={false} key={slug} className="subject-resource-item" href={`${base}/${slug}/`}><Icon size={29}/><div><h2>{title}</h2><p>{description}</p><span className="directory-count">{count} {unit} available</span></div><ArrowRight size={22}/></Link>)}</section>

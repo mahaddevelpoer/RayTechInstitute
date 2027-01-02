@@ -1,4 +1,5 @@
 "use client";
+import { DitModelPapers } from "@/components/educational/DitModelPapers";
 import { ComingSoon } from "@/components/educational/ComingSoon";
 
 import { StudySummary } from '@/components/StudySummary';
@@ -9,6 +10,7 @@ import { ReadingView } from "@/components/educational/ReadingView";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 
 interface PdfDetailClientViewProps {
+  modelPaperSubject?: string;
   practiceHref?: string;
   backHref: string;
   backLabel: string;
@@ -23,6 +25,7 @@ interface PdfDetailClientViewProps {
 }
 
 export function PdfDetailClientView({
+  modelPaperSubject,
   practiceHref,
   backHref,
   backLabel,
@@ -73,6 +76,7 @@ export function PdfDetailClientView({
               : <a href={safePdfUrl} target="_blank" rel="noopener noreferrer" className="file">Open source <ExternalLink size={16}/></a>)}
             {practiceHref&&<a className="solve" href={practiceHref}>Solve chapter MCQs</a>}
           </nav>
+          {modelPaperSubject && <DitModelPapers subject={modelPaperSubject}/>}
           <StudySummary summary={description} lastUpdated={lastUpdated} />
           <div className="mt-6 flex flex-wrap gap-2">
             {metadata.map((item) => (

@@ -1,0 +1,21 @@
+.panel {
+  margin: 20px 0 26px;
+  padding: 18px clamp(14px, 3vw, 24px);
+  border: 1px solid #bed3ef;
+  border-top: 4px solid #1653a1;
+  border-radius: 16px;
+  background: #f5f9ff;
+  color: #10294e;
+}
+.panel h2 { font-size: 1.3rem; font-weight: 750; line-height: 1.35; margin: 0; }
+.panel p { margin: 6px 0 14px; line-height: 1.55; font-size: .94rem; }
+.panel small { display: block; margin-top: 8px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid #cedced; }
+.links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; width: min(100%,264px); }
+.links a { display: flex; justify-content: center; align-items: center; padding: 8px; min-height: 44px; border-radius: 9px; text-align: center; background: #124b98; color: white; font-size: .9rem; font-weight: 700; }
+.links a + a { background: #00695f; }
+.links a:hover { text-decoration: underline; }
+.links a:focus-visible { outline: 3px solid #e89000; outline-offset: 3px; }
+:global(.dark) .panel { background: #112645; color: #f7faff; border-color: #39577e; }
+:global(.dark) .row { border-color: #39577e; }
+@media(max-width:640px) { .links { width: 100%; } }
